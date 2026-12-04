@@ -60,7 +60,7 @@ const staticPages = [
   { route: "elevenreader-mac/", lastModified: "2026-11-14" },
   { route: "loudscript-mac-vs-ios/", lastModified: "2026-08-20" },
   { route: "kokoro-tts-mac/", lastModified: "2026-11-14" },
-  { route: "text-to-audio-file-mac/", lastModified: "2026-11-14" },
+  { route: "text-to-audio-file-mac/", lastModified: "2026-11-30" },
   { route: "privacy.html", lastModified: "2026-05-21" },
   { route: "tos.html", lastModified: "2026-05-21" },
   { route: "help/", lastModified: "2026-11-15" },
