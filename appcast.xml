@@ -3,13 +3,13 @@
     <channel>
         <title>LoudScript</title>
         <item>
-            <title>0.1.52</title>
-            <pubDate>Fri, 04 Dec 2026 09:34:18 +0100</pubDate>
+            <title>0.1.53</title>
+            <pubDate>Sun, 06 Dec 2026 11:22:47 +0100</pubDate>
             <link>https://loudscript.app</link>
-            <sparkle:version>54</sparkle:version>
-            <sparkle:shortVersionString>0.1.52</sparkle:shortVersionString>
+            <sparkle:version>55</sparkle:version>
+            <sparkle:shortVersionString>0.1.53</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.52/LoudScript-0.1.52.dmg" length="50936389" type="application/octet-stream" sparkle:edSignature="X/7febBZ/5wPoL5Ah083Pb7dep1C3V6FobS4KJnOh+Y9xNaEmrVXhyUlC/AlM5MJGnmLBt0XXypogSP3rkmxDg=="/>
+            <enclosure url="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.53/LoudScript-0.1.53.dmg" length="50971763" type="application/octet-stream" sparkle:edSignature="famwdbt21QaSYZsA4Ae+MEHGyykcb9+VUkPTwEyQy7s8IowiO5E5D91HSAA6849LD/XGDbN1T9gZ5R25FstLBg=="/>
         </item>
     </channel>
 </rss>
