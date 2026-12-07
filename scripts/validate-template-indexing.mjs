@@ -26,6 +26,15 @@ for (const templatePath of ["templates/landing.html", "templates/download.html"]
     `${templatePath}: public source template must have exactly one noindex directive`);
   assert(template.includes('data-build-only="robots"'), `${templatePath}: missing build-only marker`);
 }
+// Unlike HTML templates, the raw text has no robots meta tag; its former URL must be gone.
+const rawTextPath = "templates/llms.txt";
+if (baseUrl) {
+  const response = await fetch(new URL(rawTextPath, baseUrl));
+  assert.equal(response.status, 404, `${rawTextPath}: raw release placeholders are public`);
+} else {
+  await assert.rejects(readFile(path.join(root, rawTextPath)), { code: "ENOENT" },
+    `${rawTextPath}: keep the plain-text source in _llms.txt, excluded by GitHub Pages`);
+}
 const sitemap = await read("sitemap.xml");
 assert(!sitemap.includes("/templates/"), "Source template must not be in the sitemap");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url));

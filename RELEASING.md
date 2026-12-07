@@ -27,8 +27,10 @@ source files through the release lane if validation reports drift; building
 alone cannot create release notes or appcast entries.
 
 `npm run build` derives `download/index.html` and `llms.txt` from
-`templates/download.html` and `templates/llms.txt`, plus all eight landing pages'
-release metadata and the sitemap. The HTML source templates carry a build-only
+`templates/download.html` and `templates/_llms.txt`, plus all eight landing pages'
+release metadata and the sitemap. Keep the leading underscore on `_llms.txt` so
+GitHub Pages publishes the generated `/llms.txt`, not its plain-text source.
+The HTML source templates carry a build-only
 noindex directive; generated pages remain indexable. The sitemap dates landing
 pages and the download page from `siteLastModified`, guides from their own date,
 and the changelog from its newest public release date.
