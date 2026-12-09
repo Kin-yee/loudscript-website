@@ -55,6 +55,7 @@ if (player) {
         else lightSentence(-1);
         if (state === "loading") {
             stopPreview();
+            document.dispatchEvent(new CustomEvent("loudscript:audio", { detail: "overture" }));
             audio.currentTime = 0;
             audio.play().catch(() => send("failed"));
         } else if (state !== "reading") {
@@ -166,6 +167,7 @@ if (player) {
             stopPreview();
             if (wasPlaying) return;
             send("stop");
+            document.dispatchEvent(new CustomEvent("loudscript:audio", { detail: "overture" }));
             playingCard = card;
             card.setAttribute("aria-pressed", "true");
             card.setAttribute("aria-label", card.dataset.labelStop);
@@ -176,4 +178,11 @@ if (player) {
             });
         });
     }
+
+    document.addEventListener("loudscript:audio", (event) => {
+        if (event.detail !== "overture") {
+            send("stop");
+            stopPreview();
+        }
+    });
 }
