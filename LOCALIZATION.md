@@ -1,37 +1,15 @@
 # Website localization
 
-## State
+## Sources
 
-The landing page and five SEO guides (selected text, screenshot OCR, offline voices, the app comparison, and PDF reading) support English, Traditional Chinese under `/zh-hant/`, Simplified Chinese under `/zh-hans/`, German under `/de/`, Spanish under `/es/`, French under `/fr/`, Japanese under `/ja/`, and Dutch under `/nl/`. Changelog, support, terms, and privacy pages remain English and are marked with `EN` on localized landing pages. The other guides also remain English. Localized guides mark links to them with `hreflang="en"` and name the language in the link text.
+Locale configuration lives in `scripts/locales.mjs`. Edit shared landing markup in `templates/landing.html`, landing copy in `locales/<id>.json`, non-Chinese guide translations in `locales/guides-<id>.json`, and Chinese guide translations in `scripts/build-localized-guides.mjs`. Run `npm test` to rebuild and validate, and commit the generated static HTML and `sitemap.xml`.
 
-## Edit and build
+Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `Apple`, `Supertonic`, `Kokoro`, `PocketTTS`, `Phonon`, `Read with LoudScript`) stay unchanged in translations and are enforced by `scripts/validate-localized-site.mjs`. Keep English-only page links marked per the validator (`EN` on landing pages, `hreflang="en"` plus language naming in localized guide link text).
 
-1. Edit shared markup in `templates/landing.html`.
-2. Edit source copy in `locales/en.json`.
-3. Add the same keys to every translated locale file.
-4. Edit Chinese guide translations in `scripts/build-localized-guides.mjs`, German guide translations in `locales/guides-de.json`, Spanish guide translations in `locales/guides-es.json`, French guide translations in `locales/guides-fr.json`, Japanese guide translations in `locales/guides-ja.json`, and Dutch guide translations in `locales/guides-nl.json` when guide source copy changes.
-5. Run `npm run build` to generate deployable HTML.
-6. Run `npm test` to validate translation parity, links, metadata, structured data, accessibility references, and sitemap coverage.
+## Regional tone and glossaries
 
-Generated files are committed because the site deploys as static files:
-
-- `index.html`
-- `zh-hant/index.html`
-- `zh-hans/index.html`
-- `de/index.html`
-- `es/index.html`
-- `fr/index.html`
-- `ja/index.html`
-- `nl/index.html`
-- `read-selected-text-aloud-mac/index.html` and all seven localized variants
-- `screenshot-ocr-text-to-speech-mac/index.html` and all seven localized variants
-- `offline-text-to-speech-mac/index.html` and all seven localized variants
-- `best-text-to-speech-app-for-mac/index.html` and all seven localized variants
-- `read-pdf-aloud-mac/index.html` and all seven localized variants
-
-## Traditional Chinese glossary
-
-Use Apple Taiwan terminology consistently. Preserve literal product commands, such as `Read with LoudScript`, when the app does not provide a localized command name.
+### Traditional Chinese (`zh-Hant`)
+Use Apple Taiwan terminology.
 
 | English | Traditional Chinese |
 | --- | --- |
@@ -48,34 +26,8 @@ Use Apple Taiwan terminology consistently. Preserve literal product commands, su
 | Email | 電子郵件 |
 | Details | 詳細資訊 |
 
-Product and engine names remain unchanged: LoudScript, macOS, Apple, Supertonic, Kokoro, and PocketTTS.
-
-## German glossary
-
-Use Apple Germany terminology consistently and address readers informally with `du`. Preserve literal product commands, such as `Read with LoudScript`, because the Mac app does not provide a localized command name.
-
-| English | German |
-| --- | --- |
-| Selected Text | Ausgewählter Text |
-| Screen OCR | Bildschirm-OCR |
-| PDF Reading | PDF vorlesen |
-| Reading History | Leseverlauf |
-| Voice & Playback | Stimme & Wiedergabe |
-| Background Playback | Wiedergabe im Hintergrund |
-| Local voices | Lokale Stimmen |
-| Apple silicon | Apple-Chip |
-| AI formatting | KI-Formatierung |
-| Accessibility | Bedienungshilfen |
-| Screen Recording | Bildschirmaufnahme |
-| System Settings | Systemeinstellungen |
-| Spoken Content | Lesen & Sprechen |
-| Text to Speech | Text-to-Speech / Text vorlesen |
-| Highlight | Hervorheben |
-| Privacy | Datenschutz |
-
-## Simplified Chinese glossary
-
-Use Apple China terminology consistently. Preserve literal product commands, such as `Read with LoudScript`, when the app does not provide a localized command name.
+### Simplified Chinese (`zh-Hans`)
+Use Apple China terminology.
 
 | English | Simplified Chinese |
 | --- | --- |
@@ -97,9 +49,30 @@ Use Apple China terminology consistently. Preserve literal product commands, suc
 | Email | 电子邮件 |
 | Details | 详细信息 |
 
-## Spanish glossary
+### German (`de`)
+Use Apple Germany terminology and address readers informally with `du`.
 
-Use Apple Spain terminology consistently and address readers informally with `tú`. Preserve literal product commands, such as `Read with LoudScript`, because the Mac app does not provide a localized command name.
+| English | German |
+| --- | --- |
+| Selected Text | Ausgewählter Text |
+| Screen OCR | Bildschirm-OCR |
+| PDF Reading | PDF vorlesen |
+| Reading History | Leseverlauf |
+| Voice & Playback | Stimme & Wiedergabe |
+| Background Playback | Wiedergabe im Hintergrund |
+| Local voices | Lokale Stimmen |
+| Apple silicon | Apple-Chip |
+| AI formatting | KI-Formatierung |
+| Accessibility | Bedienungshilfen |
+| Screen Recording | Bildschirmaufnahme |
+| System Settings | Systemeinstellungen |
+| Spoken Content | Lesen & Sprechen |
+| Text to Speech | Text-to-Speech / Text vorlesen |
+| Highlight | Hervorheben |
+| Privacy | Datenschutz |
+
+### Spanish (`es`)
+Use Apple Spain terminology and address readers informally with `tú`.
 
 | English | Spanish |
 | --- | --- |
@@ -120,9 +93,8 @@ Use Apple Spain terminology consistently and address readers informally with `t�
 | Text to Speech | Texto a voz |
 | Privacy | Privacidad |
 
-## French glossary
-
-Use Apple France terminology consistently and address readers formally with `vous`. Preserve literal product commands, such as `Read with LoudScript`, because the Mac app does not provide a localized command name.
+### French (`fr`)
+Use Apple France terminology and address readers formally with `vous`.
 
 | English | French |
 | --- | --- |
@@ -144,9 +116,8 @@ Use Apple France terminology consistently and address readers formally with `vou
 | Text to Speech | Synthèse vocale |
 | Privacy | Confidentialité |
 
-## Japanese glossary
-
-Use current Apple Japan terminology consistently and use polite, concise Japanese. Preserve literal product commands, such as `Read with LoudScript`, because the Mac app does not provide a localized command name.
+### Japanese (`ja`)
+Use current Apple Japan terminology in polite, concise Japanese.
 
 | English | Japanese |
 | --- | --- |
@@ -169,9 +140,8 @@ Use current Apple Japan terminology consistently and use polite, concise Japanes
 | Text to Speech | テキスト読み上げ / 音声読み上げ |
 | Privacy | プライバシー |
 
-## Dutch glossary
-
-Use current Apple Netherlands terminology consistently and address readers informally with `je`. Preserve literal product commands, such as `Read with LoudScript`, because the Mac app does not provide a localized command name.
+### Dutch (`nl`)
+Use current Apple Netherlands terminology and address readers informally with `je`.
 
 | English | Dutch |
 | --- | --- |
@@ -195,20 +165,13 @@ Use current Apple Netherlands terminology consistently and address readers infor
 
 ## Adding a locale
 
-1. Copy `locales/en.json` to a correctly cased BCP 47 locale filename.
-2. Translate every value without changing keys or product names.
-3. Add locale metadata and the output path in `scripts/build-localized-landing.mjs`.
-4. Add the locale to the language navigation and reciprocal `hreflang` links.
-5. Add its canonical URL and alternates to `sitemap.xml`.
-6. Add the locale specification to `scripts/validate-localized-site.mjs`.
-7. Build, validate, review at desktop/mobile widths, and obtain native-speaker approval before deployment.
+1. Register the canonical BCP 47 locale in `scripts/locales.mjs` and add its `hreflang` link in `templates/landing.html`.
+2. Copy `locales/en.json` to `locales/<id>.json` and add guide translations in `locales/guides-<id>.json` (wired in `scripts/build-localized-guides.mjs`), plus voice sample mapping in `data/voice-samples.json`.
+3. Run `npm test`, inspect desktop and mobile layouts, and obtain native-speaker approval before deploying.
 
-## SEO launch checklist
+## Manual SEO launch steps
 
-1. Deploy every generated locale page before, or atomically with, the sitemap that references it.
-2. Confirm `https://loudscript.app/zh-hans/`, `https://loudscript.app/zh-hant/`, `https://loudscript.app/de/`, `https://loudscript.app/es/`, `https://loudscript.app/fr/`, `https://loudscript.app/ja/`, and `https://loudscript.app/nl/` return HTTP 200 in production.
-3. Confirm the live pages retain their self-referencing canonicals and the complete reciprocal `en`, `zh-Hans`, `zh-Hant`, `de`, `es`, `fr`, `ja`, `nl`, and `x-default` hreflang set.
-4. Confirm the live sitemap contains the same alternate set for each localized URL, then submit it in Google Search Console and Bing Webmaster Tools.
-5. Inspect all localized URLs in Search Console after deployment and request indexing if discovery is delayed.
-6. Monitor impressions for `tekst-naar-spraak voor Mac`, `geselecteerde tekst voorlezen op Mac`, `schermafbeelding OCR Mac`, `offline tekst-naar-spraak voor Mac`, `Mac テキスト読み上げ`, `Mac 選択したテキスト 読み上げ`, `Mac スクリーンショット OCR`, `Mac オフライン 音声読み上げ`, `synthèse vocale pour Mac`, `lire du texte sélectionné sur Mac`, `OCR de capture d’écran sur Mac`, `synthèse vocale hors ligne sur Mac`, `texto a voz para Mac`, `leer texto seleccionado en Mac`, `OCR de capturas en Mac`, `texto a voz sin conexión para Mac`, `Text auf dem Mac vorlesen`, `Offline Text-to-Speech Mac`, `Mac 文本转语音`, `Mac 文字转语音`, `Mac 文字轉語音`, and related PDF/OCR queries before changing keyword targeting.
-7. Keep every guide's complete main content, metadata, schema, internal links, and reciprocal language annotations synchronized across all eight locales.
+1. Deploy generated locale pages before, or atomically with, the updated `sitemap.xml`.
+2. Confirm every live localized URL returns HTTP 200 with self-referencing canonicals and reciprocal `hreflang` links matching the live sitemap.
+3. Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools; inspect new localized URLs and request indexing if discovery is delayed.
+4. Monitor Search Console impressions for target regional queries (`tekst-naar-spraak voor Mac`, `Mac テキスト読み上げ`, `synthèse vocale pour Mac`, `texto a voz para Mac`, `Text auf dem Mac vorlesen`, `Mac 文本转语音`, `Mac 文字轉語音`, and related OCR/PDF terms) before adjusting keyword targeting.
