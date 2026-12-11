@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guideLastModified } from "./site-metadata.mjs";
+import { hreflangAlternates, locales as allLocales, localizedLocales, siteUrl } from "./locales.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const german = JSON.parse(
@@ -411,15 +412,7 @@ const pdf = {
   "Use Kokoro without Python": { zhHant: "不用 Python 使用 Kokoro（英文頁面）", zhHans: "无需 Python 使用 Kokoro（英文页面）" }
 };
 
-const locales = [
-  { id: "zh-Hant", key: "zhHant", prefix: "/zh-hant", ogLocale: "zh_TW", ogAlternates: ["en_US", "zh_CN", "de_DE", "es_ES", "fr_FR", "ja_JP", "nl_NL"], languageAria: "語言選擇" },
-  { id: "zh-Hans", key: "zhHans", prefix: "/zh-hans", ogLocale: "zh_CN", ogAlternates: ["en_US", "zh_TW", "de_DE", "es_ES", "fr_FR", "ja_JP", "nl_NL"], languageAria: "语言选择" },
-  { id: "de", key: "de", prefix: "/de", ogLocale: "de_DE", ogAlternates: ["en_US", "zh_TW", "zh_CN", "es_ES", "fr_FR", "ja_JP", "nl_NL"], languageAria: "Sprachauswahl" },
-  { id: "es", key: "es", prefix: "/es", ogLocale: "es_ES", ogAlternates: ["en_US", "zh_TW", "zh_CN", "de_DE", "fr_FR", "ja_JP", "nl_NL"], languageAria: "Selección de idioma" },
-  { id: "fr", key: "fr", prefix: "/fr", ogLocale: "fr_FR", ogAlternates: ["en_US", "zh_TW", "zh_CN", "de_DE", "es_ES", "ja_JP", "nl_NL"], languageAria: "Sélection de la langue" },
-  { id: "ja", key: "ja", prefix: "/ja", ogLocale: "ja_JP", ogAlternates: ["en_US", "zh_TW", "zh_CN", "de_DE", "es_ES", "fr_FR", "nl_NL"], languageAria: "言語を選択" },
-  { id: "nl", key: "nl", prefix: "/nl", ogLocale: "nl_NL", ogAlternates: ["en_US", "zh_TW", "zh_CN", "de_DE", "es_ES", "fr_FR", "ja_JP"], languageAria: "Taalkeuze" }
-];
+const englishLocale = allLocales[0];
 
 const translations = { ...common, ...selected, ...ocr, ...offline, ...chooser, ...pdf };
 const sourceKeys = Object.keys(translations).sort();
@@ -435,9 +428,9 @@ for (const [localeId, localized] of Object.entries(externalTranslations)) {
 
 const englishOnlyLink = /href="\/(?:speechify-alternative-mac\/|elevenreader-mac\/|kokoro-tts-mac\/|text-to-audio-file-mac\/|loudscript-mac-vs-ios\/|support\.html|privacy\.html)"(?! hreflang=)/g;
 
-export const localizedGuideText = Object.fromEntries(locales.map((locale) => [
+export const localizedGuideText = Object.fromEntries(localizedLocales.map((locale) => [
   locale.id,
-  Object.fromEntries(Object.entries(translations).map(([source, targets]) => [source, externalTranslations[locale.id]?.[source] ?? targets[locale.key]]))
+  Object.fromEntries(Object.entries(translations).map(([source, targets]) => [source, externalTranslations[locale.id]?.[source] ?? targets[locale.guideKey]]))
 ]));
 // One pass, longest source first, so a short source never rewrites text that a longer source already translated.
 export const guideSourcePattern = new RegExp(
@@ -449,31 +442,26 @@ function replaceAllLiteral(source, search, replacement) {
   return source.split(search).join(replacement);
 }
 
-function alternateLinks(route) {
+function ogLocaleTags(locale) {
   return [
-    `<link rel="alternate" hreflang="en" href="https://loudscript.app/${route}/">`,
-    `<link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/${route}/">`,
-    `<link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/${route}/">`,
-    `<link rel="alternate" hreflang="de" href="https://loudscript.app/de/${route}/">`,
-    `<link rel="alternate" hreflang="es" href="https://loudscript.app/es/${route}/">`,
-    `<link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/${route}/">`,
-    `<link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/${route}/">`,
-    `<link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/${route}/">`,
-    `<link rel="alternate" hreflang="x-default" href="https://loudscript.app/${route}/">`
-  ].map((line) => `    ${line}`).join("\n");
+    `    <meta property="og:locale" content="${locale.ogLocale}">`,
+    ...locale.ogAlternateLocales.map((value) => `    <meta property="og:locale:alternate" content="${value}">`)
+  ].join("\n");
+}
+
+function alternateLinks(route) {
+  return hreflangAlternates(route)
+    .map(([lang, href]) => `    <link rel="alternate" hreflang="${lang}" href="${href}">`)
+    .join("\n");
 }
 
 function languageNavigation(route, current, ariaLabel) {
-  const options = [
-    { id: "en", href: `/${route}/`, lang: "en", label: "English" },
-    { id: "zh-Hant", href: `/zh-hant/${route}/`, lang: "zh-Hant", label: "繁體中文" },
-    { id: "zh-Hans", href: `/zh-hans/${route}/`, lang: "zh-Hans", label: "简体中文" },
-    { id: "de", href: `/de/${route}/`, lang: "de", label: "Deutsch" },
-    { id: "es", href: `/es/${route}/`, lang: "es", label: "Español" },
-    { id: "fr", href: `/fr/${route}/`, lang: "fr", label: "Français" },
-    { id: "ja", href: `/ja/${route}/`, lang: "ja", label: "日本語" },
-    { id: "nl", href: `/nl/${route}/`, lang: "nl", label: "Nederlands" }
-  ];
+  const options = allLocales.map((entry) => ({
+    id: entry.id,
+    href: `${entry.pathPrefix}/${route}/`,
+    lang: entry.lang,
+    label: entry.nativeLabel
+  }));
   const currentOption = options.find((option) => option.id === current);
   const links = options.map((option) => {
     const currentAttribute = option.id === current ? ' aria-current="page"' : "";
@@ -523,12 +511,12 @@ function enhanceEnglish(html, guide) {
   html = html.replace(/\n\s*<meta property="og:locale:alternate" content="[^"]+">/g, "");
   html = html.replace(
     '    <meta property="og:locale" content="en_US">',
-    '    <meta property="og:locale" content="en_US">\n    <meta property="og:locale:alternate" content="zh_TW">\n    <meta property="og:locale:alternate" content="zh_CN">\n    <meta property="og:locale:alternate" content="de_DE">\n    <meta property="og:locale:alternate" content="es_ES">\n    <meta property="og:locale:alternate" content="fr_FR">\n    <meta property="og:locale:alternate" content="ja_JP">\n    <meta property="og:locale:alternate" content="nl_NL">'
+    ogLocaleTags(englishLocale)
   );
   if (!/"inLanguage":\s*"en"/.test(html)) {
     html = html.replace(`          "@type": "${guide.schemaType}",`, `          "@type": "${guide.schemaType}",\n          "inLanguage": "en",`);
   }
-  const nav = languageNavigation(guide.route, "en", "Language selection");
+  const nav = languageNavigation(guide.route, englishLocale.id, englishLocale.languageAria);
   if (/\s*<!-- GUIDE_LANGUAGE_NAV_START -->[\s\S]*?<!-- GUIDE_LANGUAGE_NAV_END -->/.test(html)) {
     html = html.replace(/\s*<!-- GUIDE_LANGUAGE_NAV_START -->[\s\S]*?<!-- GUIDE_LANGUAGE_NAV_END -->/, `\n${nav}`);
   } else {
@@ -541,24 +529,24 @@ function localize(base, guide, locale) {
   let html = base
     .replace('<html lang="en">', `<html lang="${locale.id}">`)
     .replace(/("inLanguage":\s*)"en"/, `$1"${locale.id}"`)
-    .replace('    <meta property="og:locale" content="en_US">\n    <meta property="og:locale:alternate" content="zh_TW">\n    <meta property="og:locale:alternate" content="zh_CN">\n    <meta property="og:locale:alternate" content="de_DE">\n    <meta property="og:locale:alternate" content="es_ES">\n    <meta property="og:locale:alternate" content="fr_FR">\n    <meta property="og:locale:alternate" content="ja_JP">\n    <meta property="og:locale:alternate" content="nl_NL">', `    <meta property="og:locale" content="${locale.ogLocale}">\n${locale.ogAlternates.map((value) => `    <meta property="og:locale:alternate" content="${value}">`).join("\n")}`)
+    .replace(ogLocaleTags(englishLocale), ogLocaleTags(locale))
     .replace(/\s*<!-- GUIDE_LANGUAGE_NAV_START -->[\s\S]*?<!-- GUIDE_LANGUAGE_NAV_END -->/, `\n${languageNavigation(guide.route, locale.id, locale.languageAria)}`);
 
   html = html.replace(guideSourcePattern, (source) => localizedGuideText[locale.id][source]);
 
-  const canonical = `https://loudscript.app/${guide.route}/`;
-  html = replaceAllLiteral(html, canonical, `https://loudscript.app${locale.prefix}/${guide.route}/`);
+  const canonical = `${siteUrl}/${guide.route}/`;
+  html = replaceAllLiteral(html, canonical, `${siteUrl}${locale.pathPrefix}/${guide.route}/`);
   html = html.replace(/\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "");
   html = html.replace(
-    `    <link rel="canonical" href="https://loudscript.app${locale.prefix}/${guide.route}/">`,
-    `    <link rel="canonical" href="https://loudscript.app${locale.prefix}/${guide.route}/">\n${alternateLinks(guide.route)}`
+    `    <link rel="canonical" href="${siteUrl}${locale.pathPrefix}/${guide.route}/">`,
+    `    <link rel="canonical" href="${siteUrl}${locale.pathPrefix}/${guide.route}/">\n${alternateLinks(guide.route)}`
   );
   html = html
-    .replaceAll('href="/"', `href="${locale.prefix}/"`)
-    .replaceAll('href="/#guides"', `href="${locale.prefix}/#guides"`)
-    .replace(/("item":\s*)"https:\/\/loudscript\.app\/"/g, `$1"https://loudscript.app${locale.prefix}/"`);
+    .replaceAll('href="/"', `href="${locale.pathPrefix}/"`)
+    .replaceAll('href="/#guides"', `href="${locale.pathPrefix}/#guides"`)
+    .replace(/("item":\s*)"https:\/\/loudscript\.app\/"/g, `$1"${siteUrl}${locale.pathPrefix}/"`);
   for (const related of guides) {
-    html = html.replaceAll(`href="/${related.route}/"`, `href="${locale.prefix}/${related.route}/"`);
+    html = html.replaceAll(`href="/${related.route}/"`, `href="${locale.pathPrefix}/${related.route}/"`);
   }
   html = html.replace(englishOnlyLink, '$& hreflang="en"');
   if (locale.id === "ja") {
@@ -582,8 +570,8 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
     await writeFile(sourcePath, english, "utf8");
     console.log(`Built ${guide.route}/index.html`);
 
-    for (const locale of locales) {
-      const outputPath = path.join(siteRoot, locale.prefix.slice(1), guide.route, "index.html");
+    for (const locale of localizedLocales) {
+      const outputPath = path.join(siteRoot, locale.slug, guide.route, "index.html");
       await mkdir(path.dirname(outputPath), { recursive: true });
       await writeFile(outputPath, localize(english, guide, locale), "utf8");
       console.log(`Built ${path.relative(siteRoot, outputPath)}`);

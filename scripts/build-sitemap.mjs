@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guideLastModified, siteLastModified } from "./site-metadata.mjs";
+import { hreflangAlternates, locales, localizedUrl, siteUrl } from "./locales.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const changelogLastModified = publicReleaseLastModified(
@@ -39,17 +40,6 @@ function publicReleaseLastModified(html) {
   return dates.sort().at(-1);
 }
 
-const siteUrl = "https://loudscript.app";
-const locales = [
-  { lang: "en", prefix: "" },
-  { lang: "zh-Hant", prefix: "/zh-hant" },
-  { lang: "zh-Hans", prefix: "/zh-hans" },
-  { lang: "de", prefix: "/de" },
-  { lang: "es", prefix: "/es" },
-  { lang: "fr", prefix: "/fr" },
-  { lang: "ja", prefix: "/ja" },
-  { lang: "nl", prefix: "/nl" }
-];
 const routes = [
   { route: "", lastModified: siteLastModified },
   ...Object.entries(guideLastModified).map(([route, lastModified]) => ({ route, lastModified }))
@@ -69,22 +59,16 @@ const staticPages = [
   { route: "changelog.html", lastModified: changelogLastModified }
 ];
 
-function localizedUrl(prefix, route) {
-  return `${siteUrl}${prefix}/${route ? `${route}/` : ""}`;
-}
-
 function alternateLines(route) {
-  const lines = locales.map(({ lang, prefix }) =>
-    `    <xhtml:link rel="alternate" hreflang="${lang}" href="${localizedUrl(prefix, route)}" />`
-  );
-  lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${localizedUrl("", route)}" />`);
-  return lines.join("\n");
+  return hreflangAlternates(route)
+    .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />`)
+    .join("\n");
 }
 
 const localizedBlocks = routes.flatMap(({ route, lastModified }) =>
-  locales.map(({ prefix }) => [
+  locales.map((locale) => [
     "  <url>",
-    `    <loc>${localizedUrl(prefix, route)}</loc>`,
+    `    <loc>${localizedUrl(locale, route)}</loc>`,
     `    <lastmod>${lastModified}</lastmod>`,
     alternateLines(route),
     "  </url>"

@@ -4,13 +4,14 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { locales } from "./locales.mjs";
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : defaultRoot;
 const heroSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 908px) calc(100vw - 50px), 858px";
 const heroSource = '<source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">';
 const heroSrcset = "/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w";
-const pages = ["templates/landing.html", "index.html", "zh-hant/index.html", "zh-hans/index.html", "de/index.html", "es/index.html", "fr/index.html", "ja/index.html", "nl/index.html"];
+const pages = ["templates/landing.html", ...locales.map((locale) => locale.output)];
 const candidates = [
   ["images/mac/mac-main-window-640.webp", 640, 353],
   ["images/mac/mac-main-window-1280.webp", 1280, 705],
