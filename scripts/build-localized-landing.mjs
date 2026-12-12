@@ -96,6 +96,7 @@ for (const locale of locales) {
     .replaceAll("{{htmlLang}}", locale.htmlLang)
     .replaceAll("{{textDirection}}", locale.textDirection)
     .replaceAll("{{canonicalUrl}}", locale.canonical)
+    .replaceAll("{{guideLibraryUrl}}", `${locale.pathPrefix}/guides/`)
     .replaceAll("{{selectedGuideUrl}}", `${locale.pathPrefix}/read-selected-text-aloud-mac/`)
     .replaceAll("{{ocrGuideUrl}}", `${locale.pathPrefix}/screenshot-ocr-text-to-speech-mac/`)
     .replaceAll("{{offlineGuideUrl}}", `${locale.pathPrefix}/offline-text-to-speech-mac/`)

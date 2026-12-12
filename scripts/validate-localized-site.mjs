@@ -1,3 +1,4 @@
+import { withoutGuideLayout } from "./guide-layout.mjs";
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,13 +27,13 @@ const guideRoutes = [
 ];
 const firstPartySeoPages = [
   { route: "download", schemaType: "SoftwareApplication", titlePhrase: "Download LoudScript for Mac", lastModified: siteLastModified },
-  { route: "speechify-alternative-mac", schemaType: "TechArticle", titlePhrase: "Speechify Alternative for Mac", lastModified: "2026-11-14" },
-  { route: "elevenreader-mac", schemaType: "TechArticle", titlePhrase: "ElevenReader Mac App", lastModified: "2026-11-14" },
-  { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-08-20" },
+  { route: "speechify-alternative-mac", schemaType: "TechArticle", titlePhrase: "Speechify Alternative for Mac", lastModified: "2026-12-12" },
+  { route: "elevenreader-mac", schemaType: "TechArticle", titlePhrase: "ElevenReader Mac App", lastModified: "2026-12-12" },
+  { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-12-12" },
   { route: "macos-text-to-speech", schemaType: "TechArticle", titlePhrase: "macOS Text to Speech", lastModified: "2026-12-12" },
   { route: "kokoro-tts-mac", schemaType: "TechArticle", titlePhrase: "Kokoro TTS on Mac", lastModified: "2026-12-12" },
-  { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-11-30" },
-  { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-12-11" }
+  { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-12-12" },
+  { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-12-12" }
 ];
 const voiceSamples = JSON.parse(await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8"));
 const allOgLocales = localeSpecs.map(({ ogLocale }) => ogLocale);
@@ -74,7 +75,6 @@ const landingTokenExceptions = new Set([
 ]);
 const guideTokenExceptions = new Set([
   // Meta descriptions stay within the 120-170 character SEO budget while the title names LoudScript.
-  "de:read-pdf-aloud-mac:metaDescription|LoudScript",
   "fr:screenshot-ocr-text-to-speech-mac:metaDescription|LoudScript"
 ]);
 
@@ -303,6 +303,10 @@ for (const spec of localeSpecs) {
   );
 
   assert(!/\{\{{?[^{}]+}?\}\}/.test(html), `${spec.output}: unresolved template token`);
+  // The landing builder replaces literal strings. Keep reader emails verbatim in every locale.
+  for (const [quote] of template.matchAll(/<blockquote id="quote-[^"]+">[^<]+<\/blockquote>/g)) {
+    assert(html.includes(quote), `${spec.output}: a reader quote was changed by localization`);
+  }
   assert(html.includes(`<html lang="${spec.lang}" dir="ltr">`), `${spec.output}: incorrect html lang`);
   assert(html.includes(`<link rel="canonical" href="${spec.canonical}">`), `${spec.output}: incorrect canonical`);
   assert(html.includes(`<meta property="og:locale" content="${spec.ogLocale}">`), `${spec.output}: incorrect Open Graph locale`);
@@ -490,6 +494,25 @@ for (const page of firstPartySeoPages) {
   for (const url of new Set(localUrls)) await assertLocalTargetExists(url, outputPath);
 }
 
+// Checking matched translations alone misses new English paragraphs without a dictionary key.
+const sharedGuideNames = /\b(?:Read with LoudScript|LoudScript|Ho Ye Lam|PDF|Supertonic|Kokoro|PocketTTS|Phonon|Speechify|NaturalReader|ElevenReader|Voice Dream Reader|Aloud|M4A|Sandbook)\b/g;
+function assertGuideCopyCovered(route, html, entity) {
+  const article = html.match(/<article class="seo-page">([\s\S]*?)<\/article>/)?.[1];
+  assert(article, `${route}: missing guide article`);
+  const copy = [
+    article,
+    html.match(/<title>(.*?)<\/title>/)?.[1],
+    ...Array.from(html.matchAll(/<meta (?:name|property)="(?:description|(?:og|twitter):(?:title|description))" content="([^"]+)"/g), match => match[1]),
+    entity.name, entity.headline, entity.description,
+    ...(entity.step ?? []).flatMap(step => [step.name, step.text])
+  ];
+  for (const fragment of copy.filter(Boolean)) {
+    const residual = fragment.replace(guideSourcePattern, " ").replace(/<[^>]*>/g, " ")
+      .replace(sharedGuideNames, " ").replace(/\s+/g, " ").trim();
+    assert(!/[a-z]/i.test(residual), `${route}: missing guide translation keys for "${residual}"`);
+  }
+}
+
 const guideTitles = new Set();
 const guideDescriptions = new Set();
 let checkedEnglishOnlyGuideLinks = 0;
@@ -553,6 +576,7 @@ for (const guide of guideRoutes) {
     assert(mainEntity?.inLanguage === locale.lang, `${output}: schema language is incorrect`);
     assert(mainEntity?.mainEntityOfPage === canonical, `${output}: schema canonical is incorrect`);
     assert(mainEntity?.dateModified === guideLastModified[guide.route], `${output}: schema modification date is stale`);
+    if (locale.id === "en") assertGuideCopyCovered(guide.route, englishGuide, mainEntity);
     assert(breadcrumb?.itemListElement?.[0]?.item === `https://loudscript.app/${prefix}`, `${output}: breadcrumb home is not the ${locale.id} homepage`);
     assert(breadcrumb?.itemListElement?.[1]?.item === canonical, `${output}: breadcrumb canonical is incorrect`);
 
@@ -566,7 +590,7 @@ for (const guide of guideRoutes) {
         ">Guides<"
       ];
       for (const phrase of untranslated) assert(!html.includes(phrase), `${output}: untranslated English remains: ${phrase}`);
-      for (const [source] of englishGuide.matchAll(guideSourcePattern)) {
+      for (const [source] of withoutGuideLayout(englishGuide).matchAll(guideSourcePattern)) {
         const target = localizedGuideText[locale.id][source];
         assert(html.includes(target), `${output}: translation of "${source}" is missing or was rewritten by another key. Expected "${target}"`);
       }

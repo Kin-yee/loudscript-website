@@ -37,7 +37,7 @@
           "headline": "LoudScript for Mac help",
           "description": "How to turn on AI formatting, download and remove speech models, change voices, use the keyboard shortcuts, and allow the permissions LoudScript for Mac uses.",
           "datePublished": "2026-11-15",
-          "dateModified": "2026-12-11",
+          "dateModified": "2026-12-12",
           "inLanguage": "en",
           "image": "https://loudscript.app/images/mac/help/turn-on-ai-formatting-poster.webp",
           "author": { "@id": "https://loudscript.app/#creator" },
@@ -54,19 +54,64 @@
       ]
     }
     </script>
-</head>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=b9a32f5e81"></script>
+    <!-- LIBRARY_END --></head>
 <body class="mac-page">
     <main class="mac-shell">
         <header class="mac-nav">
             <a href="/" class="mac-brand" aria-label="Go to LoudScript home page"><img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScript app icon" width="44" height="44"><span>LoudScript</span></a>
-            <nav class="mac-nav-links" aria-label="Page navigation"><a href="/">Overview</a><a href="/#guides">Guides</a><a href="/support.html">Support</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">Download DMG</a></nav>
+            <nav class="mac-nav-links" aria-label="Page navigation"><a href="/">Overview</a><a href="/guides/">Guides</a><a href="/support.html">Support</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">Download DMG</a></nav>
         </header>
-        <article class="seo-page">
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Guides</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="Search guides" placeholder="Search guides" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Mac text-to-speech guides">
+                    <div class="guide-group">
+                        <b>Get started</b>
+                        <a href="/guides/" hreflang="en" data-guide="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Introduction</a>
+                        <a href="/help/" hreflang="en" data-guide="help" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>Settings & shortcuts</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Reading</b>
+                        <a href="/read-selected-text-aloud-mac/" hreflang="en" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>Selected text</a>
+                        <a href="/read-pdf-aloud-mac/" hreflang="en" data-guide="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDFs</a>
+                        <a href="/screenshot-ocr-text-to-speech-mac/" hreflang="en" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>Screenshots & OCR</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Voices & audio</b>
+                        <a href="/offline-text-to-speech-mac/" hreflang="en" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Offline voices</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro</a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export audio</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Comparisons</b>
+                        <a href="/best-text-to-speech-app-for-mac/" hreflang="en" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Mac reading apps</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>Built-in Mac speech</a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify</a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader</a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac vs. iPhone & iPad</a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>No guides found. Try a different term.</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/">LoudScript</a> / Help</p>
                 <h1>LoudScript for Mac help</h1>
-                <p class="seo-lede">How to turn on the features that start off, and where to find every setting.</p>
-                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 11, 2026</p>
+                <p class="seo-lede">Choose a voice, set up keyboard shortcuts and give LoudScript permission to read text from other apps.</p>
+                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 12, 2026</p>
             </header>
 
             <nav class="seo-section" aria-labelledby="help-topics">
@@ -85,7 +130,8 @@
 
             <section class="seo-section" aria-labelledby="ai-formatting">
                 <h2 id="ai-formatting">How do I turn on AI formatting?</h2>
-                <p>AI formatting fixes typos, doubled words, missing full stops, and footnote markers before LoudScript reads text aloud. It is off by default.</p>
+                <p>AI formatting can correct typos and punctuation or remove repeated words and footnote markers before playback. It can also change the wording. It’s off by default.</p>
+                <p><strong>Requires an internet connection.</strong> LoudScript sends the text through its server to an AI provider, which can delay playback. Leave this setting off to keep the text on your Mac. See the <a href="/privacy.html">privacy policy</a> for details.</p>
                 <ol class="seo-steps">
                     <li>Open Settings (<kbd>⌘</kbd> <kbd>,</kbd>).</li>
                     <li>Click <strong>Playback</strong>.</li>
@@ -101,17 +147,18 @@
 
             <section class="seo-section" aria-labelledby="download-model">
                 <h2 id="download-model">How do I download a speech model?</h2>
-                <p>Apple System voices are built in. Other models download once, then work offline.</p>
+                <p>You can start with an Apple System voice. For offline listening, download the model, language and voice you want and play a sample while you’re still online. Some voice files download on first use.</p>
                 <ol class="seo-steps">
                     <li>Open <strong>Settings › Models</strong>.</li>
-                    <li>Click <strong>Download</strong> next to a model.</li>
+                    <li>For Kokoro or PocketTTS, check the language under <strong>Model Details</strong>. Each language needs its own download.</li>
+                    <li>Click <strong>Download</strong> next to the model.</li>
                     <li>Click <strong>Use</strong> next to the model, unless it already shows <strong>Active</strong>.</li>
                 </ol>
                 <figure class="seo-figure seo-figure-narrow">
                     <a href="/images/mac/help/settings-models-download.webp"><img src="/images/mac/help/settings-models-download.webp" width="560" height="590" loading="lazy" alt="Settings window, Models tab, showing No models downloaded. Apple System is marked Active. Supertonic and Kokoro each have a Download button with the size in brackets."></a>
                     <figcaption>Settings › Models.</figcaption>
                 </figure>
-                <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">Languages</th><th scope="col">Macs</th></tr></thead><tbody>
+                <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th scope="col">Model</th><th scope="col">Approx. download</th><th scope="col">Languages</th><th scope="col">Macs</th></tr></thead><tbody>
                     <tr><th scope="row">Apple System</th><td>Built in</td><td>Every language with an Apple voice on your Mac</td><td>Intel and Apple silicon</td></tr>
                     <tr><th scope="row">Supertonic</th><td>419.4 MB</td><td>31 languages</td><td>Intel and Apple silicon</td></tr>
                     <tr><th scope="row">Kokoro (beta)</th><td>320 MB</td><td>English and Mandarin Chinese</td><td>Apple silicon only</td></tr>
@@ -126,13 +173,13 @@
                 <ol class="seo-steps">
                     <li>Open <strong>Settings › Models</strong>.</li>
                     <li>Click <strong>Model Details</strong> under the model.</li>
-                    <li>Choose a voice from the <strong>Voice</strong> menu.</li>
+                    <li>Choose a voice from the <strong>Voice</strong> menu. Changing the language may require another download.</li>
                 </ol>
                 <h3>Remove a model</h3>
                 <ol class="seo-steps">
                     <li>Open <strong>Settings › Models</strong>.</li>
                     <li>Click <strong>⋯</strong> next to the model, then <strong>Remove…</strong>.</li>
-                    <li>Click <strong>Remove</strong>.</li>
+                    <li>Click <strong>Remove</strong>. If you remove the active model, LoudScript switches to Apple System. Manage Apple voices in System Settings under Accessibility.</li>
                 </ol>
                 <figure class="seo-figure seo-figure-narrow">
                     <a href="/images/mac/help/settings-models-installed.webp"><img src="/images/mac/help/settings-models-installed.webp" width="584" height="515" loading="lazy" alt="Settings window, Models tab, with downloaded models using 574.7 MB. Supertonic is Active, its Model Details are open with a Voice menu set to M1, and its ⋯ menu is open showing Remove."></a>
@@ -143,7 +190,7 @@
             <section class="seo-section" aria-labelledby="selected-text">
                 <h2 id="selected-text">How do I read selected text in other apps?</h2>
                 <p>Select text, then press <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd>. Or Control-click it and choose Services › <strong>Read with LoudScript</strong>.</p>
-                <p>To allow the shortcut:</p>
+                <p>The Services menu works without Accessibility access. To let the shortcut read a selection directly, follow these steps.</p>
                 <ol class="seo-steps">
                     <li>Open <strong>Settings › Permissions</strong>.</li>
                     <li>Click <strong>Open Accessibility Settings</strong>.</li>
@@ -157,8 +204,8 @@
 
             <section class="seo-section" aria-labelledby="screen-text">
                 <h2 id="screen-text">How do I read text on screen?</h2>
-                <p>Press <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd> with nothing selected, then drag over the text.</p>
-                <p>To allow screen capture:</p>
+                <p>Clear any selection, press <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd> and drag over the text. LoudScript uses on-device text recognition. Small or blurry text can be hard to recognize.</p>
+                <p>Screen capture needs Screen Recording access. If neither permission is on, the shortcut takes you to Accessibility first. To open the correct macOS settings, start in LoudScript.</p>
                 <ol class="seo-steps">
                     <li>Open <strong>Settings › Permissions</strong>.</li>
                     <li>Click <strong>Open Screen Recording Settings</strong>.</li>
@@ -173,22 +220,27 @@
                     <li><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>P</kbd> pauses or resumes. With nothing playing, it works like <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd>.</li>
                     <li><kbd>Esc</kbd> stops reading while the floating player is open.</li>
                 </ul>
-                <p>Change them in <strong>Settings › Shortcuts</strong>.</p>
+                <p>Change the shortcuts for reading and pausing in <strong>Settings › Shortcuts</strong>. You can also assign two optional shortcuts there.</p>
+                <ul>
+                    <li><strong>Read Clipboard Shortcut</strong> reads text you’ve copied without requiring Accessibility access.</li>
+                    <li><strong>Read from Cursor Shortcut</strong> reads from the cursor to the end of the current paragraph in supported editors. It requires Accessibility access.</li>
+                </ul>
+                <p>To read newly copied text automatically, enable <strong>Settings › Playback › Auto-Read Copied Text</strong>. Turn it off before copying anything you don’t want read aloud.</p>
             </section>
 
             <section class="seo-section" aria-labelledby="automation">
                 <h2 id="automation">Shortcuts and automation</h2>
-                <p>Starting in LoudScript 0.1.55, LoudScript works with Apple Shortcuts, Spotlight, the macOS Share menu, the bundled <code>loudscript</code> terminal command, and the <code>loudscript://</code> URL scheme. Every App Intent runs in the background without pulling LoudScript to the front.</p>
+                <p>LoudScript 0.1.55 and later includes actions for Apple Shortcuts, a Share menu extension, a command-line tool and a URL scheme.</p>
 
                 <h3>Apple Shortcuts recipes</h3>
                 <p>Open Apple Shortcuts and search for <strong>LoudScript</strong> to combine these built-in actions into shareable workflows:</p>
                 <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th scope="col">Workflow</th><th scope="col">How to build or trigger it</th></tr></thead><tbody>
                     <tr><th scope="row">Read selected text</th><td>Create a Quick Action receiving <strong>Text</strong> from any app and connect it to <strong>Read Text</strong> (LoudScript), or use <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd> and Services › <strong>Read with LoudScript</strong>.</td></tr>
                     <tr><th scope="row">Read clipboard</th><td>Run the built-in <strong>Read Clipboard</strong> App Shortcut from Shortcuts, Spotlight, or Siri (<em>"Read clipboard with LoudScript"</em>). No Accessibility permission is required.</td></tr>
-                    <tr><th scope="row">Read a Safari article or web page</th><td>Click <strong>Share › Share to LoudScript</strong> in Safari to extract and speak the article directly, or connect <strong>Get Article using Safari Reader</strong> to <strong>Read Text</strong> (LoudScript) in Shortcuts.</td></tr>
+                    <tr><th scope="row">Read a Safari article or web page</th><td>In Safari, choose <strong>Share › Share to LoudScript</strong>. LoudScript needs internet access to load the page. If it can’t retrieve the article, for example on a site that requires sign-in, select and read the text instead.</td></tr>
                     <tr><th scope="row">Read a PDF file</th><td>Use <strong>Read PDF</strong> (LoudScript) with a PDF file and optional <strong>Start Page</strong> and <strong>End Page</strong> values (up to 50 consecutive pages per import).</td></tr>
-                    <tr><th scope="row">Save text as a WAV audio file</th><td>Connect any text input to <strong>Export Text to Audio</strong> (LoudScript), then pass the returned WAV file to <strong>Save File</strong> or <strong>Share</strong>.</td></tr>
-                    <tr><th scope="row">Control playback</th><td>Use <strong>Play or Pause</strong>, <strong>Stop Playback</strong>, or <strong>Control Playback</strong> from Shortcuts, Spotlight, or a Stream Deck.</td></tr>
+                    <tr><th scope="row">Save text as a WAV audio file</th><td>Choose an Apple or downloaded Supertonic voice, then connect a text input to <strong>Export Text to Audio</strong> (LoudScript), then pass the returned WAV file to <strong>Save File</strong> or <strong>Share</strong>.</td></tr>
+                    <tr><th scope="row">Control playback</th><td>Run <strong>Play or Pause</strong> or <strong>Stop Playback</strong> from Spotlight or Shortcuts. In Shortcuts, use <strong>Control Playback</strong> to choose a specific action.</td></tr>
                 </tbody></table></div>
 
                 <h3>Command-line tool</h3>
@@ -205,7 +257,7 @@ loudscript toggle</code>
                 <ul>
                     <li><code>loudscript://read?text=Hello%20world</code> reads URL-encoded text aloud.</li>
                     <li><code>loudscript://clipboard</code> reads the current clipboard text aloud.</li>
-                    <li><code>loudscript://open?file=/Users/you/Documents/paper.pdf</code> opens a local PDF or plain-text file.</li>
+                    <li><code>loudscript://open?file=/Users/you/Documents/paper.pdf</code> opens a local PDF or plain-text file. Replace the example path with the full path to your file, using <code>%20</code> for spaces.</li>
                     <li><code>loudscript://toggle</code>, <code>loudscript://pause</code>, <code>loudscript://resume</code>, and <code>loudscript://stop</code> control active playback.</li>
                 </ul>
             </section>
@@ -235,7 +287,21 @@ loudscript toggle</code>
             </section>
 
             <section class="seo-section" aria-labelledby="help-more"><h2 id="help-more">Related Mac guides</h2><div class="seo-related"><a href="/read-selected-text-aloud-mac/">Read selected text aloud</a><a href="/offline-text-to-speech-mac/">Compare offline voices</a><a href="/read-pdf-aloud-mac/">Read a PDF aloud</a><a href="/text-to-audio-file-mac/">Save speech as an audio file</a></div></section>
-        </article>
+        </article><!-- LIBRARY_START -->
+        <nav class="guide-outline" aria-label="On this page">
+            <b>On this page</b>
+            <a href="#help-topics">Jump to a topic</a>
+            <a href="#ai-formatting">How do I turn on AI formatting?</a>
+            <a href="#download-model">How do I download a speech model?</a>
+            <a href="#remove-model">How do I change a voice or remove a model?</a>
+            <a href="#selected-text">How do I read selected text in other apps?</a>
+            <a href="#screen-text">How do I read text on screen?</a>
+            <a href="#shortcuts">What do the keyboard shortcuts do?</a>
+            <a href="#automation">Shortcuts and automation</a>
+            <a href="#all-settings">Where are the other settings?</a>
+            <a href="#help-contact">Still stuck?</a>
+            <a href="#help-more">Related Mac guides</a>
+        </nav><!-- LIBRARY_END -->
     </main>
     <footer class="mac-footer"><nav class="mac-footer-links" aria-label="Footer navigation"><a href="/">LoudScript</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56">Download</a><a href="/changelog.html">Changelog</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav><p class="mac-footer-credit">Made by <a href="https://hoyelam.com/" rel="author">Hoye Lam</a> · ©2026 Kin-Yee</p></footer>
 </body>

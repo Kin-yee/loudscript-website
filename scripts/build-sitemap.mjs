@@ -42,20 +42,21 @@ function publicReleaseLastModified(html) {
 
 const routes = [
   { route: "", lastModified: siteLastModified },
+  { route: "guides", lastModified: siteLastModified },
   ...Object.entries(guideLastModified).map(([route, lastModified]) => ({ route, lastModified }))
 ];
 const staticPages = [
   { route: "download/", lastModified: siteLastModified },
   { route: "theme/", lastModified: "2026-12-11" },
-  { route: "speechify-alternative-mac/", lastModified: "2026-11-14" },
-  { route: "elevenreader-mac/", lastModified: "2026-11-14" },
-  { route: "loudscript-mac-vs-ios/", lastModified: "2026-08-20" },
+  { route: "speechify-alternative-mac/", lastModified: "2026-12-12" },
+  { route: "elevenreader-mac/", lastModified: "2026-12-12" },
+  { route: "loudscript-mac-vs-ios/", lastModified: "2026-12-12" },
   { route: "macos-text-to-speech/", lastModified: "2026-12-12" },
   { route: "kokoro-tts-mac/", lastModified: "2026-12-12" },
-  { route: "text-to-audio-file-mac/", lastModified: "2026-11-30" },
+  { route: "text-to-audio-file-mac/", lastModified: "2026-12-12" },
   { route: "privacy.html", lastModified: "2026-05-21" },
   { route: "tos.html", lastModified: "2026-05-21" },
-  { route: "help/", lastModified: "2026-12-11" },
+  { route: "help/", lastModified: "2026-12-12" },
   { route: "support.html", lastModified: "2026-11-15" },
   { route: "changelog.html", lastModified: changelogLastModified }
 ];

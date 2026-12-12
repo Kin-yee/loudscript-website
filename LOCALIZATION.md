@@ -6,6 +6,12 @@ Locale configuration lives in `scripts/locales.mjs`. Edit shared landing markup 
 
 Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `Apple`, `Supertonic`, `Kokoro`, `PocketTTS`, `Phonon`, `Read with LoudScript`) stay unchanged in translations and are enforced by `scripts/validate-localized-site.mjs`. The validator also enforces `hreflang="en"` and the `EN` badge on localized landing links to `/changelog.html`, `/support.html`, `/tos.html`, and `/privacy.html`, and enforces `hreflang="en"` on localized guide links to English-only guides, `/support.html`, and `/privacy.html`. As a copy convention, also name the language in localized guide link text pointing to English-only pages.
 
+## Guide library
+
+Edit the guide hub in `templates/guides.html` and its localized labels in `data/guide-library.json`. The library also reuses translated titles and descriptions from each landing locale. To add a topic, register its route, group and icon in `scripts/build-guide-library.mjs`. The builder uses the localized routes in `guideLastModified` and marks English-only links with EN.
+
+Run `npm run build` before `npm test`. The library step adds navigation to each article and indexes its HTML headings and section text in each locale’s `guides/search.json`. Keep article edits outside the generated `LIBRARY_START` and `LIBRARY_END` markers. Give each section a stable `<h2 id="…">` for search and outline links.
+
 ## Regional tone and glossaries
 
 ### Traditional Chinese (`zh-Hant`)

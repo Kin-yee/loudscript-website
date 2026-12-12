@@ -60,16 +60,16 @@
           "name": "Macで選択したテキストを読み上げる方法",
           "description": "LoudScriptを使って、ほぼすべてのMacアプリで選択したテキストを読み上げます。",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-08-20",
+          "dateModified": "2026-12-12",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/ja/read-selected-text-aloud-mac/",
           "totalTime": "PT2M",
           "tool": { "@type": "HowToTool", "name": "Mac版LoudScript" },
           "step": [
-            { "@type": "HowToStep", "position": 1, "name": "テキストを選択", "text": "Macアプリで聞きたい文字を選択します。" },
-            { "@type": "HowToStep", "position": 2, "name": "LoudScriptを起動", "text": "サービスメニューからRead with LoudScriptを選ぶか、Option-Command-Rを押します。" },
-            { "@type": "HowToStep", "position": 3, "name": "再生を操作します", "text": "フローティングプレーヤーで一時停止、停止、またはアプリ本体への移動ができます。" }
+            { "@type": "HowToStep", "position": 1, "name": "テキストを選択", "text": "Macアプリで読み上げたいテキストを選択します。" },
+            { "@type": "HowToStep", "position": 2, "name": "LoudScriptで読み上げる", "text": "「サービス」メニューから「Read with LoudScript」を選ぶか、アクセシビリティへのアクセスを許可してOption-Command-Rを押します。" },
+            { "@type": "HowToStep", "position": 3, "name": "再生を操作します", "text": "フローティングプレーヤーで再生を一時停止したり、停止したり、メインウインドウを開いたりできます。" }
           ]
         },
         {
@@ -82,17 +82,26 @@
       ]
     }
     </script>
-</head>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=b9a32f5e81"></script>
+    <!-- LIBRARY_END --></head>
 <body class="mac-page">
     <main class="mac-shell">
         <header class="mac-nav">
-            <a href="/ja/" class="mac-brand" aria-label="LoudScriptホームページへ移動">
-                <img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScriptアプリアイコン" width="44" height="44">
+            <a href="/ja/" class="mac-brand" aria-label="LoudScriptのホームページへ">
+                <img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScriptのアプリアイコン" width="44" height="44">
                 <span>LoudScript</span>
             </a>
             <nav class="mac-nav-links" aria-label="ページナビゲーション">
                 <a href="/ja/">概要</a>
-                <a href="/ja/#guides">ガイド</a>
+                <a href="/ja/guides/">ガイド</a>
                 <a href="/support.html" hreflang="en">サポート</a>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">DMGをダウンロード</a>
             </nav>
@@ -143,28 +152,64 @@
             <!-- GUIDE_LANGUAGE_NAV_END -->
         </header>
 
-        <article class="seo-page">
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>ガイド</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="ガイドを検索" placeholder="ガイドを検索" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Macテキスト読み上げガイド">
+                    <div class="guide-group">
+                        <b>はじめに</b>
+                        <a href="/ja/guides/" hreflang="ja" data-guide="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>概要</a>
+                        <a href="/help/" hreflang="en" data-guide="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>設定とショートカット <small aria-label="英語ページ">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>読み上げ</b>
+                        <a href="/ja/read-selected-text-aloud-mac/" hreflang="ja" data-guide="selected" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>選択したテキスト</a>
+                        <a href="/ja/read-pdf-aloud-mac/" hreflang="ja" data-guide="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</a>
+                        <a href="/ja/screenshot-ocr-text-to-speech-mac/" hreflang="ja" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>スクリーンショットとOCR</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>音声とオーディオ</b>
+                        <a href="/ja/offline-text-to-speech-mac/" hreflang="ja" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>オフライン音声</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="英語ページ">EN</small></a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>音声の書き出し <small aria-label="英語ページ">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>比較</b>
+                        <a href="/ja/best-text-to-speech-app-for-mac/" hreflang="ja" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Macの読み上げアプリ</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>macOSの読み上げ <small aria-label="英語ページ">EN</small></a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify <small aria-label="英語ページ">EN</small></a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader <small aria-label="英語ページ">EN</small></a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>MacとiPhone・iPad <small aria-label="英語ページ">EN</small></a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>該当するガイドがありません。別の言葉で検索してください。</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/ja/">LoudScript</a> / 選択したテキストのガイド</p>
                 <h1>Macで選択したテキストを読み上げる方法</h1>
                 <p class="seo-lede">ブラウザ、エディタ、メール、PDFビューアなどのMacアプリで文字を選択します。LoudScriptがローカル音声で読み上げ、再生コントロールをほかのウインドウの上に表示します。</p>
-                <p class="seo-byline">作成者: <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 2026年8月20日更新</p>
+                <p class="seo-byline">作成者: <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 2026年12月12日更新</p>
             </header>
 
             <section class="seo-section" aria-labelledby="quick-steps">
                 <h2 id="quick-steps">選択したテキストを3ステップで読み上げる</h2>
                 <ol class="seo-steps">
                     <li><strong>テキストを選択します</strong>。テキスト選択に対応するアプリで、聞きたい部分を選びます。</li>
-                    <li><strong>読み上げを開始します</strong>。サービスメニューを開き、<strong>Read with LoudScript</strong>を選ぶか、<strong>Option-Command-R</strong>を押します。</li>
-                    <li><strong>再生を操作します</strong>。現在のアプリから切り替えずに、フローティングプレーヤーから操作できます。</li>
+                    <li><strong>読み上げを開始します</strong>。「サービス」メニューから<strong>Read with LoudScript</strong>を選ぶか、<strong>Option-Command-R</strong>を押します。</li>
+                    <li><strong>再生を操作します</strong>。使用中のアプリを切り替えずに、フローティングプレーヤーで再生を操作できます。</li>
                 </ol>
-                <p>サービスメニューを使うと、選択した文字がLoudScriptへ直接送られます。macOSのアクセシビリティ設定で「選択したテキスト」へのアクセスを有効にすると、キーボードショートカットでさらに素早く操作できます。</p>
+                <p>「サービス」メニューを使うと、アクセシビリティへのアクセスを許可しなくても、選択したテキストがLoudScriptに直接渡されます。デフォルトのショートカット（Option-Command-R）を使うには、この許可が必要です。テキストが長すぎて読み上げられない場合は、いくつかに分けて選択してください。</p>
             </section>
 
             <section class="seo-section" aria-labelledby="where-it-works">
                 <h2 id="where-it-works">選択したテキストを読み上げられる場所</h2>
                 <p>LoudScriptは特定のブラウザや文書形式だけでなく、一般的なMacアプリで使えるよう設計されています。Web記事、メモ、メッセージ、ソースコードのコメント、メールの下書き、文書ビューアで選択できる文章などに利用できます。</p>
-                <h3>便利な読み上げ用途</h3>
+                <h3>読み上げが役立つ場面</h3>
                 <ul>
                     <li>下書きを聞いて、抜けた単語や重複表現を見つけます。</li>
                     <li>メモを取りながら、または目を休めながら学習資料を復習します。</li>
@@ -175,13 +220,13 @@
 
             <section class="seo-section" aria-labelledby="permissions">
                 <h2 id="permissions">選択したテキストへのアクセスとプライバシー</h2>
-                <p>グローバルショートカットは、macOSのアクセシビリティ権限を使ってアプリ間で選択したテキストを取得します。LoudScriptは初期設定時にこの権限を説明し、あとから「設定」→「権限」で確認できます。</p>
-                <p>読み上げるテキストが製品分析サービスに送信されることはありません。Appleの声とダウンロード済みの音声モデルはMac上で音声を合成します。任意のAI整形を明示的に有効にした場合、整形対象のテキストが外部のAIプロバイダへ送信されることがあります。詳しくは<a href="/privacy.html" hreflang="en">プライバシーポリシー</a>をご覧ください。</p>
+                <p>LoudScriptで「Settings」→「Permissions」→「Open Accessibility Settings」の順に選び、macOSの「アクセシビリティ」設定でLoudScriptをオンにします。アプリから選択したテキストを直接取得できない場合、LoudScriptはテキストをコピーしてからクリップボードを元の状態に戻そうとします。</p>
+                <p>読み上げるテキストが製品分析サービスに送信されることはありません。Appleの音声とダウンロード済みの音声モデルは、Mac上で音声を合成します。AI整形をオンにした場合に限り、整形対象のテキストが外部のAIプロバイダに送信されることがあります。詳しくは<a href="/privacy.html" hreflang="en">プライバシーポリシー</a>をご覧ください。</p>
             </section>
 
             <section class="seo-section" aria-labelledby="unselectable-text">
                 <h2 id="unselectable-text">テキストを選択できない場合は？</h2>
-                <p>アプリによっては、文字が画像、動画、キャンバス、またはロックされたインターフェイス内に表示されます。その場合はLoudScriptのスクリーンショットOCRで範囲を取り込み、画面上の文字を音声に変換できます。</p>
+                <p>画像や動画、キャンバスなどに表示された文字は、アプリによっては選択できません。そんなときは、LoudScriptのスクリーンショットOCRで範囲を指定して画面上の文字を読み上げられます。</p>
                 <div class="seo-related">
                     <a href="/ja/screenshot-ocr-text-to-speech-mac/">スクリーンショットOCRガイドを読む</a>
                     <a href="/ja/offline-text-to-speech-mac/">ローカル音声エンジンを比較</a>
@@ -190,10 +235,18 @@
 
             <section class="seo-section seo-callout" aria-labelledby="download">
                 <h2 id="download">選択したテキストの読み上げを開始</h2>
-                <p>LoudScriptは無料でダウンロードでき、Appleによる公証済みです。macOS 15.6以降が必要で、Intel搭載MacとAppleシリコン搭載Macに対応しています。</p>
+                <p>公証済みのLoudScriptベータ版は現在無料ですが、今後有料になる場合があります。macOS 15.6以降を搭載したIntel MacとAppleシリコン搭載Macで利用できます。</p>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">Mac版LoudScriptをダウンロード</a>
             </section>
-        </article>
+        </article><!-- LIBRARY_START -->
+        <nav class="guide-outline" aria-label="このページの内容">
+            <b>このページの内容</b>
+            <a href="#quick-steps">選択したテキストを3ステップで読み上げる</a>
+            <a href="#where-it-works">選択したテキストを読み上げられる場所</a>
+            <a href="#permissions">選択したテキストへのアクセスとプライバシー</a>
+            <a href="#unselectable-text">テキストを選択できない場合は？</a>
+            <a href="#download">選択したテキストの読み上げを開始</a>
+        </nav><!-- LIBRARY_END -->
     </main>
 
     <footer class="mac-footer">

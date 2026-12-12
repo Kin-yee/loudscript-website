@@ -1,0 +1,287 @@
+@font-face {
+    font-family: Inter;
+    src: url(/fonts/inter.woff2) format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#faf9ff, #130f22);
+    --bg-raised: light-dark(white, #241e39);
+    --text: light-dark(#2a2440, #f4f1ff);
+    --muted: light-dark(#605b78, #bdb6d5);
+    --spoken: var(--muted);
+    --hairline: light-dark(#2920471c, #ffffff1e);
+    --hairline-strong: light-dark(#29204730, #ffffff30);
+    --surface: light-dark(#fff, #ffffff09);
+    --surface-strong: light-dark(#eeebf9, #ffffff10);
+    --shade: light-dark(#34235309, #08051644);
+    --accent: light-dark(#5a3fd2, #ed8634);
+    --on-accent: light-dark(#fff, #20152a);
+    --link: light-dark(#543acb, #c2b4ff);
+    --eyebrow: var(--link);
+    --font-body: Inter, system-ui, sans-serif;
+    --font-display: ui-rounded, "SF Pro Rounded", Inter, system-ui, sans-serif;
+    scroll-padding-top: 100px;
+}
+:root[data-appearance="dark"] { color-scheme: dark; }
+:root[data-appearance="light"] { color-scheme: light; }
+body::before, body::after { display: none; }
+body.mac-page { overflow: visible; letter-spacing: -.014em; -webkit-font-smoothing: antialiased; }
+.mac-shell {
+    max-width: 1240px;
+    padding: 0 42px;
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 0 clamp(44px, 6vw, 94px);
+    align-items: start;
+}
+.mac-nav {
+    grid-column: 1 / -1;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+    min-height: 78px;
+    margin: 0;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+.mac-brand { gap: 10px; font-size: 20px; }
+.mac-brand-logo { width: 38px; height: 38px; }
+.mac-nav-links { margin-left: auto; width: auto; flex-wrap: nowrap; align-items: center; }
+.mac-nav-links a { font-size: 14px; padding: 9px 13px; white-space: nowrap; }
+.mac-nav-links a[href$="/guides/"] { font-weight: 650; color: var(--text); }
+.mac-nav-links .mac-nav-cta { background: var(--accent); color: var(--on-accent); padding: 10px 18px; box-shadow: none; }
+.mac-nav-links .mac-nav-cta:hover { background: color-mix(in srgb, var(--accent) 90%, var(--text)); }
+.mac-language-menu { margin: 0; order: initial; }
+.mac-language-menu summary { padding: 8px; border: 0; background: none; }
+.mac-language-menu summary span, .mac-language-chevron { display: none; }
+.mac-language-globe { width: 21px; height: 21px; }
+.mac-language-options { background: var(--bg-raised); right: 0; left: auto; }
+
+.guide-side {
+    position: sticky;
+    top: 78px;
+    padding: 32px 16px 36px 0;
+    max-height: calc(100svh - 78px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--hairline-strong) transparent;
+    font-size: 14px;
+}
+.guide-side [hidden] { display: none; }
+.guide-side svg, .library-list svg, .library-tasks svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.guide-side :focus-visible { outline-offset: -2px; }
+.guide-tools { display: flex; align-items: center; gap: 10px; }
+.guide-toggle, .guide-search {
+    border: 1px solid var(--hairline-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    min-height: 42px;
+    color: var(--muted);
+    font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+}
+.guide-search { min-width: 0; flex: 1; cursor: text; }
+.guide-search:focus-within { border-color: var(--link); }
+.guide-search input {
+    color: var(--text);
+    background: none;
+    border: none;
+    font: inherit;
+    letter-spacing: inherit;
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+}
+.guide-search input:focus-visible { outline: none; }
+.guide-search input::placeholder { color: var(--muted); opacity: .9; }
+.guide-search kbd { font: 500 11px var(--font-body); white-space: nowrap; }
+.guide-search:focus-within kbd, .guide-search:has(input:not(:placeholder-shown)) kbd { display: none; }
+.guide-toggle { cursor: pointer; color: var(--text); }
+.guide-group { margin-top: 25px; }
+.guide-group b { display: block; padding: 0 10px 7px; font-size: 13px; font-weight: 680; }
+.guide-group a, .guide-results a, .library-list a {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 9px 10px;
+    line-height: 1.35;
+    border-radius: 9px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 470;
+}
+.guide-group a:hover, .guide-results a:hover, .library-list a:hover { background: var(--surface-strong); color: var(--text); }
+.guide-group a[aria-current] { background: light-dark(#ebe6ff, #392b27); color: light-dark(#563ace, #ffae67); font-weight: 620; }
+.guide-group small, .library-list small, .library-tasks small { font: 550 10px var(--font-body); margin-left: auto; color: var(--muted); }
+.guide-results, .guide-empty { margin-top: 16px; }
+.guide-results a { display: block; color: var(--text); }
+.guide-results small { display: block; color: var(--muted); margin-bottom: 4px; }
+.guide-empty { color: var(--muted); line-height: 1.5; }
+
+.seo-page { margin: 0 0 96px; padding-top: 46px; width: 100%; max-width: 810px; }
+.seo-hero { text-align: left; margin-bottom: 38px; }
+.seo-page h1 { font-size: clamp(36px, 3.65vw, 52px); letter-spacing: -.038em; margin: 0; line-height: 1.08; }
+.seo-lede, .library-intro { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.seo-page .seo-section {
+    padding: 28px 0 0;
+    margin: 32px 0 0;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--hairline);
+    background: none;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+}
+.seo-section h2, .seo-page .library-title { font-size: clamp(23px, 2.2vw, 29px); letter-spacing: -.03em; }
+.seo-section p, .seo-section li { line-height: 1.75; color: color-mix(in srgb, var(--text) 78%, var(--muted)); }
+.seo-section li + li { margin-top: 8px; }
+.seo-section .mac-btn-primary { color: var(--on-accent); background: var(--accent); }
+.seo-table-wrap { overflow-x: auto; }
+
+/* An excerpt of the seeded floating-player screenshot over the homepage sky. */
+.library-start {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 49% 47%;
+    gap: 4%;
+    align-items: center;
+    min-height: 255px;
+    padding: 36px 5%;
+    margin-top: 30px;
+    border-radius: 24px;
+    color: var(--text);
+    text-decoration: none;
+    background: linear-gradient(110deg, light-dark(#e4dbff, #31235b) 10%, light-dark(#e2d7ffec, #32246ddd) 45%, transparent 110%),
+        linear-gradient(light-dark(#ae9affb0, #5435a973), transparent),
+        url("/images/home/shortcut-sky.webp") center bottom / cover;
+}
+.library-start div > span { font-size: 14px; font-weight: 620; color: light-dark(#5033bd, #ffb475); }
+.library-start h2 { font-size: clamp(26px, 2.6vw, 36px); margin: 12px 0 25px; line-height: 1.1; }
+.library-start strong { display: inline-flex; gap: 9px; font-size: 15px; font-weight: 600; }
+.library-start strong span { transition: transform .18s ease; }
+.library-start:hover strong span { transform: translateX(4px); }
+.library-player {
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1.74;
+    transform: rotate(4deg);
+    border-radius: 12px;
+    box-shadow: 0 24px 32px -10px #180b3d55, 0 3px 8px #160d3922;
+}
+.library-player img { position: absolute; width: 152%; height: auto; left: -26%; top: -30.8%; max-width: none; }
+.seo-page .library-title { margin: 46px 0 18px; }
+.library-tasks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.library-tasks a {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    column-gap: 16px;
+    align-content: start;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    border-radius: 17px;
+    padding: 22px;
+}
+.library-tasks a:hover { border-color: var(--link); }
+.library-tasks svg { grid-row: span 2; width: 38px; height: 38px; padding: 8px; border-radius: 11px; background: color-mix(in srgb, currentColor 12%, transparent); }
+.task-pdf svg { color: light-dark(#7352dd, #bca9ff); }
+.task-capture svg { color: light-dark(#107869, #66dac9); }
+.task-models svg { color: light-dark(#b43d74, #ff98c2); }
+.task-save svg { color: light-dark(#2862b2, #96baff); }
+.library-tasks strong { font: 650 18px/1.3 var(--font-display); }
+.library-tasks span { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.library-list a { padding: 14px 8px; color: var(--text); }
+.library-list a + a { border-top: 1px solid var(--hairline); }
+.library-list small { margin-left: 0; }
+.library-list span { margin-left: auto; color: var(--muted); }
+
+/* A separate outline keeps long articles scannable on wide displays. */
+.guide-outline { display: none; }
+@media (min-width: 1280px) {
+    .mac-shell:has(.guide-outline) {
+        max-width: 1450px;
+        grid-template-columns: 238px minmax(0, 1fr) 205px;
+        column-gap: clamp(42px, 4vw, 68px);
+    }
+    .guide-outline {
+        display: block;
+        position: sticky;
+        top: 78px;
+        max-height: calc(100svh - 78px);
+        overflow-y: auto;
+        padding-block: 48px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .guide-outline b { display: block; margin-bottom: 14px; }
+    .guide-outline a {
+        display: block;
+        padding: 6px 0 6px 14px;
+        border-left: 2px solid var(--hairline);
+        color: var(--muted);
+        text-decoration: none;
+    }
+    .guide-outline a:hover { color: var(--text); }
+    .guide-outline a[aria-current] { border-color: var(--accent); color: light-dark(var(--link), #ffb475); }
+}
+@media (max-width: 1020px) {
+    .mac-shell { padding-inline: 25px; grid-template-columns: 214px minmax(0, 1fr); column-gap: 24px; }
+    .guide-search kbd { display: none; }
+    .library-tasks a { padding: 16px; column-gap: 10px; }
+    .mac-nav-links { order: initial; }
+    .mac-nav-links a:first-child { display: none; }
+}
+@media (max-width: 800px) {
+    .mac-shell { display: block; padding-inline: 5%; }
+    .mac-nav { min-height: 66px; padding: 12px 0; gap: 10px; flex-direction: row; }
+    .mac-brand { font-size: 18px; gap: 8px; }
+    .mac-brand-logo { width: 34px; height: 34px; }
+    .mac-nav-links { display: flex; order: initial; flex-basis: auto; }
+    .mac-nav-links a:not(.mac-nav-cta) { display: none; }
+    .guide-side { position: static; max-height: none; padding: 18px 0 0; }
+    .guide-search input { font-size: 16px; }
+    .guide-results, #guide-topics { max-height: 55svh; overflow-y: auto; }
+    .guide-group { margin-top: 18px; }
+    .guide-group a { min-height: 42px; }
+    .seo-page { padding-top: 32px; }
+    .library-start { min-height: auto; padding: 30px 5%; }
+}
+@media (max-width: 600px) {
+    .mac-nav-links .mac-nav-cta { font-size: 12px; padding: 9px 12px; margin: 0; }
+    .library-start { grid-template-columns: 1fr; gap: 24px; padding: 26px; }
+    .library-start h2 { font-size: 29px; margin: 9px 0 18px; }
+    .library-player { width: 87%; justify-self: center; transform: rotate(3deg); }
+    .library-tasks { grid-template-columns: 1fr; }
+    .library-tasks a { padding: 18px; column-gap: 14px; }
+    .library-intro, .seo-lede { font-size: 16px; }
+    .seo-page .library-title { margin-top: 32px; }
+}
+@media (max-width: 430px) {
+    .mac-brand { font-size: 16px; }
+    .guide-toggle { max-width: 45%; font-size: 13px; }
+}
+@media (max-width: 389px) {
+    .mac-brand span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .library-start strong span { transition: none; }
+}

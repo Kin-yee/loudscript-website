@@ -1,0 +1,918 @@
+@font-face {
+    font-family: Inter;
+    src: url(/fonts/inter.woff2) format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    /* Match Mac appearance by default. Overture orange is the night accent. */
+    color-scheme: light dark;
+    --ink: light-dark(#2a2440, #f4f1ff);
+    --muted: light-dark(#5f587f, #b3abd3);
+    --paper: light-dark(#f7f5ff, #130f22);
+    --panel: light-dark(#fff, #261f3c);
+    --band: light-dark(#eeeaff, #1a152d);
+    --link: light-dark(#5a3fd2, #c2b4ff);
+    --accent: light-dark(#5a3fd2, #ed8634);
+    --accent-bright: light-dark(#4e35bc, #f4984b);
+    --on-accent: light-dark(#fff, #1c1730);
+    --key-top: light-dark(#fff, #3a3352);
+    --key-bottom: light-dark(#f1edfc, #2a2440);
+    --key-edge: light-dark(#c2bada, #1c1730);
+    --key-text: light-dark(#3a315a, #f4f1ff);
+    --line: light-dark(rgb(42 36 64 / 12%), rgb(255 255 255 / 13%));
+    --tint: light-dark(#eae5ff, #413561);
+    --shadow: 0 16px 44px light-dark(#2a244012, #06040e55), 0 2px 6px #130f2212;
+    --font-display: ui-rounded, "SF Pro Rounded", Inter, system-ui, sans-serif;
+    --gap: clamp(72px, 8vw, 124px);
+    scroll-padding-top: 85px;
+}
+
+:root[data-appearance="dark"] { color-scheme: dark; }
+:root[data-appearance="light"] { color-scheme: light; }
+
+* { box-sizing: border-box; }
+::selection { background: rgb(237 134 52 / 40%); }
+body {
+    margin: 0;
+    font: 16px/1.55 Inter, system-ui, sans-serif;
+    letter-spacing: -.014em;
+    -webkit-font-smoothing: antialiased;
+    color: var(--ink);
+    background: var(--paper);
+}
+a, button { color: inherit; text-decoration: none; }
+button, summary { cursor: pointer; }
+button {
+    background: none;
+    border: 0;
+    font: inherit;
+    padding: 0;
+    letter-spacing: inherit;
+}
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.038em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1.1; }
+p { text-wrap: pretty; }
+.wrap { width: min(86%, 1040px); margin-inline: auto; }
+.split { display: grid; grid-template-columns: 39% 54%; gap: 7%; padding-block: var(--gap); }
+a:hover { text-decoration: underline; text-underline-offset: .26em; }
+:is(button, a, summary) { -webkit-tap-highlight-color: transparent; }
+.mac-link-language { font-size: 10px; font-weight: 600; opacity: .8; }
+
+/* The header gives way to a small floating bar past the first download. */
+.mac-nav, .mac-brand, .mac-nav-links, .mac-language-menu summary, .mac-language-options a {
+    display: flex;
+    align-items: center;
+}
+.mac-nav {
+    position: absolute;
+    top: 24px;
+    inset-inline: 0;
+    margin: auto;
+    width: min(88%, 1280px);
+    gap: 24px;
+    z-index: 3;
+    color: var(--ink);
+    font-size: 14px;
+    letter-spacing: -.01em;
+}
+.mac-brand { gap: 11px; font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -.02em; }
+.mac-brand:hover, .mac-nav-cta:hover, .mac-btn:hover { text-decoration: none; }
+.mac-brand img { width: 44px; height: 44px; border-radius: 27%; box-shadow: 0 0 0 1px #ffffff18; }
+.mac-nav-links { gap: 28px; margin-left: auto; }
+.mac-nav:not(.compact) .mac-nav-cta, .compact .ios { display: none; }
+.mac-nav.compact {
+    position: fixed;
+    top: 14px;
+    width: fit-content;
+    padding: 6px 12px;
+    background: color-mix(in srgb, var(--panel) 94%, transparent);
+    backdrop-filter: blur(18px);
+    border-radius: 100px;
+    color: var(--ink);
+    box-shadow: var(--shadow), 0 0 0 1px var(--line);
+    gap: 10px;
+}
+.compact .mac-brand { font-size: 0; gap: 0; }
+.compact .mac-brand img { width: 30px; height: 30px; }
+.compact .mac-nav-links { gap: 18px; margin-left: 6px; }
+.mac-nav-cta { padding: 8px 14px; border-radius: 40px; background: var(--accent); color: var(--on-accent); }
+.ios-footer { display: none; }
+.appearance:not([hidden]) {
+    display: flex;
+    flex: none;
+    padding: 3px;
+    background: light-dark(#2a24400d, #ffffff0d);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+}
+.appearance button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--muted);
+}
+.appearance button:is(:hover, [aria-pressed="true"]) { color: var(--ink); }
+.appearance button[aria-pressed="true"] {
+    background: light-dark(white, #493b6c);
+    box-shadow: 0 1px 4px #130f2226;
+}
+.appearance svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.mac-language-menu { position: relative; }
+.mac-nav:not(.compact) .appearance + .mac-language-menu { margin-left: -12px; }
+.mac-language-menu summary { justify-content: center; width: 40px; height: 40px; border-radius: 50%; }
+.mac-language-menu summary:is(:hover, :focus-visible) { background: #b9a8ff40; }
+.mac-language-menu summary span, .mac-language-chevron { display: none; }
+.mac-language-menu svg, .mac-curl svg, .ov-key svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.mac-language-globe { width: 21px; height: 21px; stroke-width: 1.3; }
+.mac-language-options {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: 190px;
+    padding: 6px;
+    border-radius: 16px;
+    color: var(--ink);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    max-height: 75svh;
+    overflow: auto;
+}
+.mac-language-options a { padding: 9px 12px; justify-content: space-between; border-radius: 10px; }
+.mac-language-options a:hover { background: var(--paper); text-decoration: none; }
+.mac-language-check { width: 16px; height: 16px; visibility: hidden; }
+[aria-current="page"] .mac-language-check { visibility: visible; }
+
+/* The shortcut is the sample button. Keep the sky clear around it. */
+.mac-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(730px, 100svh, 1080px);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(34px, 5.7svh, 70px);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 110px 5% clamp(135px, 20svh, 230px);
+}
+.sky {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+/* Retain the warm cloud edge while shifting the upper sky toward the app icon. */
+.mac-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 78% 72% at 50% 39%, light-dark(#fff8ff70, #593bbe73), transparent 78%),
+        linear-gradient(
+            light-dark(#f7f5ff, #0d0a1a),
+            light-dark(#e6ddfff5, #171032f7) 42%,
+            light-dark(#efdffbce, #301f59c9) 71%,
+            light-dark(#ffeadf30, #3a235848) 89%,
+            var(--paper)
+        );
+}
+h1 { font-size: clamp(50px, 5.2vw, 80px); line-height: 1.04; }
+.mac-intro { margin: 19px auto 0; font-size: clamp(17px, 1.34vw, 21px); text-wrap: balance; }
+.ov-keys {
+    --size: clamp(78px, 7.3vw, 110px);
+    display: flex;
+    gap: calc(var(--size) * .1);
+    margin: auto;
+    color: var(--key-text);
+    border-radius: 20px;
+    filter: drop-shadow(0 14px 12px #130f2245);
+}
+.ov-keys:focus-visible { outline-color: var(--ink); outline-offset: 18px; }
+.ov-key {
+    width: var(--size);
+    aspect-ratio: 1.06;
+    background: var(--key-edge);
+    border-radius: 19%;
+    box-shadow: inset 0 0 0 1px #ffffff18, 0 4px 5px #130f2255;
+    transform: translateY(10px) rotate(var(--angle, 0deg));
+    transition: transform .18s ease-out;
+}
+.ov-key:first-child { --angle: -7deg; }
+.ov-key:nth-child(2) { transform: translateY(2px); }
+.ov-key:last-child { --angle: 7deg; }
+.ov-key-face {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background:
+        linear-gradient(var(--key-top), var(--key-bottom)) padding-box,
+        linear-gradient(#ffffff55, #ffffff12) border-box;
+    border: 1px solid transparent;
+    font-family: var(--font-display);
+    border-radius: inherit;
+    font-size: calc(var(--size) * .42);
+    font-weight: 600;
+    box-shadow: inset 0 2px 3px #ffffff0a, 0 3px 4px #130f2230;
+    transform: translateY(-10px);
+    transition: transform .12s ease-out, color .09s ease-out, box-shadow .09s ease-out;
+}
+.ov-key svg { width: 50%; height: auto; stroke-width: 2.2; }
+@media (hover: hover) {
+    .ov-keys:hover .ov-key { transform: translateY(6px); }
+}
+.ov-keys:is(:active, .is-flash) .ov-key-face, .ov-key.is-down .ov-key-face {
+    transform: translateY(-2px);
+    color: var(--accent-bright);
+    box-shadow: inset 0 0 0 2px var(--accent), 0 0 30px color-mix(in srgb, var(--accent) 44%, transparent);
+}
+.ov-hint { font-size: 14px; margin-top: 32px; }
+.ov-keys:disabled { cursor: default; }
+.ov-keys:disabled + .ov-hint { display: none; }
+.mac-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 620;
+    color: var(--on-accent);
+    background: var(--accent);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 26%, transparent), inset 0 1px 0 #ffffff38;
+    transition: transform .16s ease-out, box-shadow .16s ease-out;
+}
+.mac-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.mac-btn:hover { transform: translateY(-2px); background: var(--accent-bright); box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 40%, transparent); }
+.mac-btn:active { transform: translateY(1px); }
+.mac-hero .mac-btn:focus-visible { outline-color: var(--ink); }
+/* Keep the release details on one line beneath the primary action. */
+.mac-hero-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 9px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.mac-hero-badges > span {
+    padding-inline: 14px 8px;
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    white-space: nowrap;
+    line-height: 1;
+    opacity: .9;
+}
+.mac-badge { position: relative; }
+.mac-badge summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding-inline: 8px;
+    border-radius: 6px;
+    font: 650 15px/1.3 var(--font-display);
+    text-decoration: underline dotted color-mix(in srgb, currentColor 42%, transparent);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+}
+.mac-badge-free { --indicator: light-dark(#098456, #52e5a0); }
+.mac-badge-beta { --indicator: light-dark(#674bea, #ffae61); }
+.mac-badge-beta summary { padding-inline-end: 14px; }
+.mac-badge summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: var(--indicator);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--indicator) 14%, transparent);
+}
+.mac-badge[open] summary { text-decoration: underline; }
+.mac-badge-note {
+    position: absolute;
+    z-index: 1;
+    width: max-content;
+    max-width: min(288px, calc(100vw - 32px));
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 3px);
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 450;
+    text-wrap: pretty;
+    color: var(--ink);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+}
+/* Keep the caption open while the pointer crosses the gap. */
+.mac-badge-note::before { content: ""; position: absolute; inset: -4px 0 100%; }
+
+/* One recording with three seekable chapters and a single visible caption. */
+.mac-workflow { padding-block: var(--gap); text-align: center; }
+.mac-demo {
+    max-width: clamp(640px, 106svh, 900px);
+    margin: 32px auto 0;
+    --radius-m: 22px;
+    --demo-frame: #100d1e;
+    --hairline: var(--line);
+    --shadow-float: 0 25px 55px -20px #2a244040;
+    --accent-line: color-mix(in srgb, var(--accent) 55%, white);
+}
+.mac-demo-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 18px;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: var(--demo-frame);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-float);
+}
+
+.mac-demo-media picture {
+    display: block;
+    height: 100%;
+}
+
+.mac-demo-media img,
+.mac-demo-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The poster picture stays visible until the first frame plays, so it can serve responsive sizes. */
+.mac-demo-media video {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+}
+
+.mac-demo-media.is-started video {
+    visibility: visible;
+}
+
+.mac-demo-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgb(255 255 255 / 0.12);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.mac-demo-progress-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.mac-demo-controls {
+    position: absolute;
+    right: 14px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+}
+
+.mac-demo-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: #FFFFFF;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    background: rgb(19 15 34 / 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: background-color 0.16s ease-out, border-color 0.16s ease-out, transform 0.12s ease-out;
+}
+
+.mac-demo-btn[hidden] {
+    display: none;
+}
+
+.mac-demo-btn:hover {
+    color: var(--on-accent);
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.mac-demo-btn:active {
+    transform: scale(0.95);
+}
+
+.mac-demo-media.is-unmuted .mac-demo-sound {
+    border-color: var(--accent-line);
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.mac-demo-media.is-unmuted .mac-demo-sound:hover {
+    background: var(--accent);
+}
+
+.mac-demo-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.mac-demo-icon-pause,
+.mac-demo-media.is-playing .mac-demo-icon-play,
+.mac-demo-icon-unmuted,
+.mac-demo-media.is-unmuted .mac-demo-icon-muted {
+    display: none;
+}
+
+.mac-demo-media.is-playing .mac-demo-icon-pause,
+.mac-demo-media.is-unmuted .mac-demo-icon-unmuted {
+    display: block;
+}
+.mac-steps { display: grid; gap: 16px; }
+.mac-demo.is-enhanced .mac-steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 32px;
+}
+.mac-step-card h3 { font-size: 15px; font-weight: 520; }
+.mac-step-card p { color: var(--muted); font-size: 15px; }
+.mac-demo.is-enhanced .mac-step-card { display: contents; }
+.mac-step-seek { padding: 9px 16px; border-radius: 50px; color: var(--muted); }
+.mac-step-seek:hover { background: var(--tint); }
+.is-active .mac-step-seek { color: var(--paper); background: var(--ink); }
+.mac-demo.is-enhanced .mac-step-card p {
+    display: none;
+    order: 1;
+    flex-basis: 100%;
+    margin: 12px auto 0;
+    min-height: 3.1em;
+    text-wrap: balance;
+}
+.mac-demo.is-enhanced .is-active p { display: block; }
+
+/* A row of close-ups from the Mac app's seeded demo library. */
+.features { padding-bottom: var(--gap); }
+.features-heading, .feature-controls:not([hidden]), .feature h3, .letters figcaption {
+    display: flex;
+    align-items: center;
+}
+.features-heading { justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+.feature-controls { gap: 8px; }
+.feature-controls button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+.feature-controls button:disabled { opacity: .4; cursor: default; }
+.feature-controls button:enabled:hover { background: var(--tint); }
+.features svg, .letters svg {
+    width: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+#feature-list {
+    --edge: max(7%, (100% - 1040px) / 2);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 36px) / 3);
+    gap: 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 6px var(--edge);
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+.features:has(.feature-controls:not([hidden])) #feature-list { scrollbar-width: none; }
+.feature {
+    scroll-snap-align: start;
+    overflow: clip;
+    border-radius: 25px;
+    padding: 0 25px 30px;
+    background: linear-gradient(170deg, var(--wash), transparent 70%),
+        color-mix(in srgb, var(--wash) 14%, var(--panel));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.feature:hover { text-decoration: none; }
+.feature-player { --wash: #ffa46e; --tone: light-dark(#9a4108, #ffae72); }
+.feature-pdf { --wash: #aa96ff; --tone: light-dark(#5841b4, #c8baff); }
+.feature-capture { --wash: #64d5c9; --tone: light-dark(#096459, #72dfd3); }
+.feature-models { --wash: #ff94b3; --tone: light-dark(#982253, #ffa1c1); }
+.feature-save { --wash: #8dbbff; --tone: light-dark(#214c95, #9fcaff); }
+.feature h3 { overflow-wrap: anywhere; hyphens: auto; gap: 10px; font-size: 19px; line-height: 1.22; color: var(--tone); letter-spacing: -.03em; }
+.feature h3 svg { flex: none; width: 31px; padding: 5px; background: var(--tone); color: var(--panel); border-radius: 9px; }
+.feature h3::after { content: "↗"; margin-left: auto; font-size: 16px; font-weight: 450; }
+.feature p { margin-top: 12px; font-size: 15px; line-height: 1.55; }
+.feature-scene {
+    margin: 0 -25px 15px;
+    aspect-ratio: 1.42;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: radial-gradient(#fff5 .8px, transparent 1px) 50% 50% / 15px 15px;
+    mask-image: linear-gradient(black 72%, transparent);
+}
+.feature-shot {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 11px;
+    box-shadow: 0 15px 24px -6px #17112640, 0 3px 6px #17112615;
+    transition: transform .3s ease;
+}
+.feature-shot img { display: block; position: absolute; height: auto; max-width: none; }
+/* Clip the baked-in backdrops while keeping the original app UI intact. */
+.feature-player .feature-shot { width: 84%; aspect-ratio: 1.74; rotate: -4deg; }
+.feature-player img { width: 152%; left: -26%; top: -30.8%; }
+.feature-pdf .feature-shot { width: 78%; aspect-ratio: .95; top: 14%; rotate: 5deg; }
+.feature-pdf img { width: 222%; left: -17%; top: -12%; }
+.feature-capture .feature-shot { width: 112%; aspect-ratio: 1.9; left: 10%; }
+.feature-capture img { width: 150%; left: -10%; top: -26%; }
+.feature-capture .feature-shot::after {
+    content: "";
+    position: absolute;
+    inset: 25% 37% 43% 1.5%;
+    border-radius: 4px;
+    border: 1.5px dashed #008476;
+    background: #00c8ac1a;
+}
+.feature-capture .feature-scene::after {
+    content: "";
+    position: absolute;
+    top: 54%;
+    left: 79%;
+    width: 26px;
+    height: 34px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Cpath d='M3 3v24l6-6 5 11 5-2-5-11h9Z' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 3px 3px #0005);
+}
+.feature-models .feature-shot { width: 57%; aspect-ratio: 1.08; rotate: -4deg; }
+.feature-models img { width: 374%; left: -240%; top: -92%; }
+.feature-save .feature-shot { width: 88%; aspect-ratio: 2.08; rotate: 3deg; }
+.feature-save img { width: 217%; left: -54%; top: -24%; }
+@media (hover: hover) {
+    .feature:hover .feature-shot { transform: translateY(-4px) scale(1.035); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #feature-list { scroll-behavior: smooth; }
+    .letters input:checked + label + figure { animation: open-letter .22s ease-out; }
+}
+@keyframes open-letter {
+    from { transform: translateY(6px) rotate(-1deg); }
+}
+
+/* Reader emails. Native radios keep the whole stack usable without scripts. */
+.stories {
+    padding-block: var(--gap);
+    background: radial-gradient(ellipse at 18% 98%, light-dark(#ffd5c1, #60313f), transparent 57%),
+        linear-gradient(var(--band), light-dark(#e2d9ff, #302357));
+    overflow: clip;
+}
+.stories h2 { text-align: center; margin-bottom: clamp(48px, 5vw, 76px); }
+.letters {
+    display: grid;
+    grid-template-columns: 52% 36%;
+    justify-content: space-between;
+    position: relative;
+    max-width: 920px;
+    row-gap: 5px;
+}
+.letters input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.letters label {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 42px auto;
+    column-gap: 14px;
+    align-items: center;
+    padding: 11px 16px;
+    border-radius: 17px;
+    cursor: pointer;
+    line-height: 1.38;
+}
+.letters label b { font-weight: 610; }
+.letters small { font-size: 14px; color: var(--muted); }
+.letters label span {
+    display: grid;
+    place-items: center;
+    grid-row: 1/3;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font: 680 18px var(--font-display);
+    color: #522b1f;
+    background: #ffc197;
+}
+.letters label:nth-of-type(2) span { color: #144a44; background: #9ce4d4; }
+.letters label:nth-of-type(3) span { color: #423671; background: #cbbdff; }
+.letters label:nth-of-type(4) span { color: #64314a; background: #ffbace; }
+.letters label:nth-of-type(5) span { color: #1d426e; background: #aad1ff; }
+.letters label:hover { background: #ffffff19; }
+.letters input:focus-visible + label { outline: 3px solid var(--link); outline-offset: 2px; }
+.letters input:checked + label { background: light-dark(#fffc, #ffffff14); box-shadow: inset 0 0 0 1px #ffffff1f; }
+.letters figure, .letters::before, .letters::after {
+    grid-area: 1 / 1 / 6 / 2;
+    margin: 0;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px #20152f1c, 0 2px 6px #25163412;
+}
+.letters::before, .letters::after { content: ""; background: #b7a3f4; transform: rotate(6deg); }
+.letters::after { background: #fff0df; transform: rotate(2deg); }
+.letters figure {
+    visibility: hidden;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    transform: rotate(-3deg);
+    background: #fffdf9;
+    color: #302541;
+    padding: clamp(24px, 3vw, 40px);
+}
+.letters input:checked + label + figure { visibility: visible; }
+.letters figcaption {
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #342a4c20;
+    font-weight: 640;
+}
+.letters figcaption svg { color: #bf5817; }
+.letters figcaption span { font-size: 13px; font-weight: 450; color: #72697b; margin-left: auto; }
+.letters blockquote {
+    margin: auto 0;
+    padding-block: 20px 10px;
+    font: 500 clamp(23px, 2.25vw, 30px)/1.32 var(--font-display);
+    letter-spacing: -.026em;
+    text-wrap: pretty;
+}
+@media (max-width: 1260px) {
+    .mac-nav-links .nav-extra { display: none; }
+}
+@media (max-width: 960px) {
+    #feature-list { --edge: 5%; grid-auto-columns: calc(50% - 9px); }
+}
+@media (max-width: 720px) {
+    .letters { max-width: 460px; grid-template-columns: repeat(5, 1fr); row-gap: 40px; }
+    .letters figure, .letters::before, .letters::after { grid-area: 1 / 1 / 2 / -1; margin: 0 4%; }
+    .letters::before { transform: rotate(4deg); }
+    .letters label { grid-column: auto; display: flex; flex-direction: column; padding: 6px 0; gap: 6px; }
+    .letters label b { font-size: 12px; }
+    .letters small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .letters label span { width: 38px; height: 38px; }
+}
+@media (max-width: 640px) {
+    #feature-list { grid-auto-columns: min(91%, 350px); gap: 14px; }
+    .features-heading { margin-bottom: 22px; }
+    .features-heading h2 { font-size: clamp(26px, 7vw, 34px); }
+    .feature-controls { gap: 6px; }
+    .feature-controls button { width: 38px; height: 38px; }
+}
+
+/* Two local clips, one transcript and one transport. */
+.mac-voices { background: var(--band); }
+.mac-voices .split { align-items: center; }
+.mac-voices h2 + p { margin: 18px 0; color: var(--muted); max-width: 36ch; }
+.mac-voices a, .mac-faq a { color: var(--link); font-weight: 500; }
+.mac-voices a { font-size: 14px; }
+.sample {
+    background: var(--panel);
+    padding: clamp(24px, 3.2vw, 46px);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+.ov-voices:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; }
+.ov-voice {
+    padding: 8px 14px;
+    color: var(--muted);
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.ov-voice:hover, .ov-voice[aria-pressed="true"] { background: var(--tint); color: var(--link); }
+.ov-quote {
+    position: relative;
+    margin-block: 24px 30px;
+    font-size: clamp(21px, 1.94vw, 28px);
+    letter-spacing: -.033em;
+    line-height: 1.4;
+    min-height: 4.2em;
+}
+.ov-quote-lit { display: none; }
+[data-state="reading"] .ov-quote-text { opacity: 0; }
+[data-state="reading"] .ov-quote-lit {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: var(--muted);
+}
+.ov-sentence.is-current {
+    color: var(--ink);
+    background: light-dark(#e5dcff, #704023);
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+.transport { display: flex; align-items: center; gap: 16px; }
+.ov-play {
+    flex: none;
+    background: var(--accent);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+.ov-play:hover { background: var(--accent-bright); }
+.ov-play svg { width: 20px; fill: var(--on-accent); vertical-align: middle; }
+.ov-play .stop, [data-state="loading"] .play, [data-state="reading"] .play { display: none; }
+:is([data-state="loading"], [data-state="reading"]) .stop { display: block; }
+.track { flex: 1; background: var(--line); height: 5px; border-radius: 6px; overflow: hidden; }
+.track span { display: block; height: 100%; transform: scaleX(0); transform-origin: left; background: var(--accent); }
+.time { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.sample-error:not(:empty) { color: light-dark(#983b27, #ffb59c); font-size: 14px; margin-top: 16px; }
+.ov-player:not(.is-enhanced) .sample { display: none; }
+
+/* Questions, installation, and guide index. */
+.mac-faq summary, #guides summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 21px 0;
+    font-size: 17px;
+    font-weight: 520;
+    letter-spacing: -.02em;
+}
+.mac-faq summary::after, #guides summary::after { content: "+"; font-size: 22px; font-weight: 360; }
+.mac-faq details[open] summary::after, #guides[open] summary::after { content: "−"; }
+.mac-faq summary:hover, #guides summary:hover { color: var(--link); }
+.mac-faq details:first-child summary { padding-top: 6px; }
+.mac-faq details + details, .footer-row { border-top: 1px solid var(--line); }
+.mac-faq p { color: var(--muted); margin: 0 0 24px; font-size: 15px; line-height: 1.65; }
+.mac-final-cta {
+    text-align: center;
+    padding: var(--gap) 6%;
+    background:
+        radial-gradient(ellipse 54% 92% at 50% 110%, light-dark(#ed863425, #ed863431), transparent),
+        linear-gradient(160deg, var(--band), light-dark(#f3eeff, #21183a));
+}
+.mac-final-cta > p { margin: 16px auto 28px; color: var(--muted); }
+.mac-final-cta .mac-btn:focus-visible { outline-color: var(--link); }
+.mac-curl { max-width: 510px; margin: 14px auto 0; color: var(--muted); font-size: 13px; }
+.mac-curl-toggle, .mac-command { display: inline-flex; gap: 10px; align-items: center; }
+.mac-curl summary { padding: 7px; }
+.mac-curl[open] .mac-curl-chevron { transform: rotate(180deg); }
+.mac-command {
+    background: var(--panel);
+    text-align: left;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+}
+.mac-command button { padding: 6px; }
+.mac-curl-note [role="status"]:not(:empty) + span { display: none; }
+footer { padding-block: 22px 36px; }
+#guides nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 30px; padding: 0 0 28px; font-size: 14px; }
+#guides summary { font-size: 15px; }
+.footer-row, .footer-row nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.footer-row { padding-top: 24px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 960px) {
+    .mac-nav { width: 94%; gap: 12px; }
+    .mac-nav:not(.compact) .appearance + .mac-language-menu { margin-left: 0; }
+    .mac-nav-links { gap: 16px; }
+    .split { grid-template-columns: 39% 56%; gap: 5%; }
+    .wrap { width: 90%; }
+    .mac-hero { overflow: clip; }
+    .sky { left: -12%; width: 124%; }
+}
+@media (min-width: 921px) and (max-width: 1110px) {
+    .mac-nav-links { gap: 16px; }
+    .mac-nav-links a[href="#faq"] { display: none; }
+}
+@media (max-width: 920px) {
+    .mac-nav-links a:not(.ios, .mac-nav-cta, .nav-guides) { display: none; }
+}
+@media (max-width: 800px) {
+    .split { grid-template-columns: 100%; gap: 34px; }
+    .mac-voices .wrap, .mac-faq { max-width: 570px; }
+    .mac-nav.compact { gap: 6px; }
+    .mac-step-seek { padding: 8px 10px; font-size: 14px; }
+}
+
+@media (max-width: 640px) {
+    .mac-nav-links .ios { display: none; }
+    .ios-footer { display: inline; }
+}
+@media (max-width: 480px) {
+    .compact .mac-brand { display: none; }
+    .compact .mac-nav-links { margin-left: 0; }
+    .compact .mac-nav-cta { padding: 8px 10px; text-align: center; }
+    .mac-nav.compact { max-width: 96%; }
+    .appearance button { width: 30px; height: 30px; }
+}
+
+/* Responsive — Mobile */
+@media (max-width: 600px) {
+    .mac-hero-badges { position: relative; }
+    .mac-badge { position: static; }
+    .mac-nav { top: 16px; gap: 6px; font-size: 13px; }
+    .mac-brand { font-size: 17px; gap: 7px; }
+    .mac-brand img { width: 32px; height: 32px; }
+    .mac-nav-links, .compact .mac-nav-links { gap: 10px; }
+    .mac-hero { padding: 93px 5% max(130px, 17svh); gap: 40px; min-height: clamp(680px, 100svh, 920px); }
+    .sky { width: 162%; left: -31%; }
+    h1 { font-size: clamp(34px, 10.7vw, 56px); }
+    :is(:lang(fr), :lang(nl), :lang(ja)) h1 { font-size: min(9vw, 52px); }
+    .mac-intro { max-width: 32ch; font-size: 16px; }
+    .ov-keys { --size: clamp(70px, 19.5vw, 86px); }
+    .ov-hint { font-size: 13px; }
+    .mac-demo { margin-top: 28px; --radius-m: 14px; }
+    .mac-demo-controls { bottom: 8px; right: 8px; }
+    .mac-demo-btn { width: 34px; height: 34px; }
+    .mac-demo.is-enhanced .mac-steps { margin-top: 22px; gap: 4px; }
+    .mac-step-card h3 { flex: 1; }
+    .mac-step-seek { width: 100%; padding: 8px 4px; font-size: 13px; line-height: 1.3; border-radius: 12px; height: 100%; }
+    .mac-step-card p { font-size: 14px; }
+    .mac-demo.is-enhanced .mac-step-card p { min-height: 4.65em; }
+    .ov-voice { padding: 8px 10px; font-size: 13px; }
+    .mac-faq summary { font-size: 16px; }
+    #guides nav { grid-template-columns: 1fr; }
+    .footer-row { gap: 18px; }
+    .footer-row nav { order: -1; }
+}
+@media (max-width: 440px) {
+    .mac-nav:not(.compact) .mac-nav-links { margin-right: 6px; }
+    .compact .appearance { display: none; }
+}
+@media (max-width: 377px) {
+    .mac-brand { font-size: 0; gap: 0; }
+}
+@media (max-width: 420px) {
+    :is(:lang(de), :lang(nl)) .mac-brand { font-size: 0; gap: 0; }
+}
+@media (max-width: 359px) {
+    .mac-hero-badges { font-size: 13px; }
+    .mac-badge summary { font-size: 14px; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+    .mac-hero { gap: 30px; padding-top: 85px; min-height: 640px; }
+}
+@media (min-width: 961px) and (max-height: 780px) {
+    .mac-hero { padding-block: 96px 132px; gap: 34px; min-height: max(660px, 100svh); }
+    h1 { font-size: min(5.2vw, 64px); }
+    .ov-keys { --size: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}

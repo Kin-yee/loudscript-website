@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index, follow">
+    <title>LoudScript 使用指南</title>
+    <meta name="description" content="瞭解如何在 Mac 上朗讀文字和 PDF，並挑選可離線使用的語音。">
+    <link rel="canonical" href="https://loudscript.app/zh-hant/guides/">
+    <link rel="alternate" hreflang="en" href="https://loudscript.app/guides/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/">
+    <link rel="alternate" hreflang="de" href="https://loudscript.app/de/guides/">
+    <link rel="alternate" hreflang="es" href="https://loudscript.app/es/guides/">
+    <link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/guides/">
+    <link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/guides/">
+    <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/guides/">
+    <link rel="alternate" hreflang="x-default" href="https://loudscript.app/guides/">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
+    <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
+    <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=b9a32f5e81"></script>
+    <!-- LIBRARY_END --></head>
+<body class="mac-page">
+    <main class="mac-shell">
+        <header class="mac-nav">
+            <a href="/zh-hant/" class="mac-brand" aria-label="前往 LoudScript 首頁"><img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" width="44" height="44" alt=""><span>LoudScript</span></a>
+            <nav class="mac-nav-links" aria-label="頁面導覽">
+                <a href="/zh-hant/">總覽</a>
+                <a href="/zh-hant/guides/" aria-current="page">指南</a>
+                <a href="/support.html" hreflang="en">支援</a>
+                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">下載 DMG</a>
+            </nav>
+            <!-- GUIDE_LANGUAGE_NAV_START -->
+            <nav class="mac-language-menu" aria-label="語言選擇">
+                <details>
+                    <summary aria-label="語言選擇: 繁體中文">
+                        <svg class="mac-language-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5Z"/></svg>
+                        <span>繁體中文</span>
+                        <svg class="mac-language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </summary>
+                    <div class="mac-language-options">
+                    <a href="/guides/" lang="en" hreflang="en">
+                        <span>English</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/zh-hant/guides/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">
+                        <span>繁體中文</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/zh-hans/guides/" lang="zh-Hans" hreflang="zh-Hans">
+                        <span>简体中文</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/de/guides/" lang="de" hreflang="de">
+                        <span>Deutsch</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/es/guides/" lang="es" hreflang="es">
+                        <span>Español</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/fr/guides/" lang="fr" hreflang="fr">
+                        <span>Français</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/ja/guides/" lang="ja" hreflang="ja">
+                        <span>日本語</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    <a href="/nl/guides/" lang="nl" hreflang="nl">
+                        <span>Nederlands</span>
+                        <svg class="mac-language-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>
+                    </a>
+                    </div>
+                </details>
+            </nav>
+            <!-- GUIDE_LANGUAGE_NAV_END -->
+        </header>
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>指南</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="搜尋指南" placeholder="搜尋指南" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Mac 文字轉語音指南">
+                    <div class="guide-group">
+                        <b>開始使用</b>
+                        <a href="/zh-hant/guides/" hreflang="zh-Hant" data-guide="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>簡介</a>
+                        <a href="/help/" hreflang="en" data-guide="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>設定與快速鍵 <small aria-label="英文頁面">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>朗讀</b>
+                        <a href="/zh-hant/read-selected-text-aloud-mac/" hreflang="zh-Hant" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>選取文字</a>
+                        <a href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant" data-guide="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</a>
+                        <a href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>截圖 OCR</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>語音與音訊</b>
+                        <a href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>離線語音</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="英文頁面">EN</small></a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>匯出音訊 <small aria-label="英文頁面">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>比較</b>
+                        <a href="/zh-hant/best-text-to-speech-app-for-mac/" hreflang="zh-Hant" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Mac 朗讀 App</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>macOS 內建朗讀 <small aria-label="英文頁面">EN</small></a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify <small aria-label="英文頁面">EN</small></a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader <small aria-label="英文頁面">EN</small></a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac 與 iPhone、iPad <small aria-label="英文頁面">EN</small></a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>找不到指南，請試試其他關鍵字。</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
+            <h1>LoudScript 使用指南</h1>
+            <p class="library-intro">瞭解如何在 Mac 上朗讀文字和 PDF，並挑選可離線使用的語音。</p>
+            <a class="library-start" href="/zh-hant/read-selected-text-aloud-mac/">
+                <div>
+                    <span>開始使用</span>
+                    <h2>在 Mac 上朗讀選取的文字</h2>
+                    <strong>閱讀指南 <span aria-hidden="true">→</span></strong>
+                </div>
+                <div class="library-player" aria-hidden="true">
+                    <img src="/images/home/audience-floating.webp" width="1200" height="750" alt="">
+                </div>
+            </a>
+            <h2 class="library-title">更多聆聽方式</h2>
+            <div class="library-tasks">
+                <a href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant" class="task-pdf">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg><strong>PDF 反白標示</strong>
+                    <span>一邊聆聽，一邊在 PDF 原始頁面上查看目前朗讀的句子。</span>
+                </a>
+                <a href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant" class="task-capture">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg><strong>螢幕擷取</strong>
+                    <span>截圖或掃描文件裡無法選取的文字，拖曳框選就能聽。</span>
+                </a>
+                <a href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant" class="task-models">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg><strong>離線聲音</strong>
+                    <span>試聽 Apple 的聲音，或下載其他聲音離線聆聽。</span>
+                </a>
+                <a href="/text-to-audio-file-mac/" hreflang="en" class="task-save">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><strong>匯出音訊 <small aria-label="英文頁面">EN</small></strong>
+                    <span>使用 Apple 的聲音或 Supertonic 將朗讀內容儲存為 WAV 檔，隨身帶著聽。</span>
+                </a></div>
+            <h2 class="library-title">比較</h2>
+            <div class="library-list">
+                <a href="/zh-hant/best-text-to-speech-app-for-mac/" hreflang="zh-Hant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>比較 8 種 Mac 文字轉語音工具<span aria-hidden="true">→</span></a>
+                <a href="/macos-text-to-speech/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>macOS 內建朗讀 <small aria-label="英文頁面">EN</small><span aria-hidden="true">→</span></a>
+                <a href="/speechify-alternative-mac/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>免費的 Mac 版 Speechify 替代方案 <small aria-label="英文頁面">EN</small><span aria-hidden="true">→</span></a>
+                <a href="/elevenreader-mac/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>在 Mac 上使用 ElevenReader <small aria-label="英文頁面">EN</small><span aria-hidden="true">→</span></a>
+                <a href="/loudscript-mac-vs-ios/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac 與 iPhone、iPad <small aria-label="英文頁面">EN</small><span aria-hidden="true">→</span></a></div>
+        </article>
+    </main>
+</body>
+</html>

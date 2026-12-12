@@ -20,7 +20,7 @@ function robots(html) {
     .map(([tag]) => tag.match(/\bcontent=["']([^"']+)["']/i)?.[1]);
 }
 
-for (const templatePath of ["templates/landing.html", "templates/download.html"]) {
+for (const templatePath of ["templates/landing.html", "templates/download.html", "templates/guides.html"]) {
   const template = await read(templatePath);
   assert.deepEqual(robots(template), ["noindex, follow"],
     `${templatePath}: public source template must have exactly one noindex directive`);

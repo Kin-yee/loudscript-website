@@ -7,7 +7,7 @@
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aprende a leer un PDF en voz alta en Mac con LoudScript. Importa hasta 50 páginas, escucha con voces locales y sigue el resaltado sincronizado en el documento.">
+    <meta name="description" content="Aprende a leer un PDF en voz alta en el Mac con LoudScript. Importa hasta 50 páginas a la vez y sigue la frase resaltada en el documento original.">
     <meta name="author" content="Ho Ye Lam">
     <meta name="robots" content="index, follow">
     <meta property="og:site_name" content="LoudScript">
@@ -54,7 +54,7 @@
           "name": "Cómo leer un PDF en voz alta en Mac",
           "description": "Importa páginas de PDF en LoudScript y sigue el resaltado sincronizado mientras escuchas.",
           "datePublished": "2026-08-20",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-12",
           "inLanguage": "es",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
@@ -62,7 +62,7 @@
           "totalTime": "PT3M",
           "tool": { "@type": "HowToTool", "name": "LoudScript para Mac" },
           "step": [
-            { "@type": "HowToStep", "position": 1, "name": "Abrir un PDF", "text": "Abre LoudScript y elige el PDF que quieres escuchar." },
+            { "@type": "HowToStep", "position": 1, "name": "Abrir un PDF", "text": "Pulsa Comando-O en la ventana principal de LoudScript y elige un PDF desbloqueado de hasta 75 MB." },
             { "@type": "HowToStep", "position": 2, "name": "Elegir páginas", "text": "Selecciona hasta 50 páginas consecutivas para importar." },
             { "@type": "HowToStep", "position": 3, "name": "Iniciar la reproducción", "text": "Elige una voz y pulsa «Reproducir» para escuchar el texto extraído." },
             { "@type": "HowToStep", "position": 4, "name": "Seguir el documento", "text": "Usa el resaltado sincronizado para seguir la frase actual en el PDF original y en el texto extraído." }
@@ -77,12 +77,21 @@
       ]
     }
     </script>
-</head>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=b9a32f5e81"></script>
+    <!-- LIBRARY_END --></head>
 <body class="mac-page">
     <main class="mac-shell">
         <header class="mac-nav">
             <a href="/es/" class="mac-brand" aria-label="Ir a la página de inicio de LoudScript"><img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="Icono de la app LoudScript" width="44" height="44"><span>LoudScript</span></a>
-            <nav class="mac-nav-links" aria-label="Navegación de la página"><a href="/es/">Resumen</a><a href="/es/#guides">Guías</a><a href="/support.html" hreflang="en">Soporte</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">Descargar DMG</a></nav>
+            <nav class="mac-nav-links" aria-label="Navegación de la página"><a href="/es/">Resumen</a><a href="/es/guides/">Guías</a><a href="/support.html" hreflang="en">Soporte</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">Descargar DMG</a></nav>
             <!-- GUIDE_LANGUAGE_NAV_START -->
             <nav class="mac-language-menu" aria-label="Selección de idioma">
                 <details>
@@ -129,39 +138,84 @@
             </nav>
             <!-- GUIDE_LANGUAGE_NAV_END -->
         </header>
-        <article class="seo-page">
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Guías</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="Buscar guías" placeholder="Buscar guías" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Guías de texto a voz para Mac">
+                    <div class="guide-group">
+                        <b>Primeros pasos</b>
+                        <a href="/es/guides/" hreflang="es" data-guide="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Introducción</a>
+                        <a href="/help/" hreflang="en" data-guide="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>Ajustes y atajos <small aria-label="Página en inglés">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Lectura</b>
+                        <a href="/es/read-selected-text-aloud-mac/" hreflang="es" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>Texto seleccionado</a>
+                        <a href="/es/read-pdf-aloud-mac/" hreflang="es" data-guide="pdf" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Archivos PDF</a>
+                        <a href="/es/screenshot-ocr-text-to-speech-mac/" hreflang="es" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>Capturas de pantalla y OCR</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Voces y audio</b>
+                        <a href="/es/offline-text-to-speech-mac/" hreflang="es" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Voces sin conexión</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Exportar audio <small aria-label="Página en inglés">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Comparativas</b>
+                        <a href="/es/best-text-to-speech-app-for-mac/" hreflang="es" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Apps de lectura para Mac</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>Voces de macOS <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac, iPhone y iPad <small aria-label="Página en inglés">EN</small></a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>No hay resultados. Prueba con otra búsqueda.</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/es/">LoudScript</a> / Guía de lectura de PDF</p>
                 <h1>Cómo leer un PDF en voz alta en Mac</h1>
                 <p class="seo-lede">Importa las páginas que necesitas, escucha con una voz local y sigue la frase actual en el PDF original y en el texto extraído.</p>
-                <p class="seo-byline">Por <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Actualizado el 14 de noviembre de 2026</p>
+                <p class="seo-byline">Por <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Actualizado el 12 de diciembre de 2026</p>
             </header>
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">Lee un PDF en cuatro pasos</h2>
-                <ol class="seo-steps"><li><strong>Abre el PDF</strong> desde LoudScript.</li><li><strong>Elige un intervalo de páginas.</strong> Cada importación puede contener hasta 50 páginas consecutivas.</li><li><strong>Selecciona una voz y pulsa «Reproducir».</strong> Las voces de Apple y los modelos de voz descargados generan la voz en tu Mac.</li><li><strong>Sigue el resaltado.</strong> LoudScript marca la frase actual tanto en la vista del documento como en la del texto extraído.</li></ol>
+                <ol class="seo-steps"><li><strong>Abre el PDF</strong> pulsando Comando-O en la ventana principal de LoudScript.</li><li><strong>Elige un intervalo de páginas.</strong> Selecciona hasta 50 páginas consecutivas y haz clic en «Importar».</li><li><strong>Selecciona una voz y pulsa «Reproducir».</strong> Las voces de Apple y los modelos de voz descargados generan la voz en tu Mac.</li><li><strong>Sigue el resaltado.</strong> LoudScript marca la frase actual tanto en la vista del documento como en la del texto extraído.</li></ol>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
                 <h2 id="pdf-support">¿Qué tipos de PDF funcionan?</h2>
-                <p>LoudScript extrae el texto de las páginas que eliges. También puede reconocer palabras en páginas basadas en imágenes con el reconocimiento de texto Vision de Apple en el dispositivo, así que admite material escaneado cuando la impresión es lo bastante clara.</p>
-                <p>La precisión del reconocimiento depende de la calidad del escaneo, el idioma, la maquetación y la escritura a mano. Puede que tengas que desbloquear o reparar primero los archivos protegidos con contraseña o dañados.</p>
+                <p>LoudScript usa la tecnología de reconocimiento de texto Vision de Apple en tu Mac para leer todas las páginas importadas, incluidas las escaneadas. Intenta omitir los encabezados repetidos, los números de página y las notas al pie. Si al escuchar un pasaje parece que falta algo, comprueba la página original.</p>
+                <p>El PDF completo no puede ocupar más de 75 MB, aunque solo importes una página. Desbloquea los PDF protegidos con contraseña antes de importarlos. Los escaneos con poco contraste, la escritura a mano y las maquetaciones complejas pueden reducir la precisión del reconocimiento.</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-privacy">
                 <h2 id="pdf-privacy">Privacidad y procesamiento de PDF</h2>
                 <p>La extracción de texto de PDF, el OCR y la síntesis de voz usan frameworks locales de macOS o modelos de voz descargados en tu Mac. LoudScript no envía el texto sin procesar del PDF a la analítica del producto.</p>
-                <p>El formato con IA opcional es aparte. Si lo activas, el texto que se formatea pasa por el servidor de LoudScript hasta un proveedor de modelos de IA. Consulta la <a href="/privacy.html" hreflang="en">política de privacidad</a> para conocer el límite exacto.</p>
+                <p>El formato con IA es opcional. Si lo activas, el servidor de LoudScript envía el texto que se va a formatear a un proveedor de modelos de IA. Consulta la <a href="/privacy.html" hreflang="en">política de privacidad (en inglés)</a> para saber qué datos se envían.</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-fit">
-                <h2 id="pdf-fit">Cuándo LoudScript es un buen lector de PDF</h2>
+                <h2 id="pdf-fit">¿Cuándo conviene usar LoudScript para leer PDF?</h2>
                 <ul><li>Quieres mantener visible la página original mientras escuchas.</li><li>Necesitas un intervalo de páginas concreto en lugar de importar un libro entero.</li><li>Quieres voz local e historial de lectura en una app nativa para Mac.</li><li>Necesitas un resaltado que siga la reproducción de una página a otra.</li></ul>
-                <p>No es un editor de audiolibros y ahora mismo no se presenta como herramienta de estudio para exportar archivos de audio narrados.</p>
+                <p>Para guardar una grabación del texto extraído, elige una voz de Apple o una voz de Supertonic que tengas instalada. A continuación, haz clic en «Exportar audio» para crear un archivo WAV.</p>
             </section>
             <section class="seo-section seo-callout" aria-labelledby="pdf-download">
                 <h2 id="pdf-download">Prueba el texto a voz para PDF en Mac</h2>
-                <p>LoudScript es gratis para macOS 15.6 o posterior y es compatible con Mac con Intel y con chip de Apple.</p>
+                <p>La beta de LoudScript está certificada por Apple y por ahora es gratuita. El precio puede cambiar. Funciona en Mac con procesador Intel o chip de Apple y macOS 15.6 o posterior.</p>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">Descargar LoudScript para Mac</a>
             </section>
             <section class="seo-section" aria-labelledby="pdf-more"><h2 id="pdf-more">Guías de lectura relacionadas para Mac</h2><div class="seo-related"><a href="/es/read-selected-text-aloud-mac/">Escuchar texto seleccionado</a><a href="/es/screenshot-ocr-text-to-speech-mac/">Leer texto en pantalla con OCR</a><a href="/es/offline-text-to-speech-mac/">Comparar voces sin conexión</a><a href="/es/best-text-to-speech-app-for-mac/">Elegir una app de texto a voz para Mac</a><a href="/text-to-audio-file-mac/" hreflang="en">Guardar texto como archivo de audio (en inglés)</a><a href="/kokoro-tts-mac/" hreflang="en">Usar Kokoro sin Python (en inglés)</a></div></section>
-        </article>
+        </article><!-- LIBRARY_START -->
+        <nav class="guide-outline" aria-label="En esta página">
+            <b>En esta página</b>
+            <a href="#pdf-steps">Lee un PDF en cuatro pasos</a>
+            <a href="#pdf-support">¿Qué tipos de PDF funcionan?</a>
+            <a href="#pdf-privacy">Privacidad y procesamiento de PDF</a>
+            <a href="#pdf-fit">¿Cuándo conviene usar LoudScript para leer PDF?</a>
+            <a href="#pdf-download">Prueba el texto a voz para PDF en Mac</a>
+            <a href="#pdf-more">Guías de lectura relacionadas para Mac</a>
+        </nav><!-- LIBRARY_END -->
     </main>
     <footer class="mac-footer"><nav class="mac-footer-links" aria-label="Navegación del pie de página"><a href="/es/">LoudScript</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56">Descargar</a><a href="/loudscript-mac-vs-ios/" hreflang="en">Mac frente a iOS</a><a href="/support.html" hreflang="en">Soporte</a><a href="/privacy.html" hreflang="en">Privacidad</a></nav><p class="mac-footer-credit">Creado por <a href="https://hoyelam.com/" rel="author">Hoye Lam</a> · ©2026 Kin-Yee</p></footer>
 </body>

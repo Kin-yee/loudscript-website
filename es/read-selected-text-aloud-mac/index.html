@@ -6,7 +6,7 @@
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aprende a leer texto seleccionado en Mac con LoudScript. Usa el menú Servicios u Option-Command-R en navegadores, correo, editores y otras apps.">
+    <meta name="description" content="Aprende a escuchar texto seleccionado en el Mac con LoudScript. Usa el menú Servicios o pulsa Opción-Comando-R en navegadores, apps de correo y editores.">
     <meta name="author" content="Ho Ye Lam">
     <meta name="robots" content="index, follow">
 
@@ -27,7 +27,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cómo leer texto seleccionado en Mac | LoudScript">
-    <meta name="twitter:description" content="Usa el menú Servicios u Option-Command-R para escuchar texto seleccionado en apps del Mac.">
+    <meta name="twitter:description" content="Usa el menú Servicios o pulsa Opción-Comando-R para escuchar texto seleccionado en las apps del Mac.">
     <meta name="twitter:image" content="https://loudscript.app/images/mac/mac-main-window.png">
 
     <link rel="canonical" href="https://loudscript.app/es/read-selected-text-aloud-mac/">
@@ -60,7 +60,7 @@
           "name": "Cómo leer texto seleccionado en Mac",
           "description": "Usa LoudScript para escuchar texto seleccionado en casi cualquier app del Mac.",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-08-20",
+          "dateModified": "2026-12-12",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/es/read-selected-text-aloud-mac/",
@@ -68,8 +68,8 @@
           "tool": { "@type": "HowToTool", "name": "LoudScript para Mac" },
           "step": [
             { "@type": "HowToStep", "position": 1, "name": "Seleccionar texto", "text": "Selecciona las palabras que quieras escuchar en una app del Mac." },
-            { "@type": "HowToStep", "position": 2, "name": "Iniciar LoudScript", "text": "Elige Read with LoudScript en el menú Servicios o pulsa Option-Command-R." },
-            { "@type": "HowToStep", "position": 3, "name": "Controlar la reproducción", "text": "Usa el reproductor flotante para pausar, detener o volver a la app completa." }
+            { "@type": "HowToStep", "position": 2, "name": "Iniciar LoudScript", "text": "Elige «Leer con LoudScript (Read with LoudScript)» en el menú Servicios o concede el permiso de Accesibilidad y pulsa Opción-Comando-R." },
+            { "@type": "HowToStep", "position": 3, "name": "Controla la reproducción", "text": "Usa el reproductor flotante para pausar o detener la lectura, o para volver a la ventana principal de la app." }
           ]
         },
         {
@@ -82,7 +82,16 @@
       ]
     }
     </script>
-</head>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=b9a32f5e81"></script>
+    <!-- LIBRARY_END --></head>
 <body class="mac-page">
     <main class="mac-shell">
         <header class="mac-nav">
@@ -92,7 +101,7 @@
             </a>
             <nav class="mac-nav-links" aria-label="Navegación de la página">
                 <a href="/es/">Resumen</a>
-                <a href="/es/#guides">Guías</a>
+                <a href="/es/guides/">Guías</a>
                 <a href="/support.html" hreflang="en">Soporte</a>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">Descargar DMG</a>
             </nav>
@@ -143,22 +152,58 @@
             <!-- GUIDE_LANGUAGE_NAV_END -->
         </header>
 
-        <article class="seo-page">
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Guías</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="Buscar guías" placeholder="Buscar guías" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Guías de texto a voz para Mac">
+                    <div class="guide-group">
+                        <b>Primeros pasos</b>
+                        <a href="/es/guides/" hreflang="es" data-guide="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Introducción</a>
+                        <a href="/help/" hreflang="en" data-guide="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>Ajustes y atajos <small aria-label="Página en inglés">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Lectura</b>
+                        <a href="/es/read-selected-text-aloud-mac/" hreflang="es" data-guide="selected" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>Texto seleccionado</a>
+                        <a href="/es/read-pdf-aloud-mac/" hreflang="es" data-guide="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Archivos PDF</a>
+                        <a href="/es/screenshot-ocr-text-to-speech-mac/" hreflang="es" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>Capturas de pantalla y OCR</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Voces y audio</b>
+                        <a href="/es/offline-text-to-speech-mac/" hreflang="es" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Voces sin conexión</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Exportar audio <small aria-label="Página en inglés">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Comparativas</b>
+                        <a href="/es/best-text-to-speech-app-for-mac/" hreflang="es" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Apps de lectura para Mac</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>Voces de macOS <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader <small aria-label="Página en inglés">EN</small></a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac, iPhone y iPad <small aria-label="Página en inglés">EN</small></a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>No hay resultados. Prueba con otra búsqueda.</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/es/">LoudScript</a> / Guía de texto seleccionado</p>
                 <h1>Cómo leer texto seleccionado en Mac</h1>
                 <p class="seo-lede">Selecciona palabras en un navegador, editor, correo, visor de PDF u otra app del Mac. LoudScript las lee con una voz local y mantiene los controles sobre las demás ventanas.</p>
-                <p class="seo-byline">Por <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Actualizado el 20 de agosto de 2026</p>
+                <p class="seo-byline">Por <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Actualizado el 12 de diciembre de 2026</p>
             </header>
 
             <section class="seo-section" aria-labelledby="quick-steps">
                 <h2 id="quick-steps">Escucha texto seleccionado en tres pasos</h2>
                 <ol class="seo-steps">
                     <li><strong>Selecciona el texto</strong> que quieras escuchar en cualquier app que permita seleccionar texto.</li>
-                    <li><strong>Empieza a escuchar</strong>: abre el menú Servicios y elige <strong>Read with LoudScript</strong>, o pulsa <strong>Option-Command-R</strong>.</li>
-                    <li><strong>Controlar la reproducción</strong> desde el reproductor flotante sin salir de la app actual.</li>
+                    <li><strong>Empieza a escuchar</strong> desde el menú Servicios. Elige Leer con LoudScript (<strong>Read with LoudScript</strong>), o pulsa <strong>Opción-Comando-R</strong>.</li>
+                    <li><strong>Controla la reproducción</strong> desde el reproductor flotante sin salir de la app actual.</li>
                 </ol>
-                <p>El menú Servicios envía las palabras seleccionadas directamente a LoudScript. El atajo de teclado permite trabajar más rápido en todo el sistema tras conceder acceso de Accesibilidad en macOS.</p>
+                <p>El menú Servicios envía la selección directamente a LoudScript sin necesidad de conceder el permiso de Accesibilidad. El atajo de teclado predeterminado, Opción-Comando-R, sí requiere este permiso. Si la selección es demasiado larga, divídela en fragmentos más cortos.</p>
             </section>
 
             <section class="seo-section" aria-labelledby="where-it-works">
@@ -166,7 +211,7 @@
                 <p>LoudScript funciona con apps estándar del Mac, no solo con un navegador o formato de documento. Úsalo con artículos web, notas, mensajes, comentarios de código, borradores de correo y fragmentos seleccionables en visores de documentos.</p>
                 <h3>Formas prácticas de usar la lectura</h3>
                 <ul>
-                    <li>Revisa un borrador escuchando si faltan palabras o se repiten frases.</li>
+                    <li>Escucha un borrador para detectar si faltan palabras o se repiten frases.</li>
                     <li>Repasa material de estudio mientras tomas notas o descansas la vista.</li>
                     <li>Escucha un artículo largo mientras sigues trabajando en otra ventana.</li>
                     <li>Comprueba cómo suenan nombres, números y términos técnicos con distintas voces.</li>
@@ -175,8 +220,8 @@
 
             <section class="seo-section" aria-labelledby="permissions">
                 <h2 id="permissions">Acceso al texto seleccionado y privacidad</h2>
-                <p>El atajo global usa el acceso de Accesibilidad de macOS para obtener el texto seleccionado en otras apps. LoudScript explica este permiso durante la configuración inicial y puedes revisarlo después en Ajustes → Permisos.</p>
-                <p>El texto que escuchas no se envía a la analítica del producto. Las voces de Apple y los modelos descargados sintetizan la voz en tu Mac. Si activas expresamente el formato opcional con IA, el texto procesado puede enviarse a un proveedor externo de IA. Consulta la <a href="/privacy.html" hreflang="en">política de privacidad</a>.</p>
+                <p>En LoudScript, ve a Ajustes → Permisos → Abrir ajustes de accesibilidad y activa LoudScript en macOS. Si una app no comparte directamente tu selección, LoudScript intenta copiarla y después restaurar el contenido del portapapeles.</p>
+                <p>El texto que escuchas no se envía al servicio de análisis de uso. Las voces de Apple y los modelos descargados generan la voz en tu Mac. Si activas el formato con IA, el texto que se va a formatear puede enviarse a un proveedor externo de IA. Consulta la <a href="/privacy.html" hreflang="en">política de privacidad (en inglés)</a>.</p>
             </section>
 
             <section class="seo-section" aria-labelledby="unselectable-text">
@@ -190,10 +235,18 @@
 
             <section class="seo-section seo-callout" aria-labelledby="download">
                 <h2 id="download">Empezar a escuchar texto seleccionado</h2>
-                <p>LoudScript es una descarga gratuita, notarizada por Apple, para macOS 15.6 o posterior. Es compatible con Mac Intel y con chip de Apple.</p>
+                <p>La beta de LoudScript está certificada por Apple y por ahora es gratuita. El precio puede cambiar. Funciona en Mac con procesador Intel o chip de Apple y macOS 15.6 o posterior.</p>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">Descargar LoudScript para Mac</a>
             </section>
-        </article>
+        </article><!-- LIBRARY_START -->
+        <nav class="guide-outline" aria-label="En esta página">
+            <b>En esta página</b>
+            <a href="#quick-steps">Escucha texto seleccionado en tres pasos</a>
+            <a href="#where-it-works">Dónde funciona la lectura de texto seleccionado</a>
+            <a href="#permissions">Acceso al texto seleccionado y privacidad</a>
+            <a href="#unselectable-text">¿Qué ocurre si no se puede seleccionar el texto?</a>
+            <a href="#download">Empezar a escuchar texto seleccionado</a>
+        </nav><!-- LIBRARY_END -->
     </main>
 
     <footer class="mac-footer">

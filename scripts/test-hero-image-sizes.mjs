@@ -8,21 +8,12 @@ import { locales } from "./locales.mjs";
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : defaultRoot;
-const heroSizes = "(max-width: 600px) calc(100vw - 34px), (max-width: 908px) calc(100vw - 50px), 858px";
-const heroSource = '<source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">';
-const heroSrcset = "/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w";
 const pages = ["templates/landing.html", ...locales.map((locale) => locale.output)];
 const candidates = [
-  ["images/mac/mac-main-window-640.webp", 640, 353],
-  ["images/mac/mac-main-window-1280.webp", 1280, 705],
-  ["images/mac/mac-main-window.webp", 2560, 1410]
+  ["images/home/shortcut-sky.webp", 1672, 941],
+  ["images/home/demo-mac-poster-720.webp", 720, 406],
+  ["images/home/demo-mac-poster.webp", 1440, 810]
 ];
-
-function heroPicture(html) {
-  const match = html.match(/<figure class="mac-screenshot mac-screenshot-main">\s*<picture>([\s\S]*?)<\/picture>/);
-  assert.ok(match, "main hero picture exists");
-  return match[1];
-}
 
 function webpDimensions(bytes) {
   assert.equal(bytes.subarray(0, 4).toString(), "RIFF", "WebP has RIFF header");
@@ -42,21 +33,28 @@ function webpDimensions(bytes) {
   throw new Error("WebP dimensions chunk not found");
 }
 
-test("main hero uses CSS-accurate responsive sizes in template and localized pages", async () => {
+test("the shortcut sky is prioritized and the demo loads a responsive poster on every landing page", async () => {
   for (const page of pages) {
-    const picture = heroPicture(await readFile(path.join(root, page), "utf8"));
-    assert.ok(picture.includes(heroSource), `${page} preserves the mobile source fallback`);
-    const image = picture.match(/<img\b[^>]*>/)?.[0];
-    assert.ok(image, `${page} has main hero image`);
-    assert.ok(image.includes(`sizes="${heroSizes}"`), `${page} has responsive hero sizes`);
-    assert.doesNotMatch(image, /sizes="860px"/, `${page} does not restore the fixed hero size`);
-    assert.ok(image.includes(`srcset="${heroSrcset}"`), `${page} preserves hero srcset`);
-    assert.match(image, /width="2560" height="1410"/, `${page} preserves intrinsic size`);
-    assert.match(image, /fetchpriority="high"/, `${page} preserves fetch priority`);
+    const html = await readFile(path.join(root, page), "utf8");
+    const hero = html.match(/<section class="mac-hero">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(hero, page);
+    const images = hero.match(/<img\b[^>]*>/g) ?? [];
+    assert.equal(images.length, 1, page);
+    assert.match(images[0], /src="\/images\/home\/shortcut-sky\.webp"/, page);
+    assert.match(images[0], /width="1672" height="941"/, page);
+    assert.match(images[0], /fetchpriority="high"/, page);
+    assert.doesNotMatch(images[0], /loading="lazy"/, page);
+    assert.match(hero, /class="ov-keys"[^>]+aria-keyshortcuts="Alt\+Meta\+R"/, page);
+
+    const media = html.match(/<figure class="mac-demo-media">([\s\S]*?)<\/figure>/)?.[1];
+    assert.ok(media, page);
+    assert.match(media, /<source media="\(max-width: 600px\)" srcset="\/images\/home\/demo-mac-poster-720\.webp">/, page);
+    assert.match(media, /<img src="\/images\/home\/demo-mac-poster\.webp"[^>]+width="1440" height="810" loading="lazy"/, page);
+    assert.match(media, /<video [^>]+preload="none"[^>]+data-src-mobile="\/images\/home\/demo-mac-720\.mp4"/, page);
   }
 });
 
-test("main hero candidates exist and match their declared dimensions", async () => {
+test("sky and poster images exist and match their declared dimensions", async () => {
   for (const [relativePath, width, height] of candidates) {
     const file = path.join(root, relativePath);
     await access(file);

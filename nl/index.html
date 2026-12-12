@@ -6,8 +6,9 @@
     <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
     <script defer src="/js/copy-command.js?v=12962909d9"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
-    <script defer src="/js/home-demo.js?v=1a8f17efaf"></script>
-    <script defer src="/js/overture.js?v=608d3a91c3"></script>
+    <script defer src="/js/home-features.js?v=2446fa5dbc"></script>
+    <script defer src="/js/home-demo.js?v=8ef7e81586"></script>
+    <script defer src="/js/overture.js?v=8f0db11434"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -47,15 +48,24 @@
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/">
     <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        // Apply a saved override before the first paint. CSS follows the system otherwise.
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Storage is optional. */ }
+    </script>
+    <script defer src="/js/appearance.js?v=2da8ced347"></script>
+    <link rel="stylesheet" href="/css/landing.css?v=92dad2ed42">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#130F22">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5FF">
+    <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#130F22">
+    <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#F7F5FF">
 
     <title>Tekst-naar-spraak voor Mac: gratis app | LoudScript</title>
 
@@ -124,7 +134,7 @@
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-56",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
-          "isAccessibleForFree": true,
+          "isAccessibleForGratis": true,
           "downloadUrl": "https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg",
           "featureList": [
             "Lees geselecteerde tekst uit elke Mac-app voor",
@@ -148,21 +158,34 @@
     </script>
 </head>
 
-<body class="mac-page">
-    <main class="mac-shell">
-        <header class="mac-nav">
-            <a href="/" class="mac-brand" aria-label="Ga naar de homepage van LoudScript">
-                <img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="Appsymbool van LoudScript" width="44" height="44">
-                <span>LoudScript</span>
-            </a>
-            <nav class="mac-nav-links" aria-label="Paginanavigatie">
-                <a href="#guides">Handleidingen</a>
-                <a href="/changelog.html" hreflang="en">Wijzigingen <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-                <a href="/support.html" hreflang="en">Ondersteuning <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-                <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736">Bekijk iOS/iPadOS</a>
-                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">DMG downloaden</a>
-            </nav>
-            <nav class="mac-language-menu" aria-label="Taalkeuze">
+<body id="top">
+    <header class="mac-nav">
+        <a href="#top" class="mac-brand" aria-label="Ga naar de homepage van LoudScript">
+            <img src="/images/loudscript-icon-88.webp" alt="" width="44" height="44">
+            LoudScript
+        </a>
+        <nav class="mac-nav-links" aria-label="Paginanavigatie">
+            <a href="#demo">Zo werkt het</a>
+            <a class="nav-extra" href="#inside">Functies</a>
+            <a href="#voices">Stemmen</a>
+            <a class="nav-extra" href="#stories">Lezers</a>
+            <a href="#faq">Veelgestelde vragen</a>
+            <a class="nav-guides" href="/nl/guides/">Handleidingen</a>
+            <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736" class="ios">iPhone &amp; iPad ↗</a>
+            <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">DMG downloaden</a>
+        </nav>
+        <div class="appearance" role="group" aria-label="Weergave" hidden>
+            <button type="button" data-mode="light" aria-label="Lichte modus" title="Lichte modus">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            </button>
+            <button type="button" data-mode="system" aria-label="Systeeminstelling volgen" title="Systeeminstelling volgen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>
+            </button>
+            <button type="button" data-mode="dark" aria-label="Donkere modus" title="Donkere modus">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+            </button>
+        </div>
+        <nav class="mac-language-menu" aria-label="Taalkeuze">
     <details>
         <summary aria-label="Taalkeuze: Nederlands">
             <svg class="mac-language-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5Z"/></svg>
@@ -205,79 +228,46 @@
         </div>
     </details>
 </nav>
-        </header>
+    </header>
 
+    <main class="ov-player" data-state="idle">
         <section class="mac-hero">
-            <div class="mac-hero-badges">
-                <span class="mac-eyebrow">LoudScript voor Mac</span>
-                <span class="mac-free-badge">GRATIS</span>
-                <span class="mac-beta-badge" tabindex="0" aria-describedby="beta-note">BÈTA<span class="mac-beta-note" id="beta-note" role="tooltip">Nog in bèta: er kan nog veel veranderen en af en toe kun je een foutje tegenkomen.</span></span>
+            <img class="sky" src="/images/home/shortcut-sky.webp" width="1672" height="941" alt="" fetchpriority="high">
+            <div>
+                <h1>Eén sneltoets.<br>Direct voorgelezen.</h1>
+                <p class="mac-intro">Offline tekst-naar-spraak voor alles wat je selecteert op je Mac.</p>
             </div>
-            <h1 class="mac-title">Luister naar elke tekst<br>op je Mac.</h1>
-            <p class="mac-intro">
-                LoudScript is een gratis tekst-naar-spraak-app voor macOS. Luister ook offline naar geselecteerde tekst, schermafbeeldingen en pdf’s.
-            </p>
-            <div class="mac-cta-group" role="group" aria-label="LoudScript-platforms">
+
+            <div class="shortcut">
+                <button type="button" class="ov-keys" disabled aria-keyshortcuts="Alt+Meta+R" data-label-play="Voorbeeld afspelen" data-label-stop="Voorbeeld stoppen" aria-label="Voorbeeld afspelen">
+                    <span aria-hidden="true" class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
+                    <span aria-hidden="true" class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
+                    <span aria-hidden="true" class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
+                </button>
+                <p class="ov-hint" role="status" data-idle="Tik op de toetsen voor een voorbeeld" data-played="Tik om opnieuw te luisteren" data-error="Het voorbeeld kon niet worden afgespeeld. Tik op de toetsen om het opnieuw te proberen.">Tik op de toetsen voor een voorbeeld</p>
+            </div>
+
+            <div>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.3.8c.2 1.4-.5 3-1.4 4-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9C14.4 1.7 16 1 17.3.8ZM21.5 8.6c-3.8 2.2-3.3 7.3.8 8.9-.5 1.4-1.3 2.8-2.3 4.1-2.8 3.9-4.1 1-7.4 1-3.1 0-4.7 2.8-7.2-.6C.6 15.6 1 7 7.8 6.7c1.9-.1 3.7 1.3 4.8 1.3 1 0 3.3-1.6 5.3-1.4 1.5.1 2.8.8 3.6 2Z"/></svg>
                     Download voor Mac
                 </a>
-                <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736" class="mac-btn mac-btn-secondary mac-btn-compact">
-                    Bekijk iOS/iPadOS
-                </a>
-            </div>
-            <details class="mac-curl">
-                <summary>
-                    <span class="mac-note">Genotariseerde DMG · macOS 15.6+</span>
-                    <span class="mac-curl-toggle">
-                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
-                        <span>Downloaden met curl</span>
-                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                    </span>
-                </summary>
-                <div class="mac-command">
-                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
-                    <button type="button" hidden aria-label="Commando kopiëren" title="Commando kopiëren"
-                        data-copied="Commando gekopieerd" data-manual="Selecteer en kopieer het commando">
-                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
-                    </button>
+                <div class="mac-hero-badges">
+                    <details class="mac-badge mac-badge-free" name="download-info">
+                        <summary aria-describedby="free-note">Gratis</summary>
+                        <span class="mac-badge-note" id="free-note" role="tooltip">LoudScript is voorlopig gratis. Mogelijk moet je binnenkort voor de app betalen.</span>
+                    </details>
+                    <details class="mac-badge mac-badge-beta" name="download-info">
+                        <summary aria-describedby="beta-note">Bèta</summary>
+                        <span class="mac-badge-note" id="beta-note" role="tooltip">Nog in bèta: er kan nog veel veranderen en af en toe kun je een foutje tegenkomen.</span>
+                    </details>
+                    <span>macOS 15.6+</span>
                 </div>
-                <div class="mac-curl-note">
-                    <span role="status"></span>
-                    <span>Voer dit commando uit in Terminal, open het DMG-bestand en sleep LoudScript naar de map Apps.</span>
-                </div>
-            </details>
-
-            <div class="ov-player" data-state="idle">
-                <button type="button" class="ov-keys" data-label-play="Voorbeeld afspelen" data-label-stop="Voorbeeld stoppen" aria-label="Voorbeeld afspelen">
-                    <span class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
-                    <span class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
-                    <span class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
-                </button>
-                <p class="ov-quote" lang="nl"><span class="ov-quote-text">Welkom! Selecteer tekst in een willekeurige app, druk op de sneltoets en de tekst wordt voorgelezen.</span><span class="ov-quote-lit" aria-hidden="true"></span></p>
-                <div class="ov-voices" role="group" aria-label="Stem van het voorbeeld" hidden></div>
-                <p class="ov-hint" role="status" data-idle="Druk op ⌥⌘R of tik op de toetsen." data-played="Dat is alles. Dezelfde toetsen werken in Safari, Mail, pdf’s en overal elders." data-error="Het voorbeeld kon niet worden afgespeeld. Tik op de toetsen om het opnieuw te proberen.">Druk op ⌥⌘R of tik op de toetsen.</p>
-                <script type="application/json" class="ov-samples">[{"voice":"supertonic","label":"Supertonic","lang":"nl","src":"/audio/supertonic.v3.nl.m4a","text":"Welkom! Selecteer tekst in een willekeurige app, druk op de sneltoets en de tekst wordt voorgelezen.","words":[{"start":0,"end":0.601,"from":0,"to":7},{"start":1.091,"end":1.64,"from":8,"to":17},{"start":1.64,"end":2.08,"from":18,"to":23},{"start":2.08,"end":2.24,"from":24,"to":26},{"start":2.24,"end":2.36,"from":27,"to":30},{"start":2.36,"end":3.06,"from":31,"to":43},{"start":3.06,"end":3.382,"from":44,"to":48},{"start":3.867,"end":4.08,"from":49,"to":53},{"start":4.08,"end":4.3,"from":54,"to":56},{"start":4.3,"end":4.4,"from":57,"to":59},{"start":4.4,"end":5.142,"from":60,"to":69},{"start":5.37,"end":5.46,"from":70,"to":72},{"start":5.46,"end":5.58,"from":73,"to":75},{"start":5.58,"end":6,"from":76,"to":81},{"start":6,"end":6.12,"from":82,"to":87},{"start":6.12,"end":6.94,"from":88,"to":100}]},{"voice":"kokoro","label":"Kokoro","lang":"en","src":"/audio/kokoro.82m.en.m4a","text":"Welcome! Select text in any app, press the shortcut, and hear it read aloud.","words":[{"start":0,"end":0.645,"from":0,"to":8},{"start":1.485,"end":1.72,"from":9,"to":15},{"start":1.72,"end":2.06,"from":16,"to":20},{"start":2.06,"end":2.28,"from":21,"to":23},{"start":2.28,"end":2.44,"from":24,"to":27},{"start":2.44,"end":2.746,"from":28,"to":32},{"start":3.017,"end":3.16,"from":33,"to":38},{"start":3.16,"end":3.34,"from":39,"to":42},{"start":3.34,"end":3.852,"from":43,"to":52},{"start":4.037,"end":4.12,"from":53,"to":56},{"start":4.12,"end":4.32,"from":57,"to":61},{"start":4.32,"end":4.42,"from":62,"to":64},{"start":4.42,"end":4.58,"from":65,"to":69},{"start":4.58,"end":5.029,"from":70,"to":76}]}]</script>
-            </div>
-
-            <div class="mac-hero-screenshots">
-                <figure class="mac-screenshot mac-screenshot-main">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">
-                        <img src="/images/mac/mac-main-window.webp" srcset="/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w" sizes="(max-width: 600px) calc(100vw - 34px), (max-width: 908px) calc(100vw - 50px), 858px" alt="LoudScript leest een pdf voor met gesynchroniseerde markeringen in de tekst en het document" width="2560" height="1410" fetchpriority="high" decoding="async">
-                    </picture>
-                </figure>
-                <figure class="mac-screenshot mac-screenshot-overlay">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-playback-settings-560.webp">
-                        <img src="/images/mac/mac-playback-settings.webp" srcset="/images/mac/mac-playback-settings-560.webp 560w, /images/mac/mac-playback-settings.webp 1120w" sizes="380px" alt="Spraakmodelkiezer van LoudScript met lokale stemmen" width="1120" height="1416" decoding="async">
-                    </picture>
-                </figure>
             </div>
         </section>
 
-        <section class="mac-workflow" aria-label="Zo werkt LoudScript voor Mac">
-            <span class="mac-section-label">Zo werkt het</span>
-            <h2>In drie stappen luisteren.</h2>
+        <section class="mac-workflow wrap" aria-labelledby="demo">
+            <h2 id="demo">Bekijk het op de Mac.</h2>
             <div class="mac-demo">
                 <figure class="mac-demo-media">
                     <picture>
@@ -299,17 +289,14 @@
                 </figure>
                 <div class="mac-steps">
                     <article class="mac-step-card" data-chapter-start="0" data-chapter-end="14.75">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <h3>Selecteer of leg vast</h3>
                         <p>Druk op ⌥⌘R bij geselecteerde tekst in elke app, of sleep met OCR over tekst op je scherm.</p>
                     </article>
                     <article class="mac-step-card" data-chapter-start="14.75" data-chapter-end="21">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <h3>Volg mee in pdf’s</h3>
                         <p>Lees de tekst naast de originele pdf met gesynchroniseerde zinsmarkering in beide weergaven.</p>
                     </article>
-                    <article class="mac-step-card" data-chapter-start="21" data-chapter-end="25.4">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <article class="mac-step-card" data-chapter-start="21" data-chapter-end="28.5">
                         <h3>Wissel lokale stemmen</h3>
                         <p>Kies Supertonic-, Kokoro- of Apple-stemmen op je Mac en pas de snelheid op elk moment aan.</p>
                     </article>
@@ -317,236 +304,133 @@
             </div>
         </section>
 
-        <section class="mac-ways" aria-labelledby="ways-title">
-            <span class="mac-section-label">Je voorleestoets</span>
-            <h2 id="ways-title">Eén sneltoets, twee manieren om voor te lezen.</h2>
-            <div class="mac-way-list">
-                <article class="mac-way">
-                    <span class="mac-way-icon mac-way-icon-selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H10a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1.5M8.5 20H10a2 2 0 0 0 2-2 2 2 0 0 0 2 2h1.5M12 6v12M9.5 12h5"/></svg></span>
-                    <div>
-                        <h3>Tekst geselecteerd</h3>
-                        <p>LoudScript leest hem meteen voor.</p>
-                    </div>
-                </article>
-                <article class="mac-way">
-                    <span class="mac-way-icon mac-way-icon-capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5V7a3 3 0 0 1 3-3h1.5M15.5 4H17a3 3 0 0 1 3 3v1.5M20 15.5V17a3 3 0 0 1-3 3h-1.5M8.5 20H7a3 3 0 0 1-3-3v-1.5"/></svg></span>
-                    <div>
-                        <h3>Niets geselecteerd</h3>
-                        <p>Sleep over tekst op het scherm. De eerste keer vraagt macOS om toegang tot schermopname.</p>
-                    </div>
-                </article>
+        <section class="features" id="inside" aria-labelledby="inside-title">
+            <div class="wrap features-heading">
+                <h2 id="inside-title">Wat zit erin?</h2>
+                <div class="feature-controls" hidden>
+                    <button type="button" aria-controls="feature-list" aria-label="Vorige functie" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                    </button>
+                    <button type="button" aria-controls="feature-list" aria-label="Volgende functie">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </button>
+                </div>
             </div>
-            <ul class="mac-trust">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Leest alleen bij ⌥⌘R</li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Stemmen draaien op je Mac</li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 2.8 8 7 9.8 4.2-1.8 7-5.4 7-9.8V5.8L12 3Z"/></svg>Altijd uit te zetten</li>
-            </ul>
+            <div id="feature-list">
+                <a class="feature feature-player" href="/nl/read-selected-text-aloud-mac/" hreflang="nl">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/audience-floating.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M12 11h7v6h-7z"/></svg>Zwevende speler</h3>
+                    <p>Pauzeer, pas het tempo aan of lees mee zonder je app te verlaten.</p>
+                </a>
+                <a class="feature feature-pdf" href="/nl/read-pdf-aloud-mac/" hreflang="nl">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-pdf.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3z M14 3v6h5 M9 13h6m-6 4h4"/></svg>Markeringen in pdf’s</h3>
+                    <p>Terwijl je luistert, licht elke zin op de oorspronkelijke pagina op.</p>
+                </a>
+                <a class="feature feature-capture" href="/nl/screenshot-ocr-text-to-speech-mac/" hreflang="nl">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-ocr.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4 M8 10V8h8v2m-4-2v8m-2 0h4"/></svg>Schermopname</h3>
+                    <p>Sleep een kader om tekst in een schermafbeelding of scan om die te beluisteren.</p>
+                </a>
+                <a class="feature feature-models" href="/nl/offline-text-to-speech-mac/" hreflang="nl">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-offline-voices.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Offline stemmen</h3>
+                    <p>Probeer een Apple-stem of download een andere stem om offline te luisteren.</p>
+                </a>
+                <a class="feature feature-save" href="/text-to-audio-file-mac/" hreflang="en">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-audio-file.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Audio exporteren <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></h3>
+                    <p>Sla met Apple-stemmen of Supertonic een WAV-bestand op voor onderweg.</p>
+                </a>
+            </div>
         </section>
 
         <section id="voices" class="mac-voices" aria-labelledby="voices-title">
-            <span class="mac-section-label">Lokale stemmen</span>
-            <h2 id="voices-title">Kies een stem.</h2>
-            <p class="mac-section-intro">De stemmen van Apple werken meteen. De andere draaien volledig op je Mac en worden op de achtergrond gedownload. Klik op afspelen om ze eerst te beluisteren.</p>
-            <div class="mac-voice-grid">
-                <article class="mac-voice-card">
-                    <h3>Apple</h3>
-                    <p>Ingebouwd in macOS met de breedste taalondersteuning.</p>
-                    <span class="mac-voice-meta">Ingebouwd · direct klaar</span>
-                </article>
-                <article class="mac-voice-card mac-voice-card-pick">
-                    <h3>Supertonic</h3>
-                    <p>Snelle meertalige spraak met meerdere stemstijlen.</p>
-                    <span class="mac-voice-meta">Aanbevolen</span>
-                    <button type="button" class="mac-voice-play" data-voice="supertonic" data-label-play="Voorbeeld van Supertonic afspelen" data-label-stop="Voorbeeld van Supertonic stoppen" aria-label="Voorbeeld van Supertonic afspelen" aria-pressed="false" hidden><svg class="mac-voice-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="mac-voice-icon-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
-                </article>
-                <article class="mac-voice-card">
-                    <h3>Kokoro</h3>
-                    <p>Compacte spraak met Engelse en Mandarijnse stemmen.</p>
-                    <span class="mac-voice-meta">Vereist Apple silicon</span>
-                    <button type="button" class="mac-voice-play" data-voice="kokoro" data-label-play="Voorbeeld van Kokoro afspelen" data-label-stop="Voorbeeld van Kokoro stoppen" aria-label="Voorbeeld van Kokoro afspelen" aria-pressed="false" hidden><svg class="mac-voice-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="mac-voice-icon-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
-                </article>
+            <div class="wrap split">
+                <div>
+                    <h2 id="voices-title">Kies je stem.</h2>
+                    <p>Gebruik de stemmen van Apple of download een andere stem. Je Mac leest de tekst lokaal voor, ook offline.</p>
+                <a href="/nl/offline-text-to-speech-mac/" hreflang="nl">Offline stemmen vergelijken <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="sample">
+                    <div class="ov-voices" role="group" aria-label="Stem van het voorbeeld" hidden></div>
+                    <p class="ov-quote" lang="nl"><span class="ov-quote-text">Welkom! Selecteer tekst in een willekeurige app, druk op de sneltoets en de tekst wordt voorgelezen.</span><span class="ov-quote-lit" aria-hidden="true"></span></p>
+                    <div class="transport">
+                        <button type="button" class="ov-play" aria-label="Voorbeeld afspelen" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 5q0-2.6 2.3-1.3l12 7q2.2 1.3 0 2.6l-12 7Q6 21.6 6 19Z"/><rect class="stop" x="5" y="5" width="14" height="14" rx="3"/></svg>
+                        </button>
+                        <div class="track" aria-hidden="true"><span></span></div>
+                        <span class="time" aria-hidden="true"></span>
+                    </div>
+                    <p class="sample-error" role="status"></p>
+                    <script type="application/json" class="ov-samples">[{"voice":"supertonic","label":"Supertonic","lang":"nl","src":"/audio/supertonic.v3.nl.m4a","text":"Welkom! Selecteer tekst in een willekeurige app, druk op de sneltoets en de tekst wordt voorgelezen.","words":[{"start":0,"end":0.601,"from":0,"to":7},{"start":1.091,"end":1.64,"from":8,"to":17},{"start":1.64,"end":2.08,"from":18,"to":23},{"start":2.08,"end":2.24,"from":24,"to":26},{"start":2.24,"end":2.36,"from":27,"to":30},{"start":2.36,"end":3.06,"from":31,"to":43},{"start":3.06,"end":3.382,"from":44,"to":48},{"start":3.867,"end":4.08,"from":49,"to":53},{"start":4.08,"end":4.3,"from":54,"to":56},{"start":4.3,"end":4.4,"from":57,"to":59},{"start":4.4,"end":5.142,"from":60,"to":69},{"start":5.37,"end":5.46,"from":70,"to":72},{"start":5.46,"end":5.58,"from":73,"to":75},{"start":5.58,"end":6,"from":76,"to":81},{"start":6,"end":6.12,"from":82,"to":87},{"start":6.12,"end":6.94,"from":88,"to":100}]},{"voice":"kokoro","label":"Kokoro","lang":"en","src":"/audio/kokoro.82m.en.m4a","text":"Welcome! Select text in any app, press the shortcut, and hear it read aloud.","words":[{"start":0,"end":0.645,"from":0,"to":8},{"start":1.485,"end":1.72,"from":9,"to":15},{"start":1.72,"end":2.06,"from":16,"to":20},{"start":2.06,"end":2.28,"from":21,"to":23},{"start":2.28,"end":2.44,"from":24,"to":27},{"start":2.44,"end":2.746,"from":28,"to":32},{"start":3.017,"end":3.16,"from":33,"to":38},{"start":3.16,"end":3.34,"from":39,"to":42},{"start":3.34,"end":3.852,"from":43,"to":52},{"start":4.037,"end":4.12,"from":53,"to":56},{"start":4.12,"end":4.32,"from":57,"to":61},{"start":4.32,"end":4.42,"from":62,"to":64},{"start":4.42,"end":4.58,"from":65,"to":69},{"start":4.58,"end":5.029,"from":70,"to":76}]}]</script>
+                </div>
             </div>
         </section>
 
-        <section class="mac-features" aria-label="Belangrijkste functies">
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">Pdf’s voorlezen</span>
-                <h2>Luister terwijl de pagina in beeld blijft.</h2>
-                <p>Importeer de pagina’s die je nodig hebt en volg de uitgesproken tekst in het oorspronkelijke document.</p>
-            </article>
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">Scherm-OCR</span>
-                <h2>Lees tekst die je niet kunt selecteren.</h2>
-                <p>Leg tekst uit afbeeldingen en apps vast en luister er vervolgens naar.</p>
-            </article>
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">Afspelen op de achtergrond</span>
-                <h2>Blijf luisteren terwijl je werkt.</h2>
-                <p>Bedien het afspelen vanuit een kleine zwevende speler zonder van venster te wisselen.</p>
-            </article>
-        </section>
-
-        <section class="mac-detail" aria-label="Functie voor het voorlezen van pdf’s">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">Pdf’s voorlezen</span>
-                <h2>Houd de tekst en het document bij elkaar.</h2>
-                <p>
-                    Lees de herkende tekst naast de oorspronkelijke pdf. LoudScript markeert de huidige zin in beide weergaven.
-                </p>
-                <ul class="mac-detail-list">
-                    <li>Kies vóór het importeren een paginabereik</li>
-                    <li>Volg het afspelen door de pdf-pagina’s</li>
-                    <li>Verberg de tekst of het overzicht als je meer ruimte nodig hebt</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot" style="width: 100%">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">
-                        <img src="/images/mac/mac-main-window.webp" srcset="/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w" sizes="(max-width: 900px) calc(100vw - 66px), 606px" alt="Pdf-weergave van LoudScript met gesynchroniseerde markeringen in de tekst en het document" width="2560" height="1410" loading="lazy" decoding="async">
-                    </picture>
+        <section class="stories" id="stories" aria-labelledby="stories-title">
+            <h2 id="stories-title">Uit onze inbox.</h2>
+            <div class="letters wrap" role="radiogroup" aria-labelledby="stories-title">
+                <input type="radio" name="reader" id="reader-kevin" aria-describedby="quote-kevin" checked>
+                <label for="reader-kevin"><span aria-hidden="true">K</span><b>Kevin</b><small>Een roman schrijven</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Kevin<span>Dec 11, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-kevin">“I am a novelist and I use your tool to read back my prose.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-sergio" aria-describedby="quote-sergio">
+                <label for="reader-sergio"><span aria-hidden="true">S</span><b>Sergio</b><small>Pdf’s lezen</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Sergio<span>Nov 12, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-sergio">“Your software is amazing, and I love it. It is super useful :)”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-srikar" aria-describedby="quote-srikar">
+                <label for="reader-srikar"><span aria-hidden="true">S</span><b>Srikar</b><small>Sneltoetsen</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Srikar<span>Nov–Dec 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-srikar">“I've recently started using LoudScript and really like the PocketTTS and keyboard shortcuts.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-chirag" aria-describedby="quote-chirag">
+                <label for="reader-chirag"><span aria-hidden="true">C</span><b>Chirag</b><small>Ondersteuning voor Intel-Macs</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Chirag<span>May 19, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-chirag">“I am so happy having found this app. Thank you for developing it.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-craig" aria-describedby="quote-craig">
+                <label for="reader-craig"><span aria-hidden="true">C</span><b>Craig</b><small>Siri-stemmen</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Craig<span>Jul 22, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-craig">“I love the app so far! Very well done.”</blockquote>
                 </figure>
             </div>
         </section>
 
-        <section class="mac-detail mac-detail-reverse" aria-label="Instellingen voor stem en afspelen">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">Stem en afspelen</span>
-                <h2>Bepaal hoe LoudScript klinkt.</h2>
-                <p>
-                    Kies een stem, stel de leessnelheid in en schakel AI-opmaak in als je natuurlijkere zinnen wilt.
-                </p>
-                <ul class="mac-detail-list">
-                    <li>Beheer gedownloade stemmen in LoudScript</li>
-                    <li>Gebruik Apple-stemmen als reserveoptie</li>
-                    <li>Wijzig de snelheid wanneer je wilt</li>
-                    <li>Bewaar spraak als WAV-audiobestand</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-playback-settings-560.webp">
-                        <img src="/images/mac/mac-playback-settings.webp" srcset="/images/mac/mac-playback-settings-560.webp 560w, /images/mac/mac-playback-settings.webp 1120w" sizes="(max-width: 900px) min(400px, calc(100vw - 66px)), 400px" alt="Spraakmodelkiezer van LoudScript met Apple, Supertonic, Kokoro en PocketTTS" width="1120" height="1416" loading="lazy" decoding="async">
-                    </picture>
-                </figure>
-            </div>
-        </section>
-
-        <section class="mac-detail" aria-label="Functie voor leesgeschiedenis">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">Leesgeschiedenis</span>
-                <h2>Ga terug naar alles wat je hebt beluisterd.</h2>
-                <p>
-                    LoudScript bewaart elke voorlezing met de bron, taal en tekst. Doorzoek je geschiedenis en luister op elk moment opnieuw.
-                </p>
-                <ul class="mac-detail-list">
-                    <li>Bekijk waar elke voorlezing vandaan kwam</li>
-                    <li>Vergelijk de oorspronkelijke en opgemaakte tekst</li>
-                    <li>Bekijk de leesduur en tekstdetails</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot mac-screenshot-constrained">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-history-overview-380.webp">
-                        <img src="/images/mac/mac-history-overview.webp" srcset="/images/mac/mac-history-overview-380.webp 380w, /images/mac/mac-history-overview.webp 760w" sizes="(max-width: 900px) min(400px, calc(100vw - 66px)), 400px" alt="Leesoverzicht van LoudScript met taal, bron, tekst en afspeeldetails" width="760" height="1800" loading="lazy" decoding="async">
-                    </picture>
-                </figure>
-            </div>
-        </section>
-
-        <section class="mac-audiences" aria-labelledby="audiences-title">
-            <span class="mac-section-label">Gemaakt voor dagelijks lezen</span>
-            <h2 id="audiences-title">Een Mac-tekstlezer voor werk, studie en toegankelijkheid.</h2>
-            <div class="mac-audience-grid">
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-proofread.webp" srcset="/images/home/audience-proofread-600.webp 600w, /images/home/audience-proofread.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript leest een concept voor en markeert de huidige zin" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Proeflees met je oren</h3>
-                    <p>Luister naar concepten, e-mails en scripts om ontbrekende woorden, stroef taalgebruik en herhaling te vinden.</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-study.webp" srcset="/images/home/audience-study-600.webp 600w, /images/home/audience-study.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript leest studiemateriaal voor en markeert de huidige passage" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Studeer zonder naar je scherm te staren</h3>
-                    <p>Luister naar geselecteerde passages terwijl je aantekeningen maakt, stof herhaalt of je ogen rust geeft.</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-ocr.webp" srcset="/images/home/audience-ocr-600.webp 600w, /images/home/audience-ocr.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript leest tekst voor die met scherm-OCR is vastgelegd, met scherm-OCR als trigger" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Lees ontoegankelijke tekst</h3>
-                    <p>Gebruik OCR van schermafbeeldingen als je in een afbeelding, pdf-lezer of interface geen woorden kunt selecteren.</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-floating.webp" srcset="/images/home/audience-floating-600.webp 600w, /images/home/audience-floating.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="De zwevende speler van LoudScript leest een recept voor en markeert de huidige zin" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Blijf werken terwijl je luistert</h3>
-                    <p>Laat de zwevende speler boven je vensters staan terwijl LoudScript op de achtergrond voorleest.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="mac-guides" id="guides" aria-labelledby="guides-title">
-            <span class="mac-section-label">Handleidingen voor tekst-naar-spraak op Mac</span>
-            <h2 id="guides-title">Kies de leesmethode die je nodig hebt.</h2>
-            <div class="mac-guide-grid">
-                <a class="mac-guide-card" href="/nl/read-selected-text-aloud-mac/" hreflang="nl">
-                    <img class="mac-card-shot" src="/images/home/guide-selected-text.webp" srcset="/images/home/guide-selected-text-480.webp 480w, /images/home/guide-selected-text.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Geselecteerde tekst</span>
-                    <h3>Geselecteerde tekst voorlezen op Mac</h3>
-                    <p>Gebruik het Voorzieningen-menu of Option-Command-R in browsers, teksteditors, e-mail en andere Mac-apps.</p>
-                </a>
-                <a class="mac-guide-card" href="/nl/screenshot-ocr-text-to-speech-mac/" hreflang="nl">
-                    <img class="mac-card-shot" src="/images/home/guide-ocr.webp" srcset="/images/home/guide-ocr-480.webp 480w, /images/home/guide-ocr.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>OCR van schermafbeeldingen</span>
-                    <h3>Zet tekst op het scherm om in spraak</h3>
-                    <p>Leg woorden vast die je niet kunt selecteren, herken ze met de OCR van macOS en luister.</p>
-                </a>
-                <a class="mac-guide-card" href="/nl/offline-text-to-speech-mac/" hreflang="nl">
-                    <img class="mac-card-shot" src="/images/home/guide-offline-voices.webp" srcset="/images/home/guide-offline-voices-480.webp 480w, /images/home/guide-offline-voices.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Lokale stemmen</span>
-                    <h3>Vergelijk offline tekst-naar-spraak-engines</h3>
-                    <p>Vergelijk ondersteunde Macs, talen, downloadgroottes en stemmen.</p>
-                </a>
-                <a class="mac-guide-card" href="/nl/read-pdf-aloud-mac/" hreflang="nl">
-                    <img class="mac-card-shot" src="/images/home/guide-pdf.webp" srcset="/images/home/guide-pdf-480.webp 480w, /images/home/guide-pdf.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>PDF voorlezen</span>
-                    <h3>Een pdf voorlezen op Mac</h3>
-                    <p>Importeer maximaal 50 pagina’s en volg de gesynchroniseerde markering in het oorspronkelijke document.</p>
-                </a>
-                <a class="mac-guide-card" href="/nl/best-text-to-speech-app-for-mac/" hreflang="nl">
-                    <img class="mac-card-shot" src="/images/home/guide-chooser.webp" srcset="/images/home/guide-chooser-480.webp 480w, /images/home/guide-chooser.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Een app kiezen</span>
-                    <h3>Een tekst-naar-spraak-app voor Mac kiezen</h3>
-                    <p>Vergelijk workflows, privacygrenzen, compatibiliteit en beperkingen.</p>
-                </a>
-                <a class="mac-guide-card" href="/text-to-audio-file-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-audio-file.webp" srcset="/images/home/guide-audio-file-480.webp 480w, /images/home/guide-audio-file.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Audiobestanden <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></span>
-                    <h3>Tekst-naar-spraak bewaren als audiobestand</h3>
-                    <p>Exporteer WAV-bestanden met Apple- en Supertonic-stemmen, of gebruik de macOS-opdracht say.</p>
-                </a>
-                <a class="mac-guide-card" href="/kokoro-tts-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-kokoro.webp" srcset="/images/home/guide-kokoro-480.webp 480w, /images/home/guide-kokoro.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Kokoro-stemmen <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></span>
-                    <h3>Kokoro tekst-naar-spraak gebruiken op Mac</h3>
-                    <p>Download Kokoro in LoudScript en gebruik het zonder Python op Macs met Apple silicon.</p>
-                </a>
-                <a class="mac-guide-card" href="/speechify-alternative-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-speechify.webp" srcset="/images/home/guide-speechify-480.webp 480w, /images/home/guide-speechify.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Speechify-alternatief <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></span>
-                    <h3>Gratis Speechify-alternatief voor Mac</h3>
-                    <p>Vergelijk prijs, offline gebruik, geselecteerde tekst, pdf’s en audio-export.</p>
-                </a>
-                <a class="mac-guide-card" href="/elevenreader-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-elevenreader.webp" srcset="/images/home/guide-elevenreader-480.webp 480w, /images/home/guide-elevenreader.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>ElevenReader op Mac <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></span>
-                    <h3>ElevenReader gebruiken op een Mac</h3>
-                    <p>Bekijk wat ElevenReader nu op een Mac biedt en wanneer een native app beter past.</p>
-                </a>
-            </div>
-        </section>
-
-        <section class="mac-faq" aria-labelledby="faq-title">
-            <span class="mac-section-label">Veelgestelde vragen</span>
-            <h2 id="faq-title">Veelgestelde vragen over LoudScript voor Mac</h2>
+        <section class="mac-faq wrap split" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Veelgestelde vragen</h2>
             <div class="mac-faq-list">
                 <details>
                     <summary>Hoe laat ik mijn Mac geselecteerde tekst voorlezen?</summary>
@@ -554,7 +438,7 @@
                 </details>
                 <details>
                     <summary>Kan ik LoudScript vanuit de menubalk van mijn Mac bedienen?</summary>
-                    <p>Ja. Klik op het menubalksymbool om de selectie te laten voorlezen, te pauzeren of te stoppen. Zet Show in Dock uit in de instellingen om het Dock-symbool te verbergen als het venster gesloten is. <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">Vergelijk de ingebouwde voorleesfunctie van de Mac met LoudScript <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a></p>
+                    <p>Ja. Klik op het menubalksymbool om de selectie te laten voorlezen, te pauzeren of te stoppen. Zet Show in Dock uit in de instellingen om het Dock-symbool te verbergen als het venster gesloten is. <a href="/macos-text-to-speech/" hreflang="en">Vergelijk de ingebouwde voorleesfunctie van de Mac met LoudScript <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a></p>
                 </details>
                 <details>
                     <summary>Kan LoudScript tekst uit schermafbeeldingen of afbeeldingen voorlezen?</summary>
@@ -580,38 +464,62 @@
         </section>
 
         <section class="mac-final-cta">
-            <div class="ov-keys ov-keys-small" aria-hidden="true">
-                <span class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
-                <span class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
-                <span class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
-            </div>
             <h2>Begin met luisteren op je Mac.</h2>
             <p>Gratis, rechtstreeks en genotariseerd te downloaden. Geen App Store-account nodig.</p>
-            <div class="mac-cta-group" role="group" aria-label="Download LoudScript voor Mac">
-                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+            <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.3.8c.2 1.4-.5 3-1.4 4-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9C14.4 1.7 16 1 17.3.8ZM21.5 8.6c-3.8 2.2-3.3 7.3.8 8.9-.5 1.4-1.3 2.8-2.3 4.1-2.8 3.9-4.1 1-7.4 1-3.1 0-4.7 2.8-7.2-.6C.6 15.6 1 7 7.8 6.7c1.9-.1 3.7 1.3 4.8 1.3 1 0 3.3-1.6 5.3-1.4 1.5.1 2.8.8 3.6 2Z"/></svg>
                     Download LoudScript voor Mac
                 </a>
-            </div>
+            <details class="mac-curl">
+                <summary>
+                    <span class="mac-curl-toggle">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
+                        <span>Downloaden met curl</span>
+                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </span>
+                </summary>
+                <div class="mac-command">
+                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
+                    <button type="button" hidden aria-label="Commando kopiëren" title="Commando kopiëren"
+                        data-copied="Commando gekopieerd" data-manual="Selecteer en kopieer het commando">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
+                    </button>
+                </div>
+                <div class="mac-curl-note">
+                    <span role="status"></span>
+                    <span>Voer dit commando uit in Terminal, open het DMG-bestand en sleep LoudScript naar de map Apps.</span>
+                </div>
+            </details>
         </section>
     </main>
 
-    <footer class="mac-footer">
-        <nav class="mac-footer-links" aria-label="Voettekstnavigatie">
-            <a href="/changelog.html" hreflang="en">Wijzigingen <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-            <a href="/tos.html" hreflang="en">Voorwaarden <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-            <a href="/privacy.html" hreflang="en">Privacy <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-            <a href="/support.html" hreflang="en">Ondersteuning <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-            <a href="/nl/read-selected-text-aloud-mac/" hreflang="nl">Handleiding voor geselecteerde tekst</a>
-            <a href="/nl/screenshot-ocr-text-to-speech-mac/" hreflang="nl">OCR-handleiding</a>
-            <a href="/nl/offline-text-to-speech-mac/" hreflang="nl">Offline stemmen</a>
-            <a href="/nl/read-pdf-aloud-mac/" hreflang="nl">Pdf-gids</a>
-            <a href="/nl/best-text-to-speech-app-for-mac/" hreflang="nl">Een tekst-naar-spraak-app kiezen</a>
-            <a href="/loudscript-mac-vs-ios/" hreflang="en">Mac vs iOS <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
-        </nav>
-        <p class="mac-footer-credit">
-            Gemaakt door <a href="https://twitter.com/hoyelam" rel="noopener">Hoye Lam</a> &middot; &copy;2026 Kin-Yee
-        </p>
+    <footer class="wrap">
+        <details id="guides">
+            <summary>Handleidingen voor tekst-naar-spraak op Mac</summary>
+            <nav aria-label="Handleidingen">
+                <a href="/nl/guides/">Handleidingen <span aria-hidden="true">→</span></a>
+                <a href="/nl/read-selected-text-aloud-mac/" hreflang="nl">Geselecteerde tekst voorlezen op Mac</a>
+                <a href="/nl/screenshot-ocr-text-to-speech-mac/" hreflang="nl">Tekst op het scherm laten voorlezen</a>
+                <a href="/nl/offline-text-to-speech-mac/" hreflang="nl">Offline stemmen vergelijken</a>
+                <a href="/nl/read-pdf-aloud-mac/" hreflang="nl">Een pdf voorlezen op Mac</a>
+                <a href="/nl/best-text-to-speech-app-for-mac/" hreflang="nl">8 opties voor tekst-naar-spraak op de Mac vergelijken</a>
+                <a href="/text-to-audio-file-mac/" hreflang="en">Voorgelezen tekst als audiobestand bewaren <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/kokoro-tts-mac/" hreflang="en">Kokoro tekst-naar-spraak gebruiken op Mac <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/speechify-alternative-mac/" hreflang="en">Gratis Speechify-alternatief voor Mac <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/elevenreader-mac/" hreflang="en">ElevenReader gebruiken op een Mac <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/loudscript-mac-vs-ios/" hreflang="en">Mac vs iOS <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+            </nav>
+        </details>
+        <div class="footer-row">
+            <p>Gemaakt door <a href="https://twitter.com/hoyelam" rel="noopener">Hoye Lam</a> &middot; &copy;2026 Kin-Yee</p>
+            <nav aria-label="Voettekstnavigatie">
+                <a class="ios-footer" href="https://apps.apple.com/app/loudscript-text-reader/id6747320736">iPhone &amp; iPad ↗</a>
+                <a href="/changelog.html" hreflang="en">Wijzigingen <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/support.html" hreflang="en">Ondersteuning <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/privacy.html" hreflang="en">Privacy <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+                <a href="/tos.html" hreflang="en">Voorwaarden <small class="mac-link-language" aria-label="Engelstalige pagina">EN</small></a>
+            </nav>
+        </div>
     </footer>
-
 </body>
 </html>
