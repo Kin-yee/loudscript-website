@@ -4,6 +4,7 @@
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
     <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+    <script defer src="/js/copy-command.js?v=4cda75b181"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <script defer src="/js/home-demo.js?v=1a8f17efaf"></script>
     <script defer src="/js/overture.js?v=608d3a91c3"></script>
@@ -46,7 +47,7 @@
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/">
     <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/styles.css?v=bc32064374">
+    <link rel="stylesheet" href="/css/styles.css?v=9ffeabe58c">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -225,6 +226,15 @@
                 </a>
             </div>
             <p class="mac-note">Appleによる公証済みDMG。macOS 15.6以降が必要です。</p>
+            <details class="mac-curl">
+                <summary>curlでダウンロード</summary>
+                <div class="mac-command">
+                    <code dir="ltr" translate="no">curl -fLO 'https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.55/LoudScript-0.1.55.dmg'</code>
+                    <button type="button" class="mac-btn mac-btn-secondary mac-btn-compact" hidden
+                        data-copied="コピーしました" data-manual="コマンドを選択してコピーしてください" aria-live="polite">コマンドをコピー</button>
+                </div>
+                <p>ターミナルでこのコマンドを実行し、DMGファイルを開いて、LoudScriptを「アプリケーション」フォルダにドラッグします。</p>
+            </details>
 
             <div class="ov-player" data-state="idle">
                 <button type="button" class="ov-keys" data-label-play="サンプルを再生" data-label-stop="サンプルを停止" aria-label="サンプルを再生">

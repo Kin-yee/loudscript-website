@@ -29,6 +29,36 @@ test("public Mac downloads link directly to the current DMG without JavaScript",
   }
 });
 
+test("the curl copy button uses the displayed command and handles unavailable or denied clipboard access", async () => {
+  const script = await read("js/copy-command.js");
+  const html = await read("index.html");
+  const command = { textContent: html.match(/<code[^>]*>(curl [^<]+)<\/code>/)[1] };
+  const button = {
+    hidden: true, textContent: "Copy command", dataset: { copied: "Copied", manual: "Copy manually" },
+    addEventListener(type, handler) { this[type] = handler; }
+  };
+  const document = { querySelector(selector) {
+    return { ".mac-command code": command, ".mac-command button": button }[selector];
+  } };
+  runInNewContext(script, { document, navigator: {} });
+  assert.equal(button.hidden, true);
+
+  let copied, reset;
+  const clipboard = { async writeText(value) { copied = value; } };
+  runInNewContext(script, {
+    document, navigator: { clipboard }, clearTimeout() {}, setTimeout(fn) { reset = fn; }
+  });
+  assert.equal(button.hidden, false);
+  await button.click();
+  assert.equal(copied, command.textContent);
+  assert.equal(button.textContent, button.dataset.copied);
+  reset();
+  assert.equal(button.textContent, "Copy command");
+  clipboard.writeText = async () => { throw new Error("Permission denied"); };
+  await button.click();
+  assert.equal(button.textContent, button.dataset.manual);
+});
+
 test("release builds refresh every marked link and leave other downloads alone", () => {
   const old = '<a href="https://example.com/old.dmg" download data-download-version="0.0.1">Mac</a>';
   const current = `<a href="${latestMacRelease.downloadUrl}" download data-download-version="${latestMacRelease.version}">Mac</a>`;

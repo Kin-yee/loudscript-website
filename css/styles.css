@@ -581,6 +581,59 @@ body::after {
     text-wrap: balance;
 }
 
+.mac-curl {
+    max-width: 720px;
+    margin: 4px auto 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.mac-curl summary {
+    width: fit-content;
+    margin: auto;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--link);
+    font-weight: 600;
+}
+
+.mac-command {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-s);
+    background: var(--shade);
+}
+
+.mac-command code {
+    flex: 1 1 26rem;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font: 0.84rem/1.55 var(--font-mono);
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+.mac-command button {
+    cursor: pointer;
+}
+
+.mac-command button[hidden] {
+    display: none;
+}
+
+.mac-curl p {
+    margin: 10px 0 0;
+    text-wrap: balance;
+}
+
 /* Buttons */
 .mac-cta-group {
     display: flex;

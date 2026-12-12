@@ -392,6 +392,9 @@ for (const spec of localeSpecs) {
     `${spec.output}: invalid app schema`
   );
   assert(app.releaseNotes.endsWith(latestMacRelease.changelogAnchor), `${spec.output}: release notes anchor is stale`);
+  const curlBlock = html.match(/<details class="mac-curl">([\s\S]*?)<\/details>/)?.[1];
+  assert(curlBlock?.includes(`<summary>${messages["curl.title"]}</summary>`), `${spec.output}: missing localized curl download`);
+  assert(curlBlock?.includes(`>curl -fLO '${latestMacRelease.downloadUrl}'</code>`), `${spec.output}: stale curl command`);
   assert(
     new RegExp(`\\bid=["']${escapeRegExp(new URL(app.releaseNotes).hash.slice(1))}["']`).test(changelog),
     `${spec.output}: release notes anchor does not resolve`
