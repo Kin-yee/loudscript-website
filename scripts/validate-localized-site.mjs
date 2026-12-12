@@ -101,7 +101,7 @@ const firstPartySeoPages = [
   { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-08-20" },
   { route: "kokoro-tts-mac", schemaType: "TechArticle", titlePhrase: "Kokoro TTS on Mac", lastModified: "2026-11-14" },
   { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-11-14" },
-  { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-11-15" }
+  { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-12-11" }
 ];
 const voiceSamples = JSON.parse(await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8"));
 const allOgLocales = localeSpecs.map(({ ogLocale }) => ogLocale);
