@@ -4,7 +4,7 @@
 
 Locale configuration lives in `scripts/locales.mjs`. Edit shared landing markup in `templates/landing.html`, landing copy in `locales/<id>.json`, non-Chinese guide translations in `locales/guides-<id>.json`, and Chinese guide translations in `scripts/build-localized-guides.mjs`. Run `npm test` to rebuild and validate, and commit the generated static HTML and `sitemap.xml`.
 
-Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `Apple`, `Supertonic`, `Kokoro`, `PocketTTS`, `Phonon`, `Read with LoudScript`) stay unchanged in translations and are enforced by `scripts/validate-localized-site.mjs`. Keep English-only page links marked per the validator (`EN` on landing pages, `hreflang="en"` plus language naming in localized guide link text).
+Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `Apple`, `Supertonic`, `Kokoro`, `PocketTTS`, `Phonon`, `Read with LoudScript`) stay unchanged in translations and are enforced by `scripts/validate-localized-site.mjs`. The validator also enforces `hreflang="en"` and the `EN` badge on localized landing links to `/changelog.html`, `/support.html`, `/tos.html`, and `/privacy.html`, and enforces `hreflang="en"` on localized guide links to English-only guides, `/support.html`, and `/privacy.html`. As a copy convention, also name the language in localized guide link text pointing to English-only pages.
 
 ## Regional tone and glossaries
 
@@ -174,4 +174,4 @@ Use current Apple Netherlands terminology and address readers informally with `j
 1. Deploy generated locale pages before, or atomically with, the updated `sitemap.xml`.
 2. Confirm every live localized URL returns HTTP 200 with self-referencing canonicals and reciprocal `hreflang` links matching the live sitemap.
 3. Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools; inspect new localized URLs and request indexing if discovery is delayed.
-4. Monitor Search Console impressions for target regional queries (`tekst-naar-spraak voor Mac`, `Mac テキスト読み上げ`, `synthèse vocale pour Mac`, `texto a voz para Mac`, `Text auf dem Mac vorlesen`, `Mac 文本转语音`, `Mac 文字轉語音`, and related OCR/PDF terms) before adjusting keyword targeting.
+4. Monitor Search Console impressions for `tekst-naar-spraak voor Mac`, `geselecteerde tekst voorlezen op Mac`, `schermafbeelding OCR Mac`, `offline tekst-naar-spraak voor Mac`, `Mac テキスト読み上げ`, `Mac 選択したテキスト 読み上げ`, `Mac スクリーンショット OCR`, `Mac オフライン 音声読み上げ`, `synthèse vocale pour Mac`, `lire du texte sélectionné sur Mac`, `OCR de capture d’écran sur Mac`, `synthèse vocale hors ligne sur Mac`, `texto a voz para Mac`, `leer texto seleccionado en Mac`, `OCR de capturas en Mac`, `texto a voz sin conexión para Mac`, `Text auf dem Mac vorlesen`, `Offline Text-to-Speech Mac`, `Mac 文本转语音`, `Mac 文字转语音`, `Mac 文字轉語音`, and related PDF/OCR queries before adjusting keyword targeting.

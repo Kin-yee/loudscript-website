@@ -5,6 +5,7 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { isValidHttpsDmgUrl } from "./release-validation.mjs";
 
 const root = new URL("../", import.meta.url);
 
@@ -14,6 +15,7 @@ async function fixture(t) {
   await mkdir(path.join(dir, "scripts"));
   await mkdir(path.join(dir, "data"));
   await copyFile(new URL("scripts/set-latest-mac-release.mjs", root), path.join(dir, "scripts/set-latest-mac-release.mjs"));
+  await copyFile(new URL("scripts/release-validation.mjs", root), path.join(dir, "scripts/release-validation.mjs"));
   const recordPath = path.join(dir, "data/latest-mac-release.json");
   const record = JSON.parse(await readFile(new URL("data/latest-mac-release.json", root), "utf8"));
   await writeFile(recordPath, JSON.stringify({ ...record, siteLastModified: "2026-01-01" }, null, 2) + "\n");
@@ -82,7 +84,9 @@ test("bad inputs fail clearly without changing any fixture file", async (t) => {
     ...["2026-02-29", "2026-04-31", "0000-01-01", "2026-13-01", "2026-1-01", "2026-10-27T00:00:00Z"].map((released) => [{ released }, [], /released/]),
     ...["not a url", "http://example.com/LoudScript-0.1.39.dmg", "https://example.com/wrong.dmg",
       "https://example.com/LoudScript-0.1.39.dmg?download=1", "https://example.com/LoudScript-0.1.39.dmg#fragment",
-      "https://user:password@example.com/LoudScript-0.1.39.dmg"].map((url) => [{ "download-url": url }, [], /download-url/]),
+      "https://user:password@example.com/LoudScript-0.1.39.dmg",
+      "https://example.com/LoudScript-%ZZ.dmg",
+      "https://example.com/LoudScript-%E0%A4%A.dmg"].map((url) => [{ "download-url": url }, [], /download-url/]),
     [{ version: undefined }, [], /version/],
     [{}, ["--version", "0.1.40"], /version/],
     [{}, ["--unknown", "value"], /unknown/],
@@ -110,4 +114,12 @@ test("bad inputs fail clearly without changing any fixture file", async (t) => {
     assert.deepEqual(await snapshot(f.dir), before, `Files changed for ${JSON.stringify(overrides)}`);
   }
   console.log(`Rejected ${cases.length} bad-input cases; all fixture files unchanged`);
+});
+
+test("isValidHttpsDmgUrl rejects malformed percent-escapes without throwing", () => {
+  assert.equal(isValidHttpsDmgUrl("https://example.com/LoudScript-%ZZ.dmg"), false);
+  assert.equal(isValidHttpsDmgUrl("https://example.com/LoudScript-%E0%A4%A.dmg"), false);
+  assert.equal(isValidHttpsDmgUrl("https://example.com/LoudScript-0.1.39%2.dmg", "LoudScript-0.1.39.dmg"), false);
+  assert.equal(isValidHttpsDmgUrl("https://example.com/LoudScript%2F0.1.39.dmg"), false);
+  assert.equal(isValidHttpsDmgUrl("https://example.com/LoudScript-0.1.39.dmg", "LoudScript-0.1.39.dmg"), true);
 });

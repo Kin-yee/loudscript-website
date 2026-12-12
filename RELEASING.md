@@ -1,16 +1,17 @@
 # Mac website releases
 
-Release facts live in `data/latest-mac-release.json`. Do not hand-edit generated pages, and commit generated static outputs with each release.
+Release facts live in `data/latest-mac-release.json`. Do not hand-edit generated pages, `changelog.html`, or `appcast.xml` for a normal release, and commit the generated static outputs with each release.
 
-1. Prepend the release in `changelog.html` (keeping only the latest three entries `open`) and `appcast.xml`.
-2. Update the release record from the finished DMG, rebuild, and validate:
+The Mac release lane (`fastlane/lib/release_website.rb`, `prepare!`) handles a normal release end to end. It renders `changelog.html`, copies `appcast.xml`, runs `scripts/set-latest-mac-release.mjs`, builds the site, and runs `npm test`.
+
+If you need to update the release record manually after `changelog.html` and `appcast.xml` are already in place, run:
 
 ```sh
 node scripts/set-latest-mac-release.mjs --version 0.1.39 --build 41 --released 2026-10-27 --dmg /abs/path/LoudScript-0.1.39.dmg --download-url https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.39/LoudScript-0.1.39.dmg
 npm test
 ```
 
-`npm run build` cannot author changelog notes or appcast entries; fix drift at the source and rerun `npm test`. Check committed files without rebuilding via `node scripts/validate-localized-site.mjs`.
+`npm run build` cannot author changelog notes or appcast entries. Fix release drift through the Mac release lane and rerun `npm test`. To check committed files without rebuilding, run `node scripts/validate-localized-site.mjs`.
 
 ## Homebrew Cask sync
 

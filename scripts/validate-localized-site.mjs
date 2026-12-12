@@ -5,6 +5,16 @@ import { guideSourcePattern, localizedGuideText } from "./build-localized-guides
 import { hreflangAlternates, locales as localeSpecs, localizedLocales } from "./locales.mjs";
 import { guideLastModified, latestMacRelease, siteLastModified } from "./site-metadata.mjs";
 import { releasePages, renderReleasePage, releasedDisplayUS } from "./release-pages.mjs";
+import {
+  changelogAnchor,
+  formatFileSizeDisplay,
+  formatReleaseDate,
+  isValidBuild,
+  isValidHttpsDmgUrl,
+  isValidIsoDate,
+  isValidSemver,
+  isValidSha256
+} from "./release-validation.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const guideRoutes = [
@@ -25,7 +35,6 @@ const firstPartySeoPages = [
 ];
 const voiceSamples = JSON.parse(await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8"));
 const allOgLocales = localeSpecs.map(({ ogLocale }) => ogLocale);
-const semverPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const englishOnlyLandingPages = ["/changelog.html", "/support.html", "/tos.html", "/privacy.html"];
 const englishOnlyGuideTargets = [
   "/speechify-alternative-mac/",
@@ -64,15 +73,9 @@ const landingTokenExceptions = new Set([
 ]);
 const guideTokenExceptions = new Set([
   // Meta descriptions stay within the 120-170 character SEO budget while the title names LoudScript.
-  "de|Learn how to read a PDF aloud on Mac with LoudScript. Import up to 50 pages, listen with local voices, and follow synchronized highlighting in the document.|LoudScript",
-  "fr|Use screenshot OCR text-to-speech on Mac with LoudScript. Capture unselectable on-screen text, extract it with macOS OCR, and hear it read aloud.|LoudScript"
+  "de:read-pdf-aloud-mac:metaDescription|LoudScript",
+  "fr:screenshot-ocr-text-to-speech-mac:metaDescription|LoudScript"
 ]);
-
-function isValidIsoDate(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
-}
 
 function isCanonicalBcp47(id) {
   try {
@@ -83,41 +86,26 @@ function isCanonicalBcp47(id) {
   }
 }
 
-function isValidHttpsDmgUrl(value) {
-  if (typeof value !== "string" || !value.startsWith("https://") || /[\s<>"'&\\]/.test(value)) return false;
-  let parsed;
-  try {
-    parsed = new URL(value);
-  } catch {
-    return false;
-  }
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash) return false;
-  const fileName = decodeURIComponent(parsed.pathname.split("/").at(-1) ?? "");
-  return fileName.length > 4 && fileName.endsWith(".dmg");
-}
-
 function validateReleaseRecordSchema() {
   assert(isValidIsoDate(siteLastModified), `data/latest-mac-release.json: invalid siteLastModified ${JSON.stringify(siteLastModified)}`);
   assert(latestMacRelease && typeof latestMacRelease === "object", "data/latest-mac-release.json: missing latestMacRelease object");
-  assert(typeof latestMacRelease.version === "string" && semverPattern.test(latestMacRelease.version),
+  assert(isValidSemver(latestMacRelease.version),
     `data/latest-mac-release.json: invalid SemVer version ${JSON.stringify(latestMacRelease.version)}`);
-  assert(typeof latestMacRelease.build === "string" && /^(0|[1-9]\d*)$/.test(latestMacRelease.build)
-    && Number.isSafeInteger(Number(latestMacRelease.build)),
+  assert(isValidBuild(latestMacRelease.build),
     `data/latest-mac-release.json: invalid build ${JSON.stringify(latestMacRelease.build)}`);
   assert(isValidIsoDate(latestMacRelease.released),
     `data/latest-mac-release.json: invalid ISO released date ${JSON.stringify(latestMacRelease.released)}`);
-  const expectedReleasedDisplay = new Date(`${latestMacRelease.released}T00:00:00Z`)
-    .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const expectedReleasedDisplay = formatReleaseDate(latestMacRelease.released);
   assert(latestMacRelease.releasedDisplay === expectedReleasedDisplay,
     `data/latest-mac-release.json: releasedDisplay ${JSON.stringify(latestMacRelease.releasedDisplay)} does not match ${JSON.stringify(expectedReleasedDisplay)}`);
   assert(typeof latestMacRelease.fileSizeBytes === "number" && Number.isSafeInteger(latestMacRelease.fileSizeBytes) && latestMacRelease.fileSizeBytes > 0,
     `data/latest-mac-release.json: invalid fileSizeBytes ${JSON.stringify(latestMacRelease.fileSizeBytes)}`);
-  const expectedFileSizeDisplay = `${(latestMacRelease.fileSizeBytes / 1_000_000).toFixed(1)} MB`;
+  const expectedFileSizeDisplay = formatFileSizeDisplay(latestMacRelease.fileSizeBytes);
   assert(latestMacRelease.fileSizeDisplay === expectedFileSizeDisplay,
     `data/latest-mac-release.json: fileSizeDisplay ${JSON.stringify(latestMacRelease.fileSizeDisplay)} does not match ${JSON.stringify(expectedFileSizeDisplay)}`);
-  assert(typeof latestMacRelease.sha256 === "string" && /^[0-9a-f]{64}$/.test(latestMacRelease.sha256),
+  assert(isValidSha256(latestMacRelease.sha256),
     `data/latest-mac-release.json: invalid 64-hex sha256 ${JSON.stringify(latestMacRelease.sha256)}`);
-  const expectedAnchor = `#version-${latestMacRelease.version.replaceAll(".", "-")}`;
+  const expectedAnchor = changelogAnchor(latestMacRelease.version);
   assert(latestMacRelease.changelogAnchor === expectedAnchor,
     `data/latest-mac-release.json: changelogAnchor ${JSON.stringify(latestMacRelease.changelogAnchor)} does not match ${JSON.stringify(expectedAnchor)}`);
   assert(isValidHttpsDmgUrl(latestMacRelease.downloadUrl),
@@ -247,18 +235,41 @@ for (const exceptionKey of landingTokenExceptions) {
   assert(usedLandingExceptions.has(exceptionKey), `Stale landing protected-token exception: ${exceptionKey}`);
 }
 
+const englishGuides = new Map();
+const guideFieldRefsBySource = new Map();
+for (const guide of guideRoutes) {
+  const html = await readFile(path.join(siteRoot, guide.route, "index.html"), "utf8");
+  englishGuides.set(guide.route, html);
+  const fields = {
+    title: html.match(/<title>([^<]+)<\/title>/)?.[1],
+    metaDescription: html.match(/<meta name="description" content="([^"]+)">/)?.[1],
+    ogDescription: html.match(/<meta property="og:description" content="([^"]+)">/)?.[1],
+    twitterDescription: html.match(/<meta name="twitter:description" content="([^"]+)">/)?.[1],
+    h1: html.match(/<h1>([^<]+)<\/h1>/)?.[1]
+  };
+  for (const [field, value] of Object.entries(fields)) {
+    if (!value) continue;
+    const refs = guideFieldRefsBySource.get(value) ?? [];
+    refs.push(`${guide.route}:${field}`);
+    guideFieldRefsBySource.set(value, refs);
+  }
+}
+
 const usedGuideExceptions = new Set();
 for (const locale of localizedLocales) {
   const translations = localizedGuideText[locale.id];
   for (const [source, target] of Object.entries(translations)) {
     for (const token of protectedTokens) {
       if (!source.includes(token) || target.includes(token)) continue;
-      const exceptionKey = `${locale.id}|${source}|${token}`;
+      const fieldRefs = guideFieldRefsBySource.get(source) ?? [];
+      const matchedKeys = fieldRefs
+        .map((fieldRef) => `${locale.id}:${fieldRef}|${token}`)
+        .filter((key) => guideTokenExceptions.has(key));
       assert(
-        guideTokenExceptions.has(exceptionKey),
-        `Guide translations (${locale.id}): protected token "${token}" missing for "${source}"`
+        fieldRefs.length > 0 && matchedKeys.length === fieldRefs.length,
+        `Guide translations (${locale.id}): protected token "${token}" missing for ${fieldRefs.length ? fieldRefs.join(", ") : JSON.stringify(source)}`
       );
-      usedGuideExceptions.add(exceptionKey);
+      for (const key of matchedKeys) usedGuideExceptions.add(key);
     }
   }
 }
@@ -478,7 +489,7 @@ let checkedEnglishOnlyGuideLinks = 0;
 for (const guide of guideRoutes) {
   const alternates = hreflangAlternates(guide.route);
 
-  const englishGuide = await readFile(path.join(siteRoot, guide.route, "index.html"), "utf8");
+  const englishGuide = englishGuides.get(guide.route);
   for (const locale of localeSpecs) {
     const prefix = locale.prefix;
     const output = `${prefix}${guide.route}/index.html`;
@@ -640,7 +651,7 @@ assert(changelogBlock?.[1].includes(`<lastmod>${latestMacRelease.released}</last
 
 const releaseEntries = [...changelog.matchAll(/<details class="release-entry"[^>]*>/g)].map((match) => match[0]);
 const releaseYears = [...changelog.matchAll(/<time datetime="(\d{4})-\d{2}-\d{2}">/g)].map((match) => Number(match[1]));
-const latestReleaseId = `version-${latestMacRelease.version.replaceAll(".", "-")}`;
+const latestReleaseId = changelogAnchor(latestMacRelease.version).slice(1);
 assert(releaseEntries.length >= 3, "Changelog lacks the three latest timeline release entries");
 assert(releaseEntries[0].includes(`id="${latestReleaseId}"`), "Changelog latest timeline entry is stale");
 assert(releaseEntries.slice(0, 3).every((entry) => /\sopen(?:\s|>)/.test(entry)), "Changelog must open the three latest releases by default");
