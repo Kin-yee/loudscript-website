@@ -108,6 +108,8 @@ for (const locale of locales) {
     .replaceAll("{{latestMacVersion}}", latestMacRelease.version)
     .replaceAll("{{latestMacChangelogAnchor}}", latestMacRelease.changelogAnchor)
     .replaceAll("{{latestMacDownloadUrl}}", latestMacRelease.downloadUrl)
+    // Let long DMG paths wrap at directory boundaries without adding spaces to the copied URL.
+    .replaceAll("{{curlDownloadUrl}}", () => escapeHtml(latestMacRelease.downloadUrl).replace(/([^/])\/(?!\/)/g, "$1/<wbr>"))
     .replace("{{{ogAlternateLocaleTags}}}", ogAlternateLocaleTags(locale))
     .replace("{{{languageNav}}}", languageNavigation(locale, messages))
     .replaceAll("{{{englishFallbackBadge}}}", englishFallbackBadge(locale, messages));

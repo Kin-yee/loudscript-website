@@ -36,7 +36,7 @@
   "hero.intro": "LoudScript es una app gratuita de texto a voz para macOS. Escucha el texto seleccionado, las capturas de pantalla y los PDF sin conexión.",
   "hero.platformAria": "Plataformas de LoudScript",
   "hero.download": "Descargar para Mac",
-  "hero.note": "Descarga DMG notarizada por Apple. Requiere macOS 15.6 o posterior.",
+  "hero.note": "DMG notarizado · macOS 15.6+",
   "curl.title": "Descargar con curl",
   "curl.copy": "Copiar comando",
   "curl.copied": "Comando copiado",

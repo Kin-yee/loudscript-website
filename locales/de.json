@@ -36,7 +36,7 @@
   "hero.intro": "LoudScript ist eine kostenlose Vorlese-App für macOS. Lass dir ausgewählten Text, Bildschirmbereiche und PDFs auch offline vorlesen.",
   "hero.platformAria": "LoudScript-Plattformen",
   "hero.download": "Für Mac laden",
-  "hero.note": "Notarisierter DMG-Download. Erfordert macOS 15.6 oder neuer.",
+  "hero.note": "Notarisierte DMG-Datei · macOS 15.6+",
   "curl.title": "Mit curl herunterladen",
   "curl.copy": "Befehl kopieren",
   "curl.copied": "Befehl kopiert",

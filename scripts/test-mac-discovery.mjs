@@ -32,13 +32,14 @@ test("public Mac downloads link directly to the current DMG without JavaScript",
 test("the curl copy button uses the displayed command and handles unavailable or denied clipboard access", async () => {
   const script = await read("js/copy-command.js");
   const html = await read("index.html");
-  const command = { textContent: html.match(/<code[^>]*>(curl [^<]+)<\/code>/)[1] };
+  const command = { textContent: html.match(/<div class="mac-command">\s*<code[^>]*>(.*?)<\/code>/)[1].replace(/<[^>]+>/g, "") };
+  const feedback = { textContent: "" };
   const button = {
-    hidden: true, textContent: "Copy command", dataset: { copied: "Copied", manual: "Copy manually" },
+    hidden: true, dataset: { copied: "Copied", manual: "Copy manually" },
     addEventListener(type, handler) { this[type] = handler; }
   };
   const document = { querySelector(selector) {
-    return { ".mac-command code": command, ".mac-command button": button }[selector];
+    return { ".mac-command code": command, ".mac-command button": button, '.mac-curl-note [role="status"]': feedback }[selector];
   } };
   runInNewContext(script, { document, navigator: {} });
   assert.equal(button.hidden, true);
@@ -50,13 +51,13 @@ test("the curl copy button uses the displayed command and handles unavailable or
   });
   assert.equal(button.hidden, false);
   await button.click();
-  assert.equal(copied, command.textContent);
-  assert.equal(button.textContent, button.dataset.copied);
+  assert.equal(copied, `curl -fLO '${latestMacRelease.downloadUrl}'`);
+  assert.equal(feedback.textContent, button.dataset.copied);
   reset();
-  assert.equal(button.textContent, "Copy command");
+  assert.equal(feedback.textContent, "");
   clipboard.writeText = async () => { throw new Error("Permission denied"); };
   await button.click();
-  assert.equal(button.textContent, button.dataset.manual);
+  assert.equal(feedback.textContent, button.dataset.manual);
 });
 
 test("release builds refresh every marked link and leave other downloads alone", () => {

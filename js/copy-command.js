@@ -2,17 +2,17 @@ const command = document.querySelector(".mac-command code");
 const copyButton = document.querySelector(".mac-command button");
 
 if (command && copyButton && navigator.clipboard?.writeText) {
-    const label = copyButton.textContent;
+    const feedback = document.querySelector('.mac-curl-note [role="status"]');
     let reset;
     copyButton.hidden = false;
     copyButton.addEventListener("click", async () => {
         try {
             await navigator.clipboard.writeText(command.textContent);
-            copyButton.textContent = copyButton.dataset.copied;
+            feedback.textContent = copyButton.dataset.copied;
         } catch {
-            copyButton.textContent = copyButton.dataset.manual;
+            feedback.textContent = copyButton.dataset.manual;
         }
         clearTimeout(reset);
-        reset = setTimeout(() => { copyButton.textContent = label; }, 2500);
+        reset = setTimeout(() => { feedback.textContent = ""; }, 2500);
     });
 }

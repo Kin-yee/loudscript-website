@@ -36,7 +36,7 @@
   "hero.intro": "LoudScript 是一款免费的 macOS 文本转语音 App，可以离线朗读所选文本、截屏中的文字和 PDF。",
   "hero.platformAria": "LoudScript 平台",
   "hero.download": "下载 Mac 版",
-  "hero.note": "已通过 Apple 公证。需要 macOS 15.6 或更高版本。",
+  "hero.note": "已公证的 DMG · macOS 15.6 或更高版本",
   "curl.title": "使用 curl 下载",
   "curl.copy": "复制命令",
   "curl.copied": "命令已复制",
