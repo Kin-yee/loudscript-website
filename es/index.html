@@ -73,10 +73,10 @@
           "@id": "https://loudscript.app/es/#webpage",
           "url": "https://loudscript.app/es/",
           "name": "Texto a voz para Mac: app gratuita | LoudScript",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "isPartOf": { "@id": "https://loudscript.app/#website" },
-          "about": { "@id": "https://loudscript.app/es/#mac-app" },
-          "mainEntity": { "@id": "https://loudscript.app/es/#mac-app" },
+          "about": { "@id": "https://loudscript.app/#mac-app" },
+          "mainEntity": { "@id": "https://loudscript.app/#mac-app" },
           "inLanguage": "es"
         },
         {
@@ -107,17 +107,18 @@
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://loudscript.app/es/#mac-app",
+          "@id": "https://loudscript.app/#mac-app",
           "name": "LoudScript para Mac",
           "url": "https://loudscript.app/es/",
           "description": "Una app gratuita de texto a voz para Mac que lee en voz alta texto seleccionado, capturas de pantalla y PDF.",
           "inLanguage": "es",
           "image": "https://loudscript.app/images/mac/mac-main-window.png",
+          "screenshot": "https://loudscript.app/images/mac/mac-main-window.webp",
           "operatingSystem": "macOS 15.6 or later",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Text-to-speech reader",
           "softwareVersion": "0.1.54",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-54",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
@@ -212,7 +213,7 @@
             </div>
             <h1 class="mac-title">Escucha cualquier texto<br>en tu Mac.</h1>
             <p class="mac-intro">
-                Convierte texto a voz en tu Mac: escucha texto seleccionado, capturas de pantalla y PDF con voces naturales mientras sigues trabajando.
+                LoudScript es una app gratuita de texto a voz para macOS. Escucha el texto seleccionado, las capturas de pantalla y los PDF sin conexión.
             </p>
             <div class="mac-cta-group" role="group" aria-label="Plataformas de LoudScript">
                 <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
@@ -320,7 +321,7 @@
             </ul>
         </section>
 
-        <section class="mac-voices" aria-labelledby="voices-title">
+        <section id="voices" class="mac-voices" aria-labelledby="voices-title">
             <span class="mac-section-label">Voces locales</span>
             <h2 id="voices-title">Elige una voz.</h2>
             <p class="mac-section-intro">Las voces de Apple funcionan al momento. Las demás se ejecutan por completo en tu Mac y se descargan en segundo plano. Pulsa reproducir para escucharlas antes.</p>
@@ -528,6 +529,10 @@
                 <details>
                     <summary>¿Cómo puedo hacer que el Mac lea texto seleccionado en voz alta?</summary>
                     <p>Selecciona texto en cualquier app y elige <strong>Read with LoudScript</strong> en el menú Servicios, o pulsa <strong>Option-Command-R</strong> después de activar el acceso al texto seleccionado.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo usar LoudScript desde la barra de menús del Mac?</summary>
+                    <p>Sí. Haz clic en el icono de la barra de menús para escuchar la selección, pausar o detener la lectura. Desactiva Show in Dock en los ajustes para ocultar el icono del Dock cuando la ventana esté cerrada. <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">Compara la lectura en voz alta del Mac con LoudScript <small class="mac-link-language" aria-label="Página en inglés">EN</small></a></p>
                 </details>
                 <details>
                     <summary>¿Puede LoudScript leer texto de capturas de pantalla o imágenes?</summary>

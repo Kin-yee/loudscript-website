@@ -10,7 +10,8 @@ const baseLocales = [
     navLabelKey: "nav.english",
     languageAria: "Language selection",
     guideKey: "en",
-    primaryKeyword: "text-to-speech"
+    primaryKeyword: "text-to-speech",
+    openingKeyword: "text-to-speech"
   },
   {
     id: "zh-Hant",

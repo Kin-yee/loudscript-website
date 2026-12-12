@@ -73,10 +73,10 @@
           "@id": "https://loudscript.app/zh-hans/#webpage",
           "url": "https://loudscript.app/zh-hans/",
           "name": "Mac 文本转语音 App（免费）｜LoudScript",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "isPartOf": { "@id": "https://loudscript.app/#website" },
-          "about": { "@id": "https://loudscript.app/zh-hans/#mac-app" },
-          "mainEntity": { "@id": "https://loudscript.app/zh-hans/#mac-app" },
+          "about": { "@id": "https://loudscript.app/#mac-app" },
+          "mainEntity": { "@id": "https://loudscript.app/#mac-app" },
           "inLanguage": "zh-Hans"
         },
         {
@@ -107,17 +107,18 @@
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://loudscript.app/zh-hans/#mac-app",
+          "@id": "https://loudscript.app/#mac-app",
           "name": "LoudScript Mac 版",
           "url": "https://loudscript.app/zh-hans/",
           "description": "一款免费的 Mac 文本转语音 App，可朗读所选文本、截屏中的文字和 PDF。",
           "inLanguage": "zh-Hans",
           "image": "https://loudscript.app/images/mac/mac-main-window.png",
+          "screenshot": "https://loudscript.app/images/mac/mac-main-window.webp",
           "operatingSystem": "macOS 15.6 or later",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Text-to-speech reader",
           "softwareVersion": "0.1.54",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-54",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
@@ -212,7 +213,7 @@
             </div>
             <h1 class="mac-title">让 Mac 朗读<br>任何文本。</h1>
             <p class="mac-intro">
-                LoudScript 是一款免费的 Mac 文本转语音 App，可朗读所选文本、截屏中的文字和 PDF，让你边听边工作。
+                LoudScript 是一款免费的 macOS 文本转语音 App，可以离线朗读所选文本、截屏中的文字和 PDF。
             </p>
             <div class="mac-cta-group" role="group" aria-label="LoudScript 平台">
                 <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
@@ -320,7 +321,7 @@
             </ul>
         </section>
 
-        <section class="mac-voices" aria-labelledby="voices-title">
+        <section id="voices" class="mac-voices" aria-labelledby="voices-title">
             <span class="mac-section-label">本地语音</span>
             <h2 id="voices-title">选择一种声音。</h2>
             <p class="mac-section-intro">Apple 的声音可立即使用。其他声音完全在你的 Mac 上运行，并在后台下载。点按播放即可先试听。</p>
@@ -528,6 +529,10 @@
                 <details>
                     <summary>如何让 Mac 朗读所选文本？</summary>
                     <p>在任意 App 中选择文本，然后从“服务”菜单中选择 <strong>Read with LoudScript</strong>，或在授予辅助功能权限后按下 <strong>Option-Command-R</strong>。</p>
+                </details>
+                <details>
+                    <summary>可以从 Mac 菜单栏使用 LoudScript 吗？</summary>
+                    <p>可以。点按菜单栏图标即可朗读所选文本、暂停或停止朗读。在设置中关闭 Show in Dock，关闭窗口后就只会显示菜单栏图标。 <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">比较 Mac 内置朗读功能与 LoudScript <small class="mac-link-language" aria-label="英文页面">EN</small></a></p>
                 </details>
                 <details>
                     <summary>LoudScript 可以朗读截屏或图片中的文本吗？</summary>

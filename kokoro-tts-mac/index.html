@@ -5,7 +5,7 @@
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Use Kokoro text-to-speech on a Mac without Python. LoudScript downloads Kokoro inside the app and runs its English and Mandarin voices on Apple silicon Macs.">
+    <meta name="description" content="Hear Kokoro TTS in English and Mandarin, then install it on an Apple silicon Mac without Python. LoudScript is free and runs Kokoro offline after download.">
     <meta name="author" content="Ho Ye Lam">
     <meta name="robots" content="index, follow">
     <meta property="og:site_name" content="LoudScript">
@@ -36,11 +36,11 @@
           "headline": "Kokoro TTS on Mac without Python",
           "description": "How to run the Kokoro text-to-speech model on a Mac through LoudScript, with requirements, languages, and a comparison with PocketTTS, Supertonic, and Phonon.",
           "datePublished": "2026-11-14",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-12",
           "inLanguage": "en",
           "about": [
             { "@type": "Thing", "name": "Kokoro text-to-speech", "sameAs": "https://huggingface.co/hexgrad/Kokoro-82M" },
-            { "@type": "SoftwareApplication", "name": "LoudScript for Mac", "operatingSystem": "macOS 15.6 or later", "applicationCategory": "UtilitiesApplication", "url": "https://loudscript.app/" }
+            { "@type": "SoftwareApplication", "@id": "https://loudscript.app/#mac-app", "name": "LoudScript for Mac", "operatingSystem": "macOS 15.6 or later", "applicationCategory": "UtilitiesApplication", "url": "https://loudscript.app/" }
           ],
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
@@ -67,8 +67,19 @@
                 <p class="seo-breadcrumb"><a href="/">LoudScript</a> / Kokoro guide</p>
                 <h1>Kokoro TTS on Mac without Python</h1>
                 <p class="seo-lede">LoudScript runs Kokoro as an in-app model download. You do not need Python, pip, or Terminal. Kokoro needs an Apple silicon Mac and speaks English and Mandarin in LoudScript.</p>
-                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated November 14, 2026</p>
+                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 12, 2026</p>
             </header>
+            <section class="seo-section" aria-labelledby="samples">
+                <h2 id="samples">Hear Kokoro in English and Mandarin</h2>
+                <p>These short recordings play in your browser. You can listen before downloading the model.</p>
+                <h3>English</h3>
+                <p>Welcome! Select text in any app, press the shortcut, and hear it read aloud.</p>
+                <audio controls preload="none" style="max-width: 100%" aria-label="Kokoro English sample" src="/audio/kokoro.82m.en.m4a"></audio>
+                <h3>Mandarin</h3>
+                <p lang="zh-Hans">欢迎！在任意应用中选择文本，按下快捷键，即可听到朗读。</p>
+                <audio controls preload="none" style="max-width: 100%" aria-label="Kokoro Mandarin sample" src="/audio/kokoro.82m.zh.m4a"></audio>
+                <p>On an Intel Mac? <a href="/macos-text-to-speech/#voices">Compare the English sample with Supertonic</a>, which runs on either processor.</p>
+            </section>
             <section class="seo-section" aria-labelledby="kokoro-steps">
                 <h2 id="kokoro-steps">How do I use Kokoro on a Mac without Python?</h2>
                 <p>Install LoudScript, download Kokoro from its Models settings, and select Kokoro as the speech model. Speech then runs on your Mac.</p>

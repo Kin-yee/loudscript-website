@@ -73,10 +73,10 @@
           "@id": "https://loudscript.app/zh-hant/#webpage",
           "url": "https://loudscript.app/zh-hant/",
           "name": "Mac 文字轉語音 App（免費）｜LoudScript",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "isPartOf": { "@id": "https://loudscript.app/#website" },
-          "about": { "@id": "https://loudscript.app/zh-hant/#mac-app" },
-          "mainEntity": { "@id": "https://loudscript.app/zh-hant/#mac-app" },
+          "about": { "@id": "https://loudscript.app/#mac-app" },
+          "mainEntity": { "@id": "https://loudscript.app/#mac-app" },
           "inLanguage": "zh-Hant"
         },
         {
@@ -107,17 +107,18 @@
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://loudscript.app/zh-hant/#mac-app",
+          "@id": "https://loudscript.app/#mac-app",
           "name": "LoudScript Mac 版",
           "url": "https://loudscript.app/zh-hant/",
           "description": "免費的 Mac 文字轉語音 App，可朗讀選取的文字、截圖與 PDF。",
           "inLanguage": "zh-Hant",
           "image": "https://loudscript.app/images/mac/mac-main-window.png",
+          "screenshot": "https://loudscript.app/images/mac/mac-main-window.webp",
           "operatingSystem": "macOS 15.6 or later",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Text-to-speech reader",
           "softwareVersion": "0.1.54",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-54",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
@@ -212,7 +213,7 @@
             </div>
             <h1 class="mac-title">讓 Mac 朗讀<br>任何文字。</h1>
             <p class="mac-intro">
-                LoudScript 是一款免費的 Mac 文字轉語音 App，可朗讀選取的文字、截圖與 PDF，讓你邊聽邊工作。
+                LoudScript 是一款免費的 macOS 文字轉語音 App，可離線朗讀選取的文字、截圖中的文字和 PDF。
             </p>
             <div class="mac-cta-group" role="group" aria-label="LoudScript 平台">
                 <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
@@ -320,7 +321,7 @@
             </ul>
         </section>
 
-        <section class="mac-voices" aria-labelledby="voices-title">
+        <section id="voices" class="mac-voices" aria-labelledby="voices-title">
             <span class="mac-section-label">本機語音</span>
             <h2 id="voices-title">選擇一種聲音。</h2>
             <p class="mac-section-intro">Apple 的聲音可立即使用。其他聲音完全在你的 Mac 上執行，並在背景下載。點按播放即可先試聽。</p>
@@ -528,6 +529,10 @@
                 <details>
                     <summary>如何讓 Mac 朗讀選取的文字？</summary>
                     <p>在任何 App 中選取文字，然後從「服務」選單選擇 <strong>Read with LoudScript</strong>，或在啟用「選取文字」存取權後按下 <strong>Option-Command-R</strong>。</p>
+                </details>
+                <details>
+                    <summary>可以從 Mac 選單列使用 LoudScript 嗎？</summary>
+                    <p>可以。按一下選單列圖像即可朗讀選取的文字、暫停或停止朗讀。在設定中關閉 Show in Dock，關閉視窗後就只會顯示選單列圖像。 <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">比較 Mac 內建朗讀功能與 LoudScript <small class="mac-link-language" aria-label="英文頁面">EN</small></a></p>
                 </details>
                 <details>
                     <summary>LoudScript 可以朗讀截圖或圖片中的文字嗎？</summary>

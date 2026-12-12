@@ -73,10 +73,10 @@
           "@id": "https://loudscript.app/ja/#webpage",
           "url": "https://loudscript.app/ja/",
           "name": "Mac向けテキスト読み上げアプリ（無料）｜LoudScript",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "isPartOf": { "@id": "https://loudscript.app/#website" },
-          "about": { "@id": "https://loudscript.app/ja/#mac-app" },
-          "mainEntity": { "@id": "https://loudscript.app/ja/#mac-app" },
+          "about": { "@id": "https://loudscript.app/#mac-app" },
+          "mainEntity": { "@id": "https://loudscript.app/#mac-app" },
           "inLanguage": "ja"
         },
         {
@@ -107,17 +107,18 @@
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://loudscript.app/ja/#mac-app",
+          "@id": "https://loudscript.app/#mac-app",
           "name": "Mac版LoudScript",
           "url": "https://loudscript.app/ja/",
           "description": "選択したテキスト、スクリーンショット、PDFを読み上げる無料のMacアプリ。",
           "inLanguage": "ja",
           "image": "https://loudscript.app/images/mac/mac-main-window.png",
+          "screenshot": "https://loudscript.app/images/mac/mac-main-window.webp",
           "operatingSystem": "macOS 15.6 or later",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Text-to-speech reader",
           "softwareVersion": "0.1.54",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-54",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
@@ -212,7 +213,7 @@
             </div>
             <h1 class="mac-title">Mac上のあらゆるテキストを<br>音声で聞く。</h1>
             <p class="mac-intro">
-                Macのテキスト読み上げをもっと便利に。選択したテキスト、スクリーンショット、PDFを自然な音声で聞きながら作業を続けられます。
+                LoudScriptはmacOS向けの無料テキスト読み上げアプリです。オフラインでも、選択したテキストやスクリーンショット、PDFを読み上げます。
             </p>
             <div class="mac-cta-group" role="group" aria-label="LoudScript対応プラットフォーム">
                 <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
@@ -320,7 +321,7 @@
             </ul>
         </section>
 
-        <section class="mac-voices" aria-labelledby="voices-title">
+        <section id="voices" class="mac-voices" aria-labelledby="voices-title">
             <span class="mac-section-label">ローカル音声</span>
             <h2 id="voices-title">音声を選ぶ。</h2>
             <p class="mac-section-intro">Appleの声はすぐに使えます。ほかの音声はすべてMac上で動作し、バックグラウンドでダウンロードされます。再生ボタンで先に試聴できます。</p>
@@ -528,6 +529,10 @@
                 <details>
                     <summary>Macで選択したテキストを読み上げるには？</summary>
                     <p>アプリでテキストを選択し、サービスメニューから<strong>Read with LoudScript</strong>を選ぶか、「選択したテキスト」へのアクセスを有効にして<strong>Option-Command-R</strong>を押します。</p>
+                </details>
+                <details>
+                    <summary>MacのメニューバーからLoudScriptを操作できますか？</summary>
+                    <p>はい。メニューバーのアイコンから、選択したテキストの読み上げ、一時停止、停止ができます。設定で「Show in Dock」をオフにすると、ウインドウを閉じたときにDockのアイコンが非表示になります。 <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">Mac標準の読み上げ機能とLoudScriptを比較 <small class="mac-link-language" aria-label="英語ページ">EN</small></a></p>
                 </details>
                 <details>
                     <summary>スクリーンショットや画像の文字も読み上げられますか？</summary>

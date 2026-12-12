@@ -73,10 +73,10 @@
           "@id": "https://loudscript.app/de/#webpage",
           "url": "https://loudscript.app/de/",
           "name": "Text auf dem Mac vorlesen – kostenlose App | LoudScript",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "isPartOf": { "@id": "https://loudscript.app/#website" },
-          "about": { "@id": "https://loudscript.app/de/#mac-app" },
-          "mainEntity": { "@id": "https://loudscript.app/de/#mac-app" },
+          "about": { "@id": "https://loudscript.app/#mac-app" },
+          "mainEntity": { "@id": "https://loudscript.app/#mac-app" },
           "inLanguage": "de"
         },
         {
@@ -107,17 +107,18 @@
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://loudscript.app/de/#mac-app",
+          "@id": "https://loudscript.app/#mac-app",
           "name": "LoudScript für Mac",
           "url": "https://loudscript.app/de/",
           "description": "Eine kostenlose Text-to-Speech-App für den Mac, die ausgewählten Text, Bildschirmbereiche und PDFs vorliest.",
           "inLanguage": "de",
           "image": "https://loudscript.app/images/mac/mac-main-window.png",
+          "screenshot": "https://loudscript.app/images/mac/mac-main-window.webp",
           "operatingSystem": "macOS 15.6 or later",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Text-to-speech reader",
           "softwareVersion": "0.1.54",
-          "dateModified": "2026-12-10",
+          "dateModified": "2026-12-12",
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-54",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
@@ -212,7 +213,7 @@
             </div>
             <h1 class="mac-title">Lass dir jeden Text<br>auf deinem Mac vorlesen.</h1>
             <p class="mac-intro">
-                Lass dir ausgewählten Text, Bildschirmbereiche und PDFs mit natürlichen Stimmen vorlesen, während du weiterarbeitest.
+                LoudScript ist eine kostenlose Vorlese-App für macOS. Lass dir ausgewählten Text, Bildschirmbereiche und PDFs auch offline vorlesen.
             </p>
             <div class="mac-cta-group" role="group" aria-label="LoudScript-Plattformen">
                 <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
@@ -320,7 +321,7 @@
             </ul>
         </section>
 
-        <section class="mac-voices" aria-labelledby="voices-title">
+        <section id="voices" class="mac-voices" aria-labelledby="voices-title">
             <span class="mac-section-label">Lokale Stimmen</span>
             <h2 id="voices-title">Wähle eine Stimme.</h2>
             <p class="mac-section-intro">Die Stimmen von Apple funktionieren sofort. Die anderen laufen vollständig auf deinem Mac und werden im Hintergrund geladen. Klicke auf Abspielen, um vorher reinzuhören.</p>
@@ -528,6 +529,10 @@
                 <details>
                     <summary>Wie lasse ich ausgewählten Text auf dem Mac vorlesen?</summary>
                     <p>Wähle Text in einer App aus und klicke im Menü „Dienste“ auf <strong>Read with LoudScript</strong>. Alternativ drückst du nach Aktivierung des Zugriffs auf ausgewählten Text <strong>Option-Command-R</strong>.</p>
+                </details>
+                <details>
+                    <summary>Kann ich LoudScript über die Mac-Menüleiste steuern?</summary>
+                    <p>Ja. Über das Symbol in der Menüleiste kannst du die Auswahl vorlesen lassen, pausieren oder die Wiedergabe stoppen. Deaktiviere Show in Dock in den Einstellungen, um das Dock-Symbol bei geschlossenem Fenster auszublenden. <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">Die Vorlesefunktion des Mac mit LoudScript vergleichen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a></p>
                 </details>
                 <details>
                     <summary>Kann LoudScript Text aus Bildschirmaufnahmen oder Bildern vorlesen?</summary>

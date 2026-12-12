@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { localizedLocales } from "./locales.mjs";
 
 // Pass --url https://loudscript.app/robots.txt to check the file crawlers are actually served.
 const urlFlag = process.argv.indexOf("--url");
@@ -46,14 +45,16 @@ function canFetch(agent, url) {
   return match ? match.allow : true;
 }
 
-const searchAndAssistants = ["Googlebot", "Bingbot", "Applebot", "Baiduspider", "YandexBot",
+const searchAndAssistants = ["Googlebot", "AdsBot-Google", "AdsBot-Google-Mobile", "Bingbot", "Applebot", "Baiduspider", "YandexBot",
   "DuckDuckBot", "DuckAssistBot", "Google-Extended", "OAI-SearchBot", "ChatGPT-User",
   "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "MistralAI-User",
   "Amzn-SearchBot", "meta-webindexer", "Meta-ExternalFetcher"];
 const trainingOnly = ["GPTBot", "ClaudeBot", "CCBot", "Applebot-Extended", "Bytespider", "Amazonbot",
   "meta-externalagent"];
-const publicPaths = ["/", "/download/", "/llms.txt", "/sitemap.xml",
-  ...localizedLocales.map((locale) => locale.href)];
+const sitemap = await readFile(new URL("../sitemap.xml", import.meta.url), "utf8");
+const publicPaths = ["/llms.txt", "/sitemap.xml",
+  ...Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url).pathname)];
+assert(publicPaths.includes("/") && publicPaths.includes("/download/"), "Missing Mac landing or download page");
 
 for (const agent of searchAndAssistants) {
   for (const url of publicPaths) assert(canFetch(agent, url), `${agent} must be allowed to fetch ${url}`);

@@ -29,13 +29,14 @@ const firstPartySeoPages = [
   { route: "speechify-alternative-mac", schemaType: "TechArticle", titlePhrase: "Speechify Alternative for Mac", lastModified: "2026-11-14" },
   { route: "elevenreader-mac", schemaType: "TechArticle", titlePhrase: "ElevenReader Mac App", lastModified: "2026-11-14" },
   { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-08-20" },
-  { route: "kokoro-tts-mac", schemaType: "TechArticle", titlePhrase: "Kokoro TTS on Mac", lastModified: "2026-11-14" },
+  { route: "macos-text-to-speech", schemaType: "TechArticle", titlePhrase: "macOS Text to Speech", lastModified: "2026-12-12" },
+  { route: "kokoro-tts-mac", schemaType: "TechArticle", titlePhrase: "Kokoro TTS on Mac", lastModified: "2026-12-12" },
   { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-11-14" },
   { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-12-11" }
 ];
 const voiceSamples = JSON.parse(await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8"));
 const allOgLocales = localeSpecs.map(({ ogLocale }) => ogLocale);
-const englishOnlyLandingPages = ["/changelog.html", "/support.html", "/tos.html", "/privacy.html"];
+const englishOnlyLandingPages = ["/macos-text-to-speech/", "/changelog.html", "/support.html", "/tos.html", "/privacy.html"];
 const englishOnlyGuideTargets = [
   "/speechify-alternative-mac/",
   "/elevenreader-mac/",
@@ -376,7 +377,8 @@ for (const spec of localeSpecs) {
   const app = jsonLd["@graph"].find((entry) => entry["@type"] === "SoftwareApplication");
   assert(webPage?.url === spec.canonical && webPage?.inLanguage === spec.lang, `${spec.output}: invalid WebPage schema`);
   assert(
-    app?.url === spec.canonical
+    app?.["@id"] === "https://loudscript.app/#mac-app"
+      && app.url === spec.canonical
       && app?.inLanguage === spec.lang
       && app?.name === messages["schema.appName"]
       && app?.description === messages["schema.appDescription"]
@@ -396,7 +398,7 @@ for (const spec of localeSpecs) {
   );
   assert(!jsonLd["@graph"].some((entry) => entry["@type"] === "FAQPage"), `${spec.output}: obsolete FAQPage schema remains`);
   const faqList = html.match(/<div class="mac-faq-list">([\s\S]*?)<\/div>/)?.[1];
-  assert(faqList && (faqList.match(/<details>/g) || []).length === 6, `${spec.output}: visible FAQ content is incomplete`);
+  assert(faqList && (faqList.match(/<details>/g) || []).length === 7, `${spec.output}: visible FAQ content is incomplete`);
 
   for (const labelledBy of html.matchAll(/aria-labelledby="([^"]+)"/g)) {
     assert(new RegExp(`\\bid=["']${escapeRegExp(labelledBy[1])}["']`).test(html), `${spec.output}: missing aria-labelledby target ${labelledBy[1]}`);
