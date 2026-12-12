@@ -2,9 +2,17 @@ import { createHash } from "node:crypto";
 import { open, readFile, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import {
+  changelogAnchor,
+  formatFileSizeDisplay,
+  formatReleaseDate,
+  isValidBuild,
+  isValidHttpsDmgUrl,
+  isValidIsoDate,
+  isValidSemver
+} from "./release-validation.mjs";
 
 const recordPath = new URL("../data/latest-mac-release.json", import.meta.url);
-const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
 function requireInput(condition, message) {
   if (!condition) throw new Error(message);
@@ -20,21 +28,14 @@ async function main() {
     values[key] = values[key][0];
   }
   const { version, build, released, dmg, "download-url": downloadUrl } = values;
-  requireInput(semver.test(version), "--version must be a valid SemVer (for example 0.1.39)");
-  requireInput(/^(0|[1-9]\d*)$/.test(build) && Number.isSafeInteger(Number(build)),
-    "--build must be a non-negative safe integer without leading zeros");
-  const date = new Date(`${released}T00:00:00Z`);
-  requireInput(/^\d{4}-\d{2}-\d{2}$/.test(released) && !released.startsWith("0000")
-    && !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === released,
-  "--released must be a real ISO date (YYYY-MM-DD)");
+  requireInput(isValidSemver(version), "--version must be a valid SemVer (for example 0.1.39)");
+  requireInput(isValidBuild(build), "--build must be a non-negative safe integer without leading zeros");
+  requireInput(isValidIsoDate(released), "--released must be a real ISO date (YYYY-MM-DD)");
   requireInput(path.extname(dmg) === ".dmg", "--dmg must name a .dmg file");
-  let url;
-  try { url = new URL(downloadUrl); } catch { throw new Error("--download-url must be a valid HTTPS URL"); }
-  requireInput(url.protocol === "https:" && downloadUrl.startsWith("https://")
-    && !url.username && !url.password && !url.search && !url.hash
-    && !/[\s<>"'&\\]/.test(downloadUrl)
-    && decodeURIComponent(url.pathname.split("/").at(-1)) === path.basename(dmg),
-  "--download-url must be HTTPS, end in the DMG file name, and have no credentials, query, fragment, or unsafe characters");
+  requireInput(
+    isValidHttpsDmgUrl(downloadUrl, path.basename(dmg)),
+    "--download-url must be a valid HTTPS URL ending in the DMG file name, with no credentials, query, fragment, malformed percent-escapes, or unsafe characters"
+  );
 
   const file = await open(dmg, "r");
   let fileSizeBytes = 0;
@@ -56,12 +57,12 @@ async function main() {
   record.siteLastModified = released > record.siteLastModified ? released : record.siteLastModified;
   record.latestMacRelease = {
     version, build, released,
-    releasedDisplay: date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+    releasedDisplay: formatReleaseDate(released),
     fileSizeBytes,
-    fileSizeDisplay: `${(fileSizeBytes / 1_000_000).toFixed(1)} MB`,
+    fileSizeDisplay: formatFileSizeDisplay(fileSizeBytes),
     sha256: hash.digest("hex"),
     downloadUrl,
-    changelogAnchor: `#version-${version.replaceAll(".", "-")}`
+    changelogAnchor: changelogAnchor(version)
   };
   const output = `${JSON.stringify(record, null, 2)}\n`;
   if (output === original) {

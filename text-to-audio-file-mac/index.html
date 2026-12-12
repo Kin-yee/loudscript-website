@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Convert text to WAV, AIFF, or M4A on a Mac with say, or export WAV from LoudScript.">
     <meta name="twitter:image" content="https://loudscript.app/images/mac/mac-main-window.png">
     <link rel="canonical" href="https://loudscript.app/text-to-audio-file-mac/">
-    <link rel="stylesheet" href="/css/styles.css?v=a016bc0a08">
+    <link rel="stylesheet" href="/css/styles.css?v=bc32064374">
     <link rel="icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="color-scheme" content="dark light">
@@ -36,7 +36,7 @@
           "name": "How to save text to speech as an audio file on Mac",
           "description": "Write speech to an audio file with the macOS say command, or export a WAV file from LoudScript.",
           "datePublished": "2026-11-14",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-11-30",
           "inLanguage": "en",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
@@ -92,7 +92,7 @@
                 <p class="seo-breadcrumb"><a href="/">LoudScript</a> / Audio file guide</p>
                 <h1>Save text to speech as an audio file on Mac</h1>
                 <p class="seo-lede">macOS can already do this. The <code>say</code> command in Terminal writes speech to an audio file. LoudScript adds an Export Audio button that saves WAV files from Apple System voices and Supertonic.</p>
-                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated November 14, 2026</p>
+                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated November 30, 2026</p>
             </header>
             <section class="seo-section" aria-labelledby="audio-say">
                 <h2 id="audio-say">How do I convert text to an audio file on Mac?</h2>
@@ -127,7 +127,8 @@
                 <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th scope="col">Speech model</th><th scope="col">Export Audio</th></tr></thead><tbody>
                     <tr><th scope="row">Apple System</th><td>Yes. LoudScript uses the Apple voice it picks for the text’s language.</td></tr>
                     <tr><th scope="row">Supertonic</th><td>Yes, after you download the model.</td></tr>
-                    <tr><th scope="row">Kokoro, PocketTTS, Phonon</th><td>No. LoudScript hides the Export Audio button while one of these is the speech model.</td></tr>
+                    <tr><th scope="row">Kokoro or Phonon</th><td>On Apple silicon, neither model can export audio. On Intel, LoudScript uses an Apple voice instead. Since <a href="/changelog.html#version-0-1-48">version 0.1.48</a>, you can export the WAV with that same Apple voice.</td></tr>
+                    <tr><th scope="row">PocketTTS</th><td>No. The Export Audio button is hidden when PocketTTS is active.</td></tr>
                 </tbody></table></div>
                 <p>Exports use your current speed setting. The <a href="/kokoro-tts-mac/">Kokoro guide</a> compares the downloadable models.</p>
             </section>
