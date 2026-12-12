@@ -2,32 +2,56 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { locales } from "./locales.mjs";
+import { updateMacDownloadLinks } from "./release-pages.mjs";
 import { latestMacRelease } from "./site-metadata.mjs";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("Mac DMG Click is attached to the current release only, without requiring analytics", async () => {
-  const page = await read("download/index.html");
-  assert.match(page, /<script defer src="\/js\/mac-download\.js\?v=[a-f0-9]+"><\/script>/);
-  const links = page.match(/<a [^>]*data-download-version=[^>]+>/g);
-  assert.equal(links?.length, 1);
-  assert.ok(links[0].includes('href="' + latestMacRelease.downloadUrl + '"'));
-  const listeners = {};
-  const link = { addEventListener(type, handler) { listeners[type] = handler; } };
+test("public Mac downloads link directly to the current DMG without JavaScript", async () => {
+  const sitemap = await read("sitemap.xml");
+  const landingPages = new Set(locales.map(locale => locale.output));
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const file = new URL(url).pathname.replace(/\/$/, "/index.html").slice(1);
+    const html = await read(file);
+    assert.doesNotMatch(html, /<a\b[^>]*href="(?:https:\/\/loudscript\.app)?\/download\/?[?#"]/, file);
+    const links = html.match(/<a\b[^>]*data-download-version=[^>]*>/g) ?? [];
+    if (landingPages.has(file)) assert.equal(links.length, 3, file);
+    if (file === "download/index.html") assert.equal(links.length, 1, file);
+    if (links.length && html.includes("plausible.io/js/")) {
+      assert.match(html, /<script defer src="\/js\/mac-download\.js\?v=[a-f0-9]+"><\/script>/, file);
+    }
+    for (const link of links) {
+      assert.ok(link.includes(`href="${latestMacRelease.downloadUrl}"`), file);
+      assert.ok(link.includes(`data-download-version="${latestMacRelease.version}"`), file);
+      assert.doesNotMatch(link, /hreflang=/, file);
+    }
+  }
+});
+
+test("release builds refresh every marked link and leave other downloads alone", () => {
+  const old = '<a href="https://example.com/old.dmg" download data-download-version="0.0.1">Mac</a>';
+  const current = `<a href="${latestMacRelease.downloadUrl}" download data-download-version="${latestMacRelease.version}">Mac</a>`;
+  const other = '<a href="/example.dmg">Example</a>';
+  assert.equal(updateMacDownloadLinks(old + other + old), current + other + current);
+});
+
+test("Mac DMG Click tracks each release link without requiring analytics", async () => {
+  const listeners = [{}, {}];
   const window = {};
-  const document = { querySelector(selector) {
+  const document = { querySelectorAll(selector) {
     assert.equal(selector, "a[data-download-version]");
-    return link;
+    return listeners.map(handlers => ({ addEventListener(type, handler) { handlers[type] = handler; } }));
   } };
   runInNewContext(await read("js/mac-download.js"), { document, window });
-  assert.doesNotThrow(() => listeners.click({ type: "click" }));
+  assert.doesNotThrow(() => listeners[0].click({ type: "click" }));
   const events = [];
   window.plausible = (...args) => events.push(args);
-  listeners.click({ type: "click", defaultPrevented: true });
-  listeners.auxclick({ type: "auxclick", button: 2 });
+  listeners[0].click({ type: "click", defaultPrevented: true });
+  listeners[1].auxclick({ type: "auxclick", button: 2 });
   assert.deepEqual(events, []);
-  listeners.click({ type: "click" });
-  listeners.auxclick({ type: "auxclick", button: 1 });
+  listeners[0].click({ type: "click" });
+  listeners[1].auxclick({ type: "auxclick", button: 1 });
   assert.deepEqual(events, [["Mac DMG Click"], ["Mac DMG Click"]]);
 });
 

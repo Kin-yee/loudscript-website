@@ -1,5 +1,15 @@
 import { readFile } from "node:fs/promises";
 import { latestMacRelease, siteLastModified } from "./site-metadata.mjs";
+import { isValidHttpsDmgUrl, isValidSemver } from "./release-validation.mjs";
+
+export function updateMacDownloadLinks(html) {
+  const { downloadUrl, version } = latestMacRelease;
+  if (!isValidHttpsDmgUrl(downloadUrl) || !isValidSemver(version)) throw new Error("Invalid Mac release link");
+  return html.replace(/<a\b[^>]*\sdata-download-version="[^"]*"[^>]*>/g, (tag) =>
+    tag.replace(/\shref="[^"]*"/, () => ` href="${downloadUrl}"`)
+      .replace(/data-download-version="[^"]*"/, `data-download-version="${version}"`)
+  );
+}
 
 export const releasePages = [
   { template: "download.html", output: "download/index.html" },

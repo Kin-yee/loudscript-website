@@ -3,6 +3,7 @@
 <head>
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <script defer src="/js/home-demo.js?v=1a8f17efaf"></script>
     <script defer src="/js/overture.js?v=608d3a91c3"></script>
@@ -152,7 +153,7 @@
                 <a href="/changelog.html" hreflang="en">Changelog{{{englishFallbackBadge}}}</a>
                 <a href="/support.html" hreflang="en">Support{{{englishFallbackBadge}}}</a>
                 <a href="{{iosAppStoreUrl}}">See iOS/iPadOS</a>
-                <a href="/download/" hreflang="en" class="mac-nav-cta">Download DMG{{{englishFallbackBadge}}}</a>
+                <a href="{{latestMacDownloadUrl}}" download data-download-version="{{latestMacVersion}}" class="mac-nav-cta">Download DMG</a>
             </nav>
             {{{languageNav}}}
         </header>
@@ -168,7 +169,7 @@
                 LoudScript is a free text-to-speech (TTS) app for macOS. Read selected text, screenshots and PDFs aloud with offline voices.
             </p>
             <div class="mac-cta-group" role="group" aria-label="LoudScript platforms">
-                <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
+                <a href="{{latestMacDownloadUrl}}" download data-download-version="{{latestMacVersion}}" class="mac-btn mac-btn-primary">
                     Download for Mac
                 </a>
                 <a href="{{iosAppStoreUrl}}" class="mac-btn mac-btn-secondary mac-btn-compact">
@@ -518,7 +519,7 @@
             <h2>Start listening on your Mac.</h2>
             <p>Free, notarized direct download. No App Store account needed.</p>
             <div class="mac-cta-group" role="group" aria-label="Download LoudScript for Mac">
-                <a href="/download/" hreflang="en" class="mac-btn mac-btn-primary">
+                <a href="{{latestMacDownloadUrl}}" download data-download-version="{{latestMacVersion}}" class="mac-btn mac-btn-primary">
                     Download LoudScript for Mac
                 </a>
             </div>

@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { latestMacRelease } from "./site-metadata.mjs";
 import {
   BUILT_IN_THEMES,
   MAXIMUM_ENCODED_LENGTH,
@@ -201,7 +202,7 @@ test("theme/index.html preserves zero-backend privacy and links versioned assets
   assert.match(html, /<link rel="canonical" href="https:\/\/loudscript\.app\/theme\/">/);
   assert.match(html, /<meta name="robots" content="index, follow">/);
   assert.match(html, /id="theme-open-app"\s+href="loudscript:\/\/theme#v1\.[A-Za-z0-9_-]+"/);
-  assert.match(html, /href="\/download\/"/);
+  assert.ok(html.includes(`href="${latestMacRelease.downloadUrl}"`));
   assert.match(html, /id="theme-download-json"/);
   assert.match(html, /id="theme-gallery-grid"/);
   assert.match(html, /\/js\/theme-preview\.js\?v=[0-9a-f]+/);

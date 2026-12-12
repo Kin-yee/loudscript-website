@@ -15,6 +15,8 @@ npm test
 
 `npm run build` generates `/llms.txt` from `templates/_llms.txt`. Keep the leading underscore so GitHub Pages excludes the raw template from the published site.
 
+Mac download links point straight to the DMG. The build refreshes the `href` and `data-download-version` of marked links in hand-authored HTML before generating localized guides. The landing and download templates use release tokens. When adding a page with a direct download, include its generated path in the Mac release allowlist in `fastlane/lib/release_website.rb`. Keep `/download/` available for search, verification instructions, and existing links.
+
 ## Homebrew Cask sync
 
 `LoudScript-mac/packaging/homebrew/Casks/loudscript.rb` tracks the same version

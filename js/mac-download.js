@@ -1,8 +1,10 @@
-// Keep the general outbound goal intact. Only the release link counts here.
-const dmg = document.querySelector("a[data-download-version]");
+// Keep the general outbound goal intact. Only release links count here.
 function trackDownload(event) {
   if (event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
   window.plausible?.("Mac DMG Click");
 }
-dmg?.addEventListener("click", trackDownload);
-dmg?.addEventListener("auxclick", trackDownload);
+
+for (const link of document.querySelectorAll("a[data-download-version]")) {
+  link.addEventListener("click", trackDownload);
+  link.addEventListener("auxclick", trackDownload);
+}
