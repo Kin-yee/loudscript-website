@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Turn on AI formatting, manage speech models and voices, and use the keyboard shortcuts in LoudScript for Mac.">
     <meta name="twitter:image" content="https://loudscript.app/images/mac/mac-main-window.png">
     <link rel="canonical" href="https://loudscript.app/help/">
-    <link rel="stylesheet" href="/css/styles.css?v=10117cc959">
+    <link rel="stylesheet" href="/css/styles.css?v=bc32064374">
     <link rel="icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="color-scheme" content="dark light">
@@ -36,7 +36,7 @@
           "headline": "LoudScript for Mac help",
           "description": "How to turn on AI formatting, download and remove speech models, change voices, use the keyboard shortcuts, and allow the permissions LoudScript for Mac uses.",
           "datePublished": "2026-11-15",
-          "dateModified": "2026-11-15",
+          "dateModified": "2026-12-11",
           "inLanguage": "en",
           "image": "https://loudscript.app/images/mac/help/turn-on-ai-formatting-poster.webp",
           "author": { "@id": "https://loudscript.app/#creator" },
@@ -65,7 +65,7 @@
                 <p class="seo-breadcrumb"><a href="/">LoudScript</a> / Help</p>
                 <h1>LoudScript for Mac help</h1>
                 <p class="seo-lede">How to turn on the features that start off, and where to find every setting.</p>
-                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated November 15, 2026</p>
+                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 11, 2026</p>
             </header>
 
             <nav class="seo-section" aria-labelledby="help-topics">
@@ -77,6 +77,7 @@
                     <a href="#selected-text">Read selected text</a>
                     <a href="#screen-text">Read text on screen</a>
                     <a href="#shortcuts">Keyboard shortcuts</a>
+                    <a href="#automation">Shortcuts and automation</a>
                     <a href="#all-settings">Other settings</a>
                 </div>
             </nav>
@@ -174,6 +175,40 @@
                 <p>Change them in <strong>Settings › Shortcuts</strong>.</p>
             </section>
 
+            <section class="seo-section" aria-labelledby="automation">
+                <h2 id="automation">Shortcuts and automation</h2>
+                <p>Starting in LoudScript 0.1.55, LoudScript works with Apple Shortcuts, Spotlight, the macOS Share menu, the bundled <code>loudscript</code> terminal command, and the <code>loudscript://</code> URL scheme. Every App Intent runs in the background without pulling LoudScript to the front.</p>
+
+                <h3>Apple Shortcuts recipes</h3>
+                <p>Open Apple Shortcuts and search for <strong>LoudScript</strong> to combine these built-in actions into shareable workflows:</p>
+                <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th scope="col">Workflow</th><th scope="col">How to build or trigger it</th></tr></thead><tbody>
+                    <tr><th scope="row">Read selected text</th><td>Create a Quick Action receiving <strong>Text</strong> from any app and connect it to <strong>Read Text</strong> (LoudScript), or use <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd> and Services › <strong>Read with LoudScript</strong>.</td></tr>
+                    <tr><th scope="row">Read clipboard</th><td>Run the built-in <strong>Read Clipboard</strong> App Shortcut from Shortcuts, Spotlight, or Siri (<em>"Read clipboard with LoudScript"</em>). No Accessibility permission is required.</td></tr>
+                    <tr><th scope="row">Read a Safari article or web page</th><td>Click <strong>Share › Share to LoudScript</strong> in Safari to extract and speak the article directly, or connect <strong>Get Article using Safari Reader</strong> to <strong>Read Text</strong> (LoudScript) in Shortcuts.</td></tr>
+                    <tr><th scope="row">Read a PDF file</th><td>Use <strong>Read PDF</strong> (LoudScript) with a PDF file and optional <strong>Start Page</strong> and <strong>End Page</strong> values (up to 50 consecutive pages per import).</td></tr>
+                    <tr><th scope="row">Save text as a WAV audio file</th><td>Connect any text input to <strong>Export Text to Audio</strong> (LoudScript), then pass the returned WAV file to <strong>Save File</strong> or <strong>Share</strong>.</td></tr>
+                    <tr><th scope="row">Control playback</th><td>Use <strong>Play or Pause</strong>, <strong>Stop Playback</strong>, or <strong>Control Playback</strong> from Shortcuts, Spotlight, or a Stream Deck.</td></tr>
+                </tbody></table></div>
+
+                <h3>Command-line tool</h3>
+                <p>Install the bundled <code>loudscript</code> binary from <strong>Settings › General › Automation › Install Command Line Tool</strong> (links to <code>/usr/local/bin/loudscript</code>), then run it from Terminal or shell scripts:</p>
+                <code class="seo-code">loudscript "Read this paragraph aloud"
+pbpaste | loudscript
+loudscript ~/Documents/paper.pdf
+loudscript --clipboard
+loudscript toggle</code>
+                <p>Supported file types are <code>.pdf</code>, <code>.txt</code>, <code>.md</code>, <code>.markdown</code>, and <code>.text</code>. Long piped input transfers automatically through a private local handoff file.</p>
+
+                <h3>URL scheme for Raycast, Alfred, and PopClip</h3>
+                <p>Launchers and browser scripts can trigger LoudScript directly through the <code>loudscript://</code> URL scheme without installing the CLI symlink:</p>
+                <ul>
+                    <li><code>loudscript://read?text=Hello%20world</code> reads URL-encoded text aloud.</li>
+                    <li><code>loudscript://clipboard</code> reads the current clipboard text aloud.</li>
+                    <li><code>loudscript://open?file=/Users/you/Documents/paper.pdf</code> opens a local PDF or plain-text file.</li>
+                    <li><code>loudscript://toggle</code>, <code>loudscript://pause</code>, <code>loudscript://resume</code>, and <code>loudscript://stop</code> control active playback.</li>
+                </ul>
+            </section>
+
             <section class="seo-section" aria-labelledby="all-settings">
                 <h2 id="all-settings">Where are the other settings?</h2>
                 <div class="seo-table-wrap"><table class="seo-table"><thead><tr><th scope="col">Setting</th><th scope="col">Where</th><th scope="col">Default</th></tr></thead><tbody>
@@ -187,6 +222,8 @@
                     <tr><th scope="row">Reset listening statistics</th><td>Settings › General › Reset Statistics…</td><td>Statistics are kept</td></tr>
                     <tr><th scope="row">Export audio</th><td>Export Audio button in the player bar</td><td>Not applicable</td></tr>
                     <tr><th scope="row">Import a PDF</th><td>File › Import PDF…</td><td>Not applicable</td></tr>
+                    <tr><th scope="row">Command-line tool (0.1.55+)</th><td>Settings › General › Automation</td><td>Not linked</td></tr>
+                    <tr><th scope="row">Share LoudScript (0.1.55+)</th><td>Help › Share LoudScript… or Settings › General › Share</td><td>Not applicable</td></tr>
                     <tr><th scope="row">Updates</th><td>LoudScript › Check for Updates…</td><td>Checks automatically</td></tr>
                 </tbody></table></div>
             </section>

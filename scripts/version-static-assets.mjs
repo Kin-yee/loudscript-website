@@ -4,18 +4,22 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Cloudflare caches /css and /js for hours but HTML for minutes, so a returning
-// browser can pair new markup with an old stylesheet. A content hash in each
-// reference makes every deploy fetch the files its markup was written against.
+// browser can pair new markup with an old stylesheet or an old imported ES module.
+// Content hashes on relative JS module imports and HTML asset references make
+// every deploy fetch the exact files its markup and scripts were written against.
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const assetReference = /(["'])\/?((?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?\1/g;
+const htmlAssetReference = /(["'])\/?((?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?\1/g;
+const jsImportReference = /(\bfrom\s*)(["'])\.\/([\w.-]+\.js)(?:\?v=[0-9a-f]*)?\2/g;
 const skippedDirectories = new Set([".git", "node_modules"]);
 
-async function htmlFiles(directory) {
+async function filesWithExtension(directory, extension) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nested = await Promise.all(entries.map(async (entry) => {
     const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) return skippedDirectories.has(entry.name) ? [] : htmlFiles(entryPath);
-    return entry.name.endsWith(".html") ? [entryPath] : [];
+    if (entry.isDirectory()) {
+      return skippedDirectories.has(entry.name) ? [] : filesWithExtension(entryPath, extension);
+    }
+    return entry.name.endsWith(extension) ? [entryPath] : [];
   }));
   return nested.flat();
 }
@@ -29,18 +33,48 @@ async function assetHash(assetPath) {
   return hashes.get(assetPath);
 }
 
-async function versioned(html) {
-  const references = [...html.matchAll(assetReference)];
+async function versionJsImports(source) {
+  const references = [...source.matchAll(jsImportReference)];
+  if (!references.length) return source;
+  const versions = await Promise.all(references.map(([, , , fileName]) => assetHash(`js/${fileName}`)));
+  let index = 0;
+  return source.replace(
+    jsImportReference,
+    (_, prefix, quote, fileName) => `${prefix}${quote}./${fileName}?v=${versions[index++]}${quote}`
+  );
+}
+
+async function versionHtml(html) {
+  const references = [...html.matchAll(htmlAssetReference)];
   const versions = await Promise.all(references.map(([, , assetPath]) => assetHash(assetPath)));
   let index = 0;
-  return html.replace(assetReference, (_, quote, assetPath) => `${quote}/${assetPath}?v=${versions[index++]}${quote}`);
+  return html.replace(
+    htmlAssetReference,
+    (_, quote, assetPath) => `${quote}/${assetPath}?v=${versions[index++]}${quote}`
+  );
 }
 
 const checkOnly = process.argv.includes("--check");
 const stale = [];
-for (const file of await htmlFiles(siteRoot)) {
+
+// Step 1: Version relative ES module imports inside js/*.js before hashing entry modules for HTML.
+const jsFiles = await filesWithExtension(path.join(siteRoot, "js"), ".js");
+for (const file of jsFiles) {
+  const source = await readFile(file, "utf8");
+  const updated = await versionJsImports(source);
+  if (updated === source) continue;
+  if (checkOnly) {
+    stale.push(path.relative(siteRoot, file));
+  } else {
+    await writeFile(file, updated);
+    hashes.delete(path.relative(siteRoot, file));
+  }
+}
+
+// Step 2: Version /css and /js references in all HTML files.
+for (const file of await filesWithExtension(siteRoot, ".html")) {
   const html = await readFile(file, "utf8");
-  const updated = await versioned(html);
+  const updated = await versionHtml(html);
   if (updated === html) continue;
   if (checkOnly) stale.push(path.relative(siteRoot, file));
   else await writeFile(file, updated);
