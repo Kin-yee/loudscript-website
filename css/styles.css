@@ -9,6 +9,7 @@
 
     --bg: #130F22;
     --bg-raised: #1E1933;
+    --demo-frame: #100D1E;
     --glow-violet: rgb(75 51 184 / 0.9);
     --glow-warm: rgb(237 134 52 / 0.35);
 
@@ -1247,17 +1248,17 @@ body::after {
 
 /* Workflow */
 .mac-demo {
-    max-width: 880px;
+    max-width: 960px;
     margin: 0 auto;
 }
 
 .mac-demo-media {
     position: relative;
-    aspect-ratio: 16 / 10;
-    margin: 0 0 16px;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 18px;
     border-radius: var(--radius-m);
     overflow: hidden;
-    background: var(--surface);
+    background: var(--demo-frame);
     border: 1px solid var(--hairline);
     box-shadow: var(--shadow-float);
 }
@@ -1286,44 +1287,89 @@ body::after {
     visibility: visible;
 }
 
-.mac-demo-toggle {
+.mac-demo-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgb(255 255 255 / 0.12);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.mac-demo-progress-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.mac-demo-controls {
     position: absolute;
     right: 14px;
-    bottom: 14px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+}
+
+.mac-demo-btn {
     display: grid;
     place-items: center;
     width: 40px;
     height: 40px;
     padding: 0;
     color: #FFFFFF;
-    border: 1px solid rgb(255 255 255 / 0.2);
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 999px;
     background: rgb(19 15 34 / 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     cursor: pointer;
-    transition: background-color 0.16s ease-out, border-color 0.16s ease-out;
+    transition: background-color 0.16s ease-out, border-color 0.16s ease-out, transform 0.12s ease-out;
 }
 
-.mac-demo-toggle[hidden] {
+.mac-demo-btn[hidden] {
     display: none;
 }
 
-.mac-demo-toggle:hover {
+.mac-demo-btn:hover {
     border-color: var(--accent);
     background: var(--accent);
 }
 
-.mac-demo-toggle svg {
+.mac-demo-btn:active {
+    transform: scale(0.95);
+}
+
+.mac-demo-media.is-unmuted .mac-demo-sound {
+    border-color: var(--accent-line);
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.mac-demo-media.is-unmuted .mac-demo-sound:hover {
+    background: var(--accent);
+}
+
+.mac-demo-btn svg {
     width: 16px;
     height: 16px;
     fill: currentColor;
 }
 
 .mac-demo-icon-pause,
-.mac-demo-media.is-playing .mac-demo-icon-play {
+.mac-demo-media.is-playing .mac-demo-icon-play,
+.mac-demo-icon-unmuted,
+.mac-demo-media.is-unmuted .mac-demo-icon-muted {
     display: none;
 }
 
-.mac-demo-media.is-playing .mac-demo-icon-pause {
+.mac-demo-media.is-playing .mac-demo-icon-pause,
+.mac-demo-media.is-unmuted .mac-demo-icon-unmuted {
     display: block;
 }
 
@@ -2103,6 +2149,15 @@ body::after {
 
 /* Responsive — Mobile */
 @media (max-width: 600px) {
+    /* Center the note on the whole badge row so even a hidden tooltip stays on-screen. */
+    .mac-hero-badges {
+        position: relative;
+    }
+
+    .mac-beta-badge {
+        position: static;
+    }
+
     .mac-shell {
         padding: 20px 16px 0;
     }

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Preview and import custom LoudScript for Mac themes directly in your browser. Explore light and dark palettes, waveform gradients, and one-click Mac app import.">
+    <meta name="author" content="Ho Ye Lam">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:site_name" content="LoudScript">
+    <meta property="og:title" content="LoudScript Theme Preview | Custom Themes for Mac">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://loudscript.app/theme/">
+    <meta property="og:image" content="https://loudscript.app/images/mac/mac-main-window.png">
+    <meta property="og:description" content="Preview custom LoudScript themes live in your browser and import them into LoudScript for Mac with one click.">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LoudScript Theme Preview">
+    <meta name="twitter:description" content="Preview custom LoudScript themes live and open them directly in LoudScript for Mac.">
+    <meta name="twitter:image" content="https://loudscript.app/images/mac/mac-main-window.png">
+
+    <link rel="canonical" href="https://loudscript.app/theme/">
+    <link rel="stylesheet" href="/css/styles.css?v=bc32064374">
+    <link rel="stylesheet" href="/css/theme-preview.css?v=6547028fd3">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#130F22">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5FF">
+
+    <title>LoudScript Theme Preview | Custom Themes for Mac</title>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://loudscript.app/theme/#webpage",
+          "url": "https://loudscript.app/theme/",
+          "name": "LoudScript Theme Preview",
+          "dateModified": "2026-12-11",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "LoudScript", "item": "https://loudscript.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Themes", "item": "https://loudscript.app/theme/" }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="mac-page">
+    <main class="mac-shell">
+        <header class="mac-nav">
+            <a href="/" class="mac-brand" aria-label="Go to LoudScript home page">
+                <img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScript app icon" width="44" height="44">
+                <span>LoudScript</span>
+            </a>
+            <nav class="mac-nav-links" aria-label="Page navigation">
+                <a href="/">Overview</a>
+                <a href="/download/">Download</a>
+                <a href="/changelog.html">Changelog</a>
+                <a href="/support.html">Support</a>
+            </nav>
+        </header>
+
+        <article id="theme-studio" class="theme-page">
+            <div id="theme-banner" class="theme-banner" role="alert" hidden>
+                <span class="theme-banner-icon" aria-hidden="true">!</span>
+                <span id="theme-banner-text"></span>
+            </div>
+
+            <header class="theme-hero">
+                <div class="theme-hero-meta">
+                    <p id="theme-eyebrow" class="theme-eyebrow">LoudScript Theme Gallery</p>
+                    <h1 id="theme-title">Neon Coast</h1>
+                    <p id="theme-subtitle" class="theme-hero-subtitle">Preview custom LoudScript themes live in your browser and import them into LoudScript for Mac with one click.</p>
+                </div>
+
+                <div class="theme-mode-controls">
+                    <div id="theme-mode-toggle" class="theme-mode-toggle" role="group" aria-label="Theme appearance preview">
+                        <button id="theme-mode-light" class="theme-mode-btn" type="button" aria-pressed="false">Light</button>
+                        <button id="theme-mode-dark" class="theme-mode-btn" type="button" aria-pressed="true">Dark</button>
+                    </div>
+                    <span id="theme-mode-badge" class="theme-mode-badge" hidden>Dark only</span>
+                </div>
+            </header>
+
+            <section class="theme-reader-shell" id="theme-reader-shell" aria-label="Interactive LoudScript reader preview">
+                <div class="theme-reader-chrome">
+                    <div class="theme-traffic-lights" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span id="theme-chrome-title" class="theme-chrome-title">Neon Coast — LoudScript</span>
+                    <span id="theme-chrome-pill" class="theme-chrome-pill">Dark</span>
+                </div>
+
+                <div class="theme-reader-body">
+                    <aside class="theme-sidebar" aria-label="Sample reading history">
+                        <div class="theme-sidebar-list">
+                            <p class="theme-sidebar-heading">History</p>
+                            <div class="theme-sidebar-item">
+                                <span class="theme-sidebar-item-title">Designing Calm Audio Tools</span>
+                                <span class="theme-sidebar-item-meta">Safari · 4 min left</span>
+                            </div>
+                            <div class="theme-sidebar-item is-selected">
+                                <span class="theme-sidebar-item-title">Shareable Custom Themes</span>
+                                <span class="theme-sidebar-item-meta">Reading now · 1.0×</span>
+                            </div>
+                            <div class="theme-sidebar-item">
+                                <span class="theme-sidebar-item-title">Quarterly Research Notes.pdf</span>
+                                <span class="theme-sidebar-item-meta">PDF · 12 pages</span>
+                            </div>
+                        </div>
+
+                        <div class="theme-sidebar-footer">
+                            Local voices stay on your Mac.
+                        </div>
+                        <div class="theme-sidebar-glow" aria-hidden="true"></div>
+                    </aside>
+
+                    <div class="theme-reading-pane">
+                        <div>
+                            <p id="theme-reading-copy" class="theme-reading-copy"></p>
+                            <p class="theme-reading-hint">Tip: click any sentence to move the spoken highlight, or press Play to watch the waveform.</p>
+                        </div>
+
+                        <div class="theme-player-bar">
+                            <button id="theme-play-btn" class="theme-play-btn" type="button" aria-label="Play reading preview" aria-pressed="false">
+                                <svg id="theme-play-icon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"></svg>
+                            </button>
+                            <div id="theme-waveform" class="theme-waveform" aria-hidden="true"></div>
+                            <span class="theme-player-rate">1.0×</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="theme-cta-bar" role="group" aria-label="Import or download this theme">
+                <a id="theme-open-app" href="loudscript://theme#v1.AwAKTmVvbiBDb2FzdNYkfwuPlv9PoEL_9O__-vb_5uP_4eYrEFV7Xp4FM13OhD_F3Tm4_mR3_5NH_0-gAOX_3Tm4ZhcGKBkKLB8KNioSR_js_7eg1AUzXc6EP8XdObj-ZHf_k0c" class="mac-btn mac-btn-primary">Open in LoudScript</a>
+                <a href="/download/" class="theme-btn-secondary">Download LoudScript for Mac (Free)</a>
+                <button id="theme-download-json" type="button" class="theme-btn-secondary">Download .loudscript-theme.json</button>
+                <button id="theme-copy-link" type="button" class="theme-btn-secondary"><span>Copy Share Link</span></button>
+            </div>
+
+            <section class="theme-details-card" aria-labelledby="palette-heading">
+                <div class="theme-section-header">
+                    <h2 id="palette-heading">Color Palette</h2>
+                    <span id="theme-contrast-pill" class="theme-contrast-pill"></span>
+                </div>
+
+                <div id="theme-gradient-row" class="theme-gradient-row" hidden>
+                    <span class="theme-gradient-label">Accent gradient</span>
+                    <div id="theme-gradient-bar" class="theme-gradient-bar"></div>
+                    <div id="theme-gradient-stops" class="theme-gradient-stops"></div>
+                </div>
+
+                <div id="theme-swatch-grid" class="theme-swatch-grid"></div>
+            </section>
+
+            <section class="theme-gallery-section" aria-labelledby="gallery-heading">
+                <h2 id="gallery-heading">Built-in LoudScript Themes</h2>
+                <p class="theme-gallery-lede">Click any built-in theme to preview its colours live, copy its share link, or download its JSON file. In LoudScript for Mac, open Settings › Appearance to duplicate, customize, and share your own.</p>
+                <div id="theme-gallery-grid" class="theme-gallery-grid"></div>
+            </section>
+        </article>
+    </main>
+
+    <footer class="mac-footer">
+        <nav class="mac-footer-links" aria-label="Footer navigation">
+            <a href="/">LoudScript for Mac</a>
+            <a href="/download/">Download</a>
+            <a href="/theme/">Themes</a>
+            <a href="/changelog.html">Changelog</a>
+            <a href="/support.html">Support</a>
+            <a href="/privacy.html">Privacy</a>
+        </nav>
+        <p class="mac-footer-credit">Made by <a href="https://hoyelam.com/" rel="author">Hoye Lam</a> · ©2026 Kin-Yee</p>
+    </footer>
+
+    <script type="module" src="/js/theme-preview.js?v=90c315d08c"></script>
+</body>
+</html>

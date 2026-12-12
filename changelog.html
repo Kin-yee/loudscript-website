@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://loudscript.app/android-chrome-512x512.png">
 
     <link rel="canonical" href="https://loudscript.app/changelog.html">
-    <link rel="stylesheet" href="/css/styles.css?v=a016bc0a08">
+    <link rel="stylesheet" href="/css/styles.css?v=bc32064374">
     <script defer src="/js/changelog.js?v=00167015f3"></script>
     <link rel="icon" href="/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -53,19 +53,122 @@
                 <h1>Changelog</h1>
                 <p class="changelog-intro">New features, improvements, and fixes in every public release.</p>
                 <!-- PUBLIC_RELEASE_COUNT_START -->
-                <p class="changelog-release-count"><strong>51 releases</strong> in 2026 so far.</p>
+                <p class="changelog-release-count"><strong>55 releases</strong> in 2026 so far.</p>
                 <!-- PUBLIC_RELEASE_COUNT_END -->
             </header>
 
             <section class="release-list" aria-label="LoudScript for Mac releases">
             <!-- PUBLIC_RELEASES_START -->
-                <details class="release-entry" id="version-0-1-50" open>
+                <details class="release-entry" id="version-0-1-54" open>
+                    <summary class="release-summary">
+                        <h2 class="release-header">
+                            <span class="release-heading">
+                                <span class="release-version-row">
+                                    <span class="release-version">Version 0.1.54</span>
+                                    <span class="release-latest">Latest</span>
+                                </span>
+                                <time datetime="2026-12-10">10 December 2026</time>
+                            </span>
+                            <span class="release-disclosure" aria-hidden="true">
+                                <span class="release-disclosure-collapsed">Show notes</span>
+                                <span class="release-disclosure-expanded">Hide notes</span>
+                            </span>
+                        </h2>
+                    </summary>
+                    <div class="release-content">
+                        <ul class="release-notes">
+                            <li>The history sidebar stays responsive while LoudScript reads, even with a long history.</li>
+                            <li>Previewing a voice during setup no longer freezes LoudScript when your speakers or headphones are slow to respond.</li>
+                            <li>On macOS 27, reading text from a screenshot or a scanned PDF now recovers from a text recognition error instead of failing.</li>
+                            <li>Performance improvements.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="release-entry" id="version-0-1-53" open>
+                    <summary class="release-summary">
+                        <h2 class="release-header">
+                            <span class="release-heading">
+                                <span class="release-version-row">
+                                    <span class="release-version">Version 0.1.53</span>
+                                </span>
+                                <time datetime="2026-12-06">6 December 2026</time>
+                            </span>
+                            <span class="release-disclosure" aria-hidden="true">
+                                <span class="release-disclosure-collapsed">Show notes</span>
+                                <span class="release-disclosure-expanded">Hide notes</span>
+                            </span>
+                        </h2>
+                    </summary>
+                    <div class="release-content">
+                        <ul class="release-notes">
+                            <li>Undo no longer quits LoudScript after you start a new read or open a different read.</li>
+                            <li>Reads with Kokoro now recover from a brief speech model error and keep playing, instead of switching to an Apple voice.</li>
+                            <li>A very long English word with no spaces no longer stops a read with Kokoro.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="release-entry" id="version-0-1-52" open>
+                    <summary class="release-summary">
+                        <h2 class="release-header">
+                            <span class="release-heading">
+                                <span class="release-version-row">
+                                    <span class="release-version">Version 0.1.52</span>
+                                </span>
+                                <time datetime="2026-12-04">4 December 2026</time>
+                            </span>
+                            <span class="release-disclosure" aria-hidden="true">
+                                <span class="release-disclosure-collapsed">Show notes</span>
+                                <span class="release-disclosure-expanded">Hide notes</span>
+                            </span>
+                        </h2>
+                    </summary>
+                    <div class="release-content">
+                        <ul class="release-notes">
+                            <li>LoudScript now has themes. Choose Classic, Neon Coast, Paper, Solarized, Nord, or Dracula in Settings under Appearance.</li>
+                            <li>A theme colors the main window, Settings, and the speaking overlay. Each one has a light and a dark version, except Dracula, which is always dark.</li>
+                            <li>Neon Coast and Dracula use a color gradient as their accent.</li>
+                            <li>You can make your own theme. Duplicate any theme, then change its colors and accent gradient.</li>
+                            <li>The theme editor tells you when text or the play button would be hard to read.</li>
+                            <li>Export a theme to a file to keep or share it, and import a theme from a file.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="release-entry" id="version-0-1-51">
+                    <summary class="release-summary">
+                        <h2 class="release-header">
+                            <span class="release-heading">
+                                <span class="release-version-row">
+                                    <span class="release-version">Version 0.1.51</span>
+                                </span>
+                                <time datetime="2026-12-01">1 December 2026</time>
+                            </span>
+                            <span class="release-disclosure" aria-hidden="true">
+                                <span class="release-disclosure-collapsed">Show notes</span>
+                                <span class="release-disclosure-expanded">Hide notes</span>
+                            </span>
+                        </h2>
+                    </summary>
+                    <div class="release-content">
+                        <ul class="release-notes">
+                            <li>LoudScript now shows an icon in the menu bar while it runs. Its menu opens LoudScript, reads your selection, and pauses or stops the reading.</li>
+                            <li>A new Show in Dock setting lets you hide the Dock icon and keep LoudScript in the menu bar only. The Dock icon returns while a LoudScript window is open.</li>
+                            <li>You can hide the menu bar icon instead, in Settings under General. LoudScript always shows in the Dock or in the menu bar.</li>
+                            <li>Setup now offers Open at login, switched on, so your Read shortcut works after you restart your Mac.</li>
+                            <li>When LoudScript opens at login, it stays in the background and opens no window.</li>
+                            <li>Setup now recommends a voice that speaks your Mac&#39;s language, and sets that language for the voice it downloads.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="release-entry" id="version-0-1-50">
                     <summary class="release-summary">
                         <h2 class="release-header">
                             <span class="release-heading">
                                 <span class="release-version-row">
                                     <span class="release-version">Version 0.1.50</span>
-                                    <span class="release-latest">Latest</span>
                                 </span>
                                 <time datetime="2026-11-30">30 November 2026</time>
                             </span>
@@ -85,7 +188,7 @@
                     </div>
                 </details>
 
-                <details class="release-entry" id="version-0-1-49" open>
+                <details class="release-entry" id="version-0-1-49">
                     <summary class="release-summary">
                         <h2 class="release-header">
                             <span class="release-heading">
@@ -114,7 +217,7 @@
                     </div>
                 </details>
 
-                <details class="release-entry" id="version-0-1-48" open>
+                <details class="release-entry" id="version-0-1-48">
                     <summary class="release-summary">
                         <h2 class="release-header">
                             <span class="release-heading">
@@ -801,7 +904,7 @@
                     </summary>
                     <div class="release-content">
                         <ul class="release-notes">
-                            <li>Added an in-app language picker with the option to follow your Mac’s language.</li>
+                            <li>Added an in-app language picker with the option to follow your Mac&#39;s language.</li>
                             <li>Added complete translations for Traditional Chinese, Simplified Chinese, Spanish, German, French, and Dutch.</li>
                         </ul>
                     </div>

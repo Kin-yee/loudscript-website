@@ -22,7 +22,7 @@ async function fixture(t, html) {
   const dir = await mkdtemp(path.join(os.tmpdir(), "sitemap-lastmod-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(path.join(dir, "scripts"));
-  for (const file of ["build-sitemap.mjs", "site-metadata.mjs"]) {
+  for (const file of ["build-sitemap.mjs", "locales.mjs", "site-metadata.mjs"]) {
     await copyFile(path.join(root, "scripts", file), path.join(dir, "scripts", file));
   }
   await mkdir(path.join(dir, "data"));

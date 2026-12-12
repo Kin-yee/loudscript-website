@@ -4,7 +4,8 @@
 
 ## Official pages
 
-- [LoudScript homepage](https://loudscript.app/): Product overview and Mac download.
+- [LoudScript homepage](https://loudscript.app/): Product overview, voice samples and Mac download.
+- [macOS text to speech](https://loudscript.app/macos-text-to-speech/): Set up Speak Selection, compare the built-in shortcut with LoudScript and listen to the same sentence in two offline voices.
 - [Download LoudScript for Mac](https://loudscript.app/download/): Current version, notarized DMG, requirements, file size, and SHA-256 checksum.
 - [Choose a text-to-speech app for Mac](https://loudscript.app/best-text-to-speech-app-for-mac/): Disclosed, dated comparison of eight Mac text-to-speech apps, including macOS Read & Speak, LoudScript, Speechify, NaturalReader, ElevenReader, Voice Dream Reader, Aloud and Sandbook.
 - [Free Speechify alternative for Mac](https://loudscript.app/speechify-alternative-mac/): Disclosed comparison of Speechify and LoudScript on Mac by price, offline use, selected text, PDFs and audio export.
@@ -16,7 +17,7 @@
 - [Offline text-to-speech engines](https://loudscript.app/offline-text-to-speech-mac/): Apple, Supertonic, Kokoro, PocketTTS, and Phonon comparison.
 - [Kokoro TTS on Mac without Python](https://loudscript.app/kokoro-tts-mac/): Kokoro as an in-app download, requirements, languages, and a comparison with PocketTTS, Supertonic, and Phonon.
 - [Save text to speech as an audio file on Mac](https://loudscript.app/text-to-audio-file-mac/): The macOS say command and LoudScript's WAV export, with formats, filenames, and supported voices.
-- [LoudScript for Mac help](https://loudscript.app/help/): Step-by-step help with screenshots for turning on AI formatting, downloading and removing speech models, changing voices, the keyboard shortcuts, and allowing permissions.
+- [LoudScript for Mac help](https://loudscript.app/help/): Step-by-step help with screenshots for turning on AI formatting, downloading and removing speech models, changing voices, the keyboard shortcuts, Shortcuts and CLI automation, and allowing permissions.
 - [Support](https://loudscript.app/support.html): Contact and troubleshooting links.
 - [Changelog](https://loudscript.app/changelog.html): Current and previous LoudScript for Mac releases.
 - [Privacy policy](https://loudscript.app/privacy.html): Local storage, analytics, OCR, and optional AI processing.
@@ -32,12 +33,13 @@
 - [Japanese](https://loudscript.app/ja/)
 - [Dutch](https://loudscript.app/nl/)
 
-Each language version links to localized editions of the three Mac text-to-speech guides.
+Each language version links to localized editions of five Mac text-to-speech guides.
 
 ## Product facts
 
 - The current Mac release is LoudScript {{version}} (build {{build}}), released {{releasedDisplayUS}}.
 - LoudScript for Mac is free and requires macOS 15.6 or later.
+- The Mac app is in beta. Its menu bar icon can start, pause or stop reading.
 - Selected text can be read from the macOS Services menu or with Option-Command-R after the required permission is enabled.
 - Screenshot OCR uses a temporary screen capture and built-in macOS text recognition.
 - PDF imports support page-range selection and synchronized highlighting in the original document and extracted text.
