@@ -4,6 +4,7 @@
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
     <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+    <script defer src="/js/copy-command.js?v=12962909d9"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <script defer src="/js/home-demo.js?v=1a8f17efaf"></script>
     <script defer src="/js/overture.js?v=608d3a91c3"></script>
@@ -46,7 +47,7 @@
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/">
     <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/styles.css?v=bc32064374">
+    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -224,7 +225,27 @@
                     查看 iOS/iPadOS 版
                 </a>
             </div>
-            <p class="mac-note">已通过 Apple 公证。需要 macOS 15.6 或更高版本。</p>
+            <details class="mac-curl">
+                <summary>
+                    <span class="mac-note">已公证的 DMG · macOS 15.6 或更高版本</span>
+                    <span class="mac-curl-toggle">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
+                        <span>使用 curl 下载</span>
+                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </span>
+                </summary>
+                <div class="mac-command">
+                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
+                    <button type="button" hidden aria-label="复制命令" title="复制命令"
+                        data-copied="命令已复制" data-manual="请选择并复制命令">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
+                    </button>
+                </div>
+                <div class="mac-curl-note">
+                    <span role="status"></span>
+                    <span>在“终端”中运行此命令，然后打开 DMG 文件，将 LoudScript 拖到“应用程序”文件夹。</span>
+                </div>
+            </details>
 
             <div class="ov-player" data-state="idle">
                 <button type="button" class="ov-keys" data-label-play="播放示例" data-label-stop="停止示例" aria-label="播放示例">

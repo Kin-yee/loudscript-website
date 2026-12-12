@@ -392,6 +392,11 @@ for (const spec of localeSpecs) {
     `${spec.output}: invalid app schema`
   );
   assert(app.releaseNotes.endsWith(latestMacRelease.changelogAnchor), `${spec.output}: release notes anchor is stale`);
+  const curlBlock = html.match(/<details class="mac-curl">([\s\S]*?)<\/details>/)?.[1];
+  assert(curlBlock?.includes(`<span>${messages["curl.title"]}</span>`), `${spec.output}: missing localized curl download`);
+  const command = curlBlock?.match(/<code\b[^>]*>(.*?)<\/code>/)?.[1].replace(/<[^>]+>/g, "");
+  assert(command === "curl -fLO https://loudscript.app/LoudScript.dmg", `${spec.output}: stale curl command`);
+  assert(curlBlock?.includes(`aria-label="${messages["curl.copy"]}"`), `${spec.output}: missing copy button label`);
   assert(
     new RegExp(`\\bid=["']${escapeRegExp(new URL(app.releaseNotes).hash.slice(1))}["']`).test(changelog),
     `${spec.output}: release notes anchor does not resolve`
