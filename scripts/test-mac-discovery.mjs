@@ -51,7 +51,7 @@ test("the curl copy button uses the displayed command and handles unavailable or
   });
   assert.equal(button.hidden, false);
   await button.click();
-  assert.equal(copied, `curl -fLO '${latestMacRelease.downloadUrl}'`);
+  assert.equal(copied, "curl -fLO https://loudscript.app/LoudScript.dmg");
   assert.equal(feedback.textContent, button.dataset.copied);
   reset();
   assert.equal(feedback.textContent, "");

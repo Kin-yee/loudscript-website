@@ -395,7 +395,7 @@ for (const spec of localeSpecs) {
   const curlBlock = html.match(/<details class="mac-curl">([\s\S]*?)<\/details>/)?.[1];
   assert(curlBlock?.includes(`<span>${messages["curl.title"]}</span>`), `${spec.output}: missing localized curl download`);
   const command = curlBlock?.match(/<code\b[^>]*>(.*?)<\/code>/)?.[1].replace(/<[^>]+>/g, "");
-  assert(command === `curl -fLO '${latestMacRelease.downloadUrl}'`, `${spec.output}: stale curl command`);
+  assert(command === "curl -fLO https://loudscript.app/LoudScript.dmg", `${spec.output}: stale curl command`);
   assert(curlBlock?.includes(`aria-label="${messages["curl.copy"]}"`), `${spec.output}: missing copy button label`);
   assert(
     new RegExp(`\\bid=["']${escapeRegExp(new URL(app.releaseNotes).hash.slice(1))}["']`).test(changelog),
