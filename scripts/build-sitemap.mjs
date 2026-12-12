@@ -52,7 +52,7 @@ const staticPages = [
   { route: "loudscript-mac-vs-ios/", lastModified: "2026-08-20" },
   { route: "macos-text-to-speech/", lastModified: "2026-12-12" },
   { route: "kokoro-tts-mac/", lastModified: "2026-12-12" },
-  { route: "text-to-audio-file-mac/", lastModified: "2026-11-14" },
+  { route: "text-to-audio-file-mac/", lastModified: "2026-11-30" },
   { route: "privacy.html", lastModified: "2026-05-21" },
   { route: "tos.html", lastModified: "2026-05-21" },
   { route: "help/", lastModified: "2026-12-11" },
