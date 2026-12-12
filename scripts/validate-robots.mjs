@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { localizedLocales } from "./locales.mjs";
 
 // Pass --url https://loudscript.app/robots.txt to check the file crawlers are actually served.
 const urlFlag = process.argv.indexOf("--url");
@@ -52,7 +53,7 @@ const searchAndAssistants = ["Googlebot", "Bingbot", "Applebot", "Baiduspider", 
 const trainingOnly = ["GPTBot", "ClaudeBot", "CCBot", "Applebot-Extended", "Bytespider", "Amazonbot",
   "meta-externalagent"];
 const publicPaths = ["/", "/download/", "/llms.txt", "/sitemap.xml",
-  ...["zh-hant", "zh-hans", "de", "es", "fr", "ja", "nl"].map((locale) => `/${locale}/`)];
+  ...localizedLocales.map((locale) => locale.href)];
 
 for (const agent of searchAndAssistants) {
   for (const url of publicPaths) assert(canFetch(agent, url), `${agent} must be allowed to fetch ${url}`);

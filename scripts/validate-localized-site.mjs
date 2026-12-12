@@ -1,92 +1,22 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guideSourcePattern, localizedGuideText } from "./build-localized-guides.mjs";
+import { hreflangAlternates, locales as localeSpecs, localizedLocales } from "./locales.mjs";
 import { guideLastModified, latestMacRelease, siteLastModified } from "./site-metadata.mjs";
 import { releasePages, renderReleasePage, releasedDisplayUS } from "./release-pages.mjs";
+import {
+  changelogAnchor,
+  formatFileSizeDisplay,
+  formatReleaseDate,
+  isValidBuild,
+  isValidHttpsDmgUrl,
+  isValidIsoDate,
+  isValidSemver,
+  isValidSha256
+} from "./release-validation.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const localeSpecs = [
-  {
-    id: "en",
-    lang: "en",
-    canonical: "https://loudscript.app/",
-    output: "index.html",
-    prefix: "",
-    ogLocale: "en_US",
-    primaryKeyword: "text-to-speech"
-  },
-  {
-    id: "zh-Hant",
-    lang: "zh-Hant",
-    canonical: "https://loudscript.app/zh-hant/",
-    output: "zh-hant/index.html",
-    prefix: "zh-hant/",
-    ogLocale: "zh_TW",
-    primaryKeyword: "文字轉語音",
-    openingKeyword: "文字轉語音"
-  },
-  {
-    id: "zh-Hans",
-    lang: "zh-Hans",
-    canonical: "https://loudscript.app/zh-hans/",
-    output: "zh-hans/index.html",
-    prefix: "zh-hans/",
-    ogLocale: "zh_CN",
-    primaryKeyword: "文本转语音",
-    openingKeyword: "文本转语音"
-  },
-  {
-    id: "de",
-    lang: "de",
-    canonical: "https://loudscript.app/de/",
-    output: "de/index.html",
-    prefix: "de/",
-    ogLocale: "de_DE",
-    primaryKeyword: "Text auf dem Mac vorlesen",
-    openingKeyword: "vorlesen"
-  },
-  {
-    id: "es",
-    lang: "es",
-    canonical: "https://loudscript.app/es/",
-    output: "es/index.html",
-    prefix: "es/",
-    ogLocale: "es_ES",
-    primaryKeyword: "texto a voz para Mac",
-    openingKeyword: "texto a voz"
-  },
-  {
-    id: "fr",
-    lang: "fr",
-    canonical: "https://loudscript.app/fr/",
-    output: "fr/index.html",
-    prefix: "fr/",
-    ogLocale: "fr_FR",
-    primaryKeyword: "synthèse vocale pour Mac",
-    openingKeyword: "synthèse vocale"
-  },
-  {
-    id: "ja",
-    lang: "ja",
-    canonical: "https://loudscript.app/ja/",
-    output: "ja/index.html",
-    prefix: "ja/",
-    ogLocale: "ja_JP",
-    primaryKeyword: "テキスト読み上げ",
-    openingKeyword: "テキスト読み上げ"
-  },
-  {
-    id: "nl",
-    lang: "nl",
-    canonical: "https://loudscript.app/nl/",
-    output: "nl/index.html",
-    prefix: "nl/",
-    ogLocale: "nl_NL",
-    primaryKeyword: "tekst-naar-spraak voor Mac",
-    openingKeyword: "tekst-naar-spraak"
-  }
-];
 const guideRoutes = [
   { route: "read-selected-text-aloud-mac", schemaType: "HowTo", keywords: { en: "selected text", "zh-Hant": "朗讀", "zh-Hans": "朗读", de: "ausgewählten Text", es: "texto seleccionado", fr: "texte sélectionné", ja: "選択したテキスト", nl: "geselecteerde tekst" } },
   { route: "screenshot-ocr-text-to-speech-mac", schemaType: "HowTo", keywords: { en: "OCR", "zh-Hant": "OCR", "zh-Hans": "OCR", de: "OCR", es: "OCR", fr: "OCR", ja: "OCR", nl: "OCR" } },
@@ -105,6 +35,82 @@ const firstPartySeoPages = [
 ];
 const voiceSamples = JSON.parse(await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8"));
 const allOgLocales = localeSpecs.map(({ ogLocale }) => ogLocale);
+const englishOnlyLandingPages = ["/changelog.html", "/support.html", "/tos.html", "/privacy.html"];
+const englishOnlyGuideTargets = [
+  "/speechify-alternative-mac/",
+  "/elevenreader-mac/",
+  "/kokoro-tts-mac/",
+  "/text-to-audio-file-mac/",
+  "/loudscript-mac-vs-ios/",
+  "/support.html",
+  "/privacy.html"
+];
+// Brand/engine names and literal unlocalized commands that must remain intact in translations.
+// Regional Apple hardware phrasing (e.g. "Apple silicon" -> "Apple 晶片" / "Apple-Chip" / "Chip de Apple")
+// still preserves the "Apple" token.
+const protectedTokens = [
+  "LoudScript",
+  "macOS",
+  "Apple",
+  "Supertonic",
+  "Kokoro",
+  "PocketTTS",
+  "Phonon",
+  "Read with LoudScript"
+];
+// Narrowly scoped, native-reviewed exceptions where idiomatic target phrasing omits a brand/OS token.
+const landingTokenExceptions = new Set([
+  // CJK social preview cards say "Mac" instead of "macOS" for brevity.
+  "ja|meta.socialDescription|macOS",
+  "zh-Hans|meta.socialDescription|macOS",
+  "zh-Hant|meta.socialDescription|macOS",
+  // Japanese FAQ items naturally omit the repeated subject under the LoudScript FAQ heading.
+  "ja|faq.ocr.question|LoudScript",
+  "ja|faq.pdf.question|LoudScript",
+  "ja|faq.pdf.answer|LoudScript",
+  "ja|faq.export.question|LoudScript",
+  "ja|faq.export.answer|LoudScript"
+]);
+const guideTokenExceptions = new Set([
+  // Meta descriptions stay within the 120-170 character SEO budget while the title names LoudScript.
+  "de:read-pdf-aloud-mac:metaDescription|LoudScript",
+  "fr:screenshot-ocr-text-to-speech-mac:metaDescription|LoudScript"
+]);
+
+function isCanonicalBcp47(id) {
+  try {
+    const canonical = Intl.getCanonicalLocales(id);
+    return canonical.length === 1 && canonical[0] === id;
+  } catch {
+    return false;
+  }
+}
+
+function validateReleaseRecordSchema() {
+  assert(isValidIsoDate(siteLastModified), `data/latest-mac-release.json: invalid siteLastModified ${JSON.stringify(siteLastModified)}`);
+  assert(latestMacRelease && typeof latestMacRelease === "object", "data/latest-mac-release.json: missing latestMacRelease object");
+  assert(isValidSemver(latestMacRelease.version),
+    `data/latest-mac-release.json: invalid SemVer version ${JSON.stringify(latestMacRelease.version)}`);
+  assert(isValidBuild(latestMacRelease.build),
+    `data/latest-mac-release.json: invalid build ${JSON.stringify(latestMacRelease.build)}`);
+  assert(isValidIsoDate(latestMacRelease.released),
+    `data/latest-mac-release.json: invalid ISO released date ${JSON.stringify(latestMacRelease.released)}`);
+  const expectedReleasedDisplay = formatReleaseDate(latestMacRelease.released);
+  assert(latestMacRelease.releasedDisplay === expectedReleasedDisplay,
+    `data/latest-mac-release.json: releasedDisplay ${JSON.stringify(latestMacRelease.releasedDisplay)} does not match ${JSON.stringify(expectedReleasedDisplay)}`);
+  assert(typeof latestMacRelease.fileSizeBytes === "number" && Number.isSafeInteger(latestMacRelease.fileSizeBytes) && latestMacRelease.fileSizeBytes > 0,
+    `data/latest-mac-release.json: invalid fileSizeBytes ${JSON.stringify(latestMacRelease.fileSizeBytes)}`);
+  const expectedFileSizeDisplay = formatFileSizeDisplay(latestMacRelease.fileSizeBytes);
+  assert(latestMacRelease.fileSizeDisplay === expectedFileSizeDisplay,
+    `data/latest-mac-release.json: fileSizeDisplay ${JSON.stringify(latestMacRelease.fileSizeDisplay)} does not match ${JSON.stringify(expectedFileSizeDisplay)}`);
+  assert(isValidSha256(latestMacRelease.sha256),
+    `data/latest-mac-release.json: invalid 64-hex sha256 ${JSON.stringify(latestMacRelease.sha256)}`);
+  const expectedAnchor = changelogAnchor(latestMacRelease.version);
+  assert(latestMacRelease.changelogAnchor === expectedAnchor,
+    `data/latest-mac-release.json: changelogAnchor ${JSON.stringify(latestMacRelease.changelogAnchor)} does not match ${JSON.stringify(expectedAnchor)}`);
+  assert(isValidHttpsDmgUrl(latestMacRelease.downloadUrl),
+    `data/latest-mac-release.json: invalid HTTPS DMG downloadUrl ${JSON.stringify(latestMacRelease.downloadUrl)}`);
+}
 
 function assert(condition, message) {
   if (!condition) {
@@ -147,6 +153,7 @@ const english = JSON.parse(await readFile(path.join(siteRoot, "locales", "en.jso
 const englishKeys = Object.keys(english).sort();
 const localizedTitles = new Set();
 const localizedDescriptions = new Set();
+validateReleaseRecordSchema();
 const changelog = await readFile(path.join(siteRoot, "changelog.html"), "utf8");
 const releaseNotesUrl = `https://loudscript.app/changelog.html${latestMacRelease.changelogAnchor}`;
 const releaseNotesId = latestMacRelease.changelogAnchor.slice(1);
@@ -188,6 +195,18 @@ for (const page of releasePages) {
     `${page.output}: stale generated release facts or content`);
 }
 
+const registeredLocaleIds = new Set(localeSpecs.map((spec) => spec.id));
+for (const spec of localeSpecs) {
+  assert(isCanonicalBcp47(spec.id), `scripts/locales.mjs: locale id "${spec.id}" is not a canonical BCP 47 tag`);
+}
+for (const entry of await readdir(path.join(siteRoot, "locales"))) {
+  if (!entry.endsWith(".json") || entry.startsWith("guides-")) continue;
+  const id = entry.slice(0, -".json".length);
+  assert(isCanonicalBcp47(id), `locales/${entry}: "${id}" is not a canonical BCP 47 locale ID`);
+  assert(registeredLocaleIds.has(id), `locales/${entry}: locale "${id}" is not registered in scripts/locales.mjs`);
+}
+
+const usedLandingExceptions = new Set();
 for (const spec of localeSpecs) {
   const messages = JSON.parse(
     await readFile(path.join(siteRoot, "locales", `${spec.id}.json`), "utf8")
@@ -198,7 +217,64 @@ for (const spec of localeSpecs) {
   );
   for (const [key, value] of Object.entries(messages)) {
     assert(typeof value === "string" && value.trim(), `${spec.id}: empty translation for ${key}`);
+    if (spec.id !== "en") {
+      const source = english[key];
+      for (const token of protectedTokens) {
+        if (!source.includes(token) || value.includes(token)) continue;
+        const exceptionKey = `${spec.id}|${key}|${token}`;
+        assert(
+          landingTokenExceptions.has(exceptionKey),
+          `locales/${spec.id}.json [${key}]: protected token "${token}" missing from translation`
+        );
+        usedLandingExceptions.add(exceptionKey);
+      }
+    }
   }
+}
+for (const exceptionKey of landingTokenExceptions) {
+  assert(usedLandingExceptions.has(exceptionKey), `Stale landing protected-token exception: ${exceptionKey}`);
+}
+
+const englishGuides = new Map();
+const guideFieldRefsBySource = new Map();
+for (const guide of guideRoutes) {
+  const html = await readFile(path.join(siteRoot, guide.route, "index.html"), "utf8");
+  englishGuides.set(guide.route, html);
+  const fields = {
+    title: html.match(/<title>([^<]+)<\/title>/)?.[1],
+    metaDescription: html.match(/<meta name="description" content="([^"]+)">/)?.[1],
+    ogDescription: html.match(/<meta property="og:description" content="([^"]+)">/)?.[1],
+    twitterDescription: html.match(/<meta name="twitter:description" content="([^"]+)">/)?.[1],
+    h1: html.match(/<h1>([^<]+)<\/h1>/)?.[1]
+  };
+  for (const [field, value] of Object.entries(fields)) {
+    if (!value) continue;
+    const refs = guideFieldRefsBySource.get(value) ?? [];
+    refs.push(`${guide.route}:${field}`);
+    guideFieldRefsBySource.set(value, refs);
+  }
+}
+
+const usedGuideExceptions = new Set();
+for (const locale of localizedLocales) {
+  const translations = localizedGuideText[locale.id];
+  for (const [source, target] of Object.entries(translations)) {
+    for (const token of protectedTokens) {
+      if (!source.includes(token) || target.includes(token)) continue;
+      const fieldRefs = guideFieldRefsBySource.get(source) ?? [];
+      const matchedKeys = fieldRefs
+        .map((fieldRef) => `${locale.id}:${fieldRef}|${token}`)
+        .filter((key) => guideTokenExceptions.has(key));
+      assert(
+        fieldRefs.length > 0 && matchedKeys.length === fieldRefs.length,
+        `Guide translations (${locale.id}): protected token "${token}" missing for ${fieldRefs.length ? fieldRefs.join(", ") : JSON.stringify(source)}`
+      );
+      for (const key of matchedKeys) usedGuideExceptions.add(key);
+    }
+  }
+}
+for (const exceptionKey of guideTokenExceptions) {
+  assert(usedGuideExceptions.has(exceptionKey), `Stale guide protected-token exception: ${exceptionKey}`);
 }
 
 const generatedMessageKeys = new Set([
@@ -269,21 +345,23 @@ for (const spec of localeSpecs) {
     assert(html.includes(`href="/${spec.prefix}${guide.route}/" hreflang="${spec.lang}"`), `${spec.output}: guide link to ${guide.route} is not localized`);
     if (spec.prefix) assert(!html.includes(`href="/${guide.route}/"`), `${spec.output}: links to the English ${guide.route} instead of the localized guide`);
   }
+  if (spec.id === "en") {
+    assert(!html.includes('class="mac-link-language"'), `${spec.output}: English landing page should not show EN fallback badges`);
+  } else {
+    for (const target of englishOnlyLandingPages) {
+      const anchors = [...html.matchAll(new RegExp(`<a\\b[^>]*href="${escapeRegExp(target)}"[^>]*>[\\s\\S]*?<\\/a>`, "g"))].map(([match]) => match);
+      assert(anchors.length > 0, `${spec.output}: expected at least one link to ${target}`);
+      for (const anchor of anchors) {
+        assert(/\bhreflang="en"/.test(anchor), `${spec.output}: link to ${target} lacks hreflang="en"`);
+        assert(/<small class="mac-link-language"[^>]*>EN<\/small>/.test(anchor), `${spec.output}: link to ${target} lacks the EN fallback marker`);
+      }
+    }
+  }
   const languageMenu = html.match(/<nav class="mac-language-menu"[\s\S]*?<\/nav>/)?.[0];
   assert(languageMenu && (languageMenu.match(/<details>/g) || []).length === 1, `${spec.output}: language disclosure is missing`);
   assert((languageMenu.match(/hreflang=/g) || []).length === localeSpecs.length, `${spec.output}: language menu options are incomplete`);
 
-  const alternates = [
-    ['en', 'https://loudscript.app/'],
-    ['zh-Hant', 'https://loudscript.app/zh-hant/'],
-    ['zh-Hans', 'https://loudscript.app/zh-hans/'],
-    ['de', 'https://loudscript.app/de/'],
-    ['es', 'https://loudscript.app/es/'],
-    ['fr', 'https://loudscript.app/fr/'],
-    ['ja', 'https://loudscript.app/ja/'],
-    ['nl', 'https://loudscript.app/nl/'],
-    ['x-default', 'https://loudscript.app/']
-  ];
+  const alternates = hreflangAlternates();
   for (const [lang, href] of alternates) {
     assert(
       html.includes(`<link rel="alternate" hreflang="${lang}" href="${href}">`),
@@ -407,20 +485,11 @@ for (const page of firstPartySeoPages) {
 
 const guideTitles = new Set();
 const guideDescriptions = new Set();
+let checkedEnglishOnlyGuideLinks = 0;
 for (const guide of guideRoutes) {
-  const alternates = [
-    ["en", `https://loudscript.app/${guide.route}/`],
-    ["zh-Hant", `https://loudscript.app/zh-hant/${guide.route}/`],
-    ["zh-Hans", `https://loudscript.app/zh-hans/${guide.route}/`],
-    ["de", `https://loudscript.app/de/${guide.route}/`],
-    ["es", `https://loudscript.app/es/${guide.route}/`],
-    ["fr", `https://loudscript.app/fr/${guide.route}/`],
-    ["ja", `https://loudscript.app/ja/${guide.route}/`],
-    ["nl", `https://loudscript.app/nl/${guide.route}/`],
-    ["x-default", `https://loudscript.app/${guide.route}/`]
-  ];
+  const alternates = hreflangAlternates(guide.route);
 
-  const englishGuide = await readFile(path.join(siteRoot, guide.route, "index.html"), "utf8");
+  const englishGuide = englishGuides.get(guide.route);
   for (const locale of localeSpecs) {
     const prefix = locale.prefix;
     const output = `${prefix}${guide.route}/index.html`;
@@ -526,6 +595,12 @@ for (const guide of guideRoutes) {
         }
         assert(!new RegExp(`href="/${related.route}/"(?! lang="en")`).test(html), `${output}: links to the English ${related.route} instead of the localized guide`);
       }
+      for (const target of englishOnlyGuideTargets) {
+        for (const [tag] of html.matchAll(new RegExp(`<a\\b[^>]*href="${escapeRegExp(target)}"[^>]*>`, "g"))) {
+          checkedEnglishOnlyGuideLinks++;
+          assert(/\bhreflang="en"/.test(tag), `${output}: link to English-only page ${target} lacks hreflang="en"`);
+        }
+      }
     }
 
     for (const labelledBy of html.matchAll(/aria-labelledby="([^"]+)"/g)) {
@@ -540,20 +615,11 @@ for (const guide of guideRoutes) {
     for (const url of new Set(localUrls)) await assertLocalTargetExists(url, outputPath);
   }
 }
+assert(checkedEnglishOnlyGuideLinks > 0, "Expected to validate English-only links on localized guides");
 
 const sitemap = await readFile(path.join(siteRoot, "sitemap.xml"), "utf8");
 assert(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), "Sitemap lacks the XHTML namespace");
-const sitemapAlternates = [
-  ['en', 'https://loudscript.app/'],
-  ['zh-Hant', 'https://loudscript.app/zh-hant/'],
-  ['zh-Hans', 'https://loudscript.app/zh-hans/'],
-  ['de', 'https://loudscript.app/de/'],
-  ['es', 'https://loudscript.app/es/'],
-  ['fr', 'https://loudscript.app/fr/'],
-  ['ja', 'https://loudscript.app/ja/'],
-  ['nl', 'https://loudscript.app/nl/'],
-  ['x-default', 'https://loudscript.app/']
-];
+const sitemapAlternates = hreflangAlternates();
 for (const spec of localeSpecs) {
   const escapedCanonical = escapeRegExp(spec.canonical);
   const blockMatch = sitemap.match(new RegExp(`<url>\\s*<loc>${escapedCanonical}<\\/loc>([\\s\\S]*?)<\\/url>`));
@@ -568,18 +634,8 @@ for (const spec of localeSpecs) {
 }
 
 for (const guide of guideRoutes) {
-  const alternates = [
-    ["en", `https://loudscript.app/${guide.route}/`],
-    ["zh-Hant", `https://loudscript.app/zh-hant/${guide.route}/`],
-    ["zh-Hans", `https://loudscript.app/zh-hans/${guide.route}/`],
-    ["de", `https://loudscript.app/de/${guide.route}/`],
-    ["es", `https://loudscript.app/es/${guide.route}/`],
-    ["fr", `https://loudscript.app/fr/${guide.route}/`],
-    ["ja", `https://loudscript.app/ja/${guide.route}/`],
-    ["nl", `https://loudscript.app/nl/${guide.route}/`],
-    ["x-default", `https://loudscript.app/${guide.route}/`]
-  ];
-  for (const [, canonical] of alternates.slice(0, 8)) {
+  const alternates = hreflangAlternates(guide.route);
+  for (const [, canonical] of alternates.slice(0, localeSpecs.length)) {
     const blockMatch = sitemap.match(new RegExp(`<url>\\s*<loc>${escapeRegExp(canonical)}<\\/loc>([\\s\\S]*?)<\\/url>`));
     assert(blockMatch, `Sitemap lacks ${canonical}`);
     assert(blockMatch[1].includes(`<lastmod>${guideLastModified[guide.route]}</lastmod>`), `Sitemap block for ${canonical} has a stale lastmod`);
@@ -595,7 +651,7 @@ assert(changelogBlock?.[1].includes(`<lastmod>${latestMacRelease.released}</last
 
 const releaseEntries = [...changelog.matchAll(/<details class="release-entry"[^>]*>/g)].map((match) => match[0]);
 const releaseYears = [...changelog.matchAll(/<time datetime="(\d{4})-\d{2}-\d{2}">/g)].map((match) => Number(match[1]));
-const latestReleaseId = `version-${latestMacRelease.version.replaceAll(".", "-")}`;
+const latestReleaseId = changelogAnchor(latestMacRelease.version).slice(1);
 assert(releaseEntries.length >= 3, "Changelog lacks the three latest timeline release entries");
 assert(releaseEntries[0].includes(`id="${latestReleaseId}"`), "Changelog latest timeline entry is stale");
 assert(releaseEntries.slice(0, 3).every((entry) => /\sopen(?:\s|>)/.test(entry)), "Changelog must open the three latest releases by default");
