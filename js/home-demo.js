@@ -134,6 +134,11 @@ if (demo) {
         button.addEventListener("click", () => {
             wantsPlay = true;
             ensureSource();
+            // The chapter controls can still be visible below a scrolled-off video.
+            const bounds = media.getBoundingClientRect();
+            if (bounds.top < 72 || bounds.bottom > window.innerHeight) {
+                media.scrollIntoView({ block: "center" });
+            }
             seekTo(Number(card.dataset.chapterStart));
             showActiveChapter();
             play();
@@ -145,6 +150,23 @@ if (demo) {
         else video.pause();
     }, { threshold: [0, 0.45] }).observe(media);
 
+    showActiveChapter();
     toggle.hidden = false;
     demo.classList.add("is-enhanced");
 }
+
+// Keep the main download within reach once the hero button scrolls away.
+const header = document.querySelector(".mac-nav");
+const download = document.querySelector(".mac-hero .mac-btn");
+if (header && download) {
+    new IntersectionObserver(([entry]) => {
+        header.classList.toggle("compact", entry.boundingClientRect.bottom <= 80);
+    }, { rootMargin: "-80px 0px 0px" }).observe(download);
+}
+
+// Existing articles link back to the guide index using this fragment.
+function revealGuides() {
+    if (location.hash === "#guides") document.querySelector("#guides").open = true;
+}
+window.addEventListener("hashchange", revealGuides);
+revealGuides();

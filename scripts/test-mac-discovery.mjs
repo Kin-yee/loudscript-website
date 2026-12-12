@@ -71,7 +71,7 @@ test("Mac DMG Click tracks each release link without requiring analytics", async
   const listeners = [{}, {}];
   const window = {};
   const document = { querySelectorAll(selector) {
-    assert.equal(selector, "a[data-download-version]");
+    assert.equal(selector, 'a[data-download-version], a[href="https://loudscript.app/LoudScript.dmg"]');
     return listeners.map(handlers => ({ addEventListener(type, handler) { handlers[type] = handler; } }));
   } };
   runInNewContext(await read("js/mac-download.js"), { document, window });

@@ -3,11 +3,12 @@
 <head>
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
-    <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
     <script defer src="/js/copy-command.js?v=12962909d9"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
-    <script defer src="/js/home-demo.js?v=1a8f17efaf"></script>
-    <script defer src="/js/overture.js?v=608d3a91c3"></script>
+    <script defer src="/js/home-features.js?v=2446fa5dbc"></script>
+    <script defer src="/js/home-demo.js?v=8ef7e81586"></script>
+    <script defer src="/js/overture.js?v=3c380f8492"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -46,16 +47,25 @@
     <link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/">
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        // Apply a saved override before the first paint. CSS follows the system otherwise.
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Storage is optional. */ }
+    </script>
+    <script defer src="/js/appearance.js?v=2da8ced347"></script>
+    <link rel="stylesheet" href="/css/landing.css?v=6d89db2aa3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fdc1752391">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=c6b8b8a1dd">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3bf0ad6dc9">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#130F22">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5FF">
+    <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#130F22">
+    <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#F7F5FF">
 
     <title>Text auf dem Mac vorlesen – kostenlose App | LoudScript</title>
 
@@ -124,7 +134,7 @@
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-56",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
-          "isAccessibleForFree": true,
+          "isAccessibleForKostenlos": true,
           "downloadUrl": "https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg",
           "featureList": [
             "Ausgewählten Text aus jeder Mac-App vorlesen",
@@ -148,21 +158,34 @@
     </script>
 </head>
 
-<body class="mac-page">
-    <main class="mac-shell">
-        <header class="mac-nav">
-            <a href="/" class="mac-brand" aria-label="Zur LoudScript-Startseite">
-                <img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScript-App-Symbol" width="44" height="44">
-                <span>LoudScript</span>
-            </a>
-            <nav class="mac-nav-links" aria-label="Seitennavigation">
-                <a href="#guides">Anleitungen</a>
-                <a href="/changelog.html" hreflang="en">Änderungen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-                <a href="/support.html" hreflang="en">Support <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-                <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736">iOS/iPadOS ansehen</a>
-                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">DMG herunterladen</a>
-            </nav>
-            <nav class="mac-language-menu" aria-label="Sprachauswahl">
+<body id="top">
+    <header class="mac-nav">
+        <a href="#top" class="mac-brand" aria-label="Zur LoudScript-Startseite">
+            <img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" alt="" width="44" height="44">
+            LoudScript
+        </a>
+        <nav class="mac-nav-links" aria-label="Seitennavigation">
+            <a href="#demo">So geht’s</a>
+            <a class="nav-extra" href="#inside">Funktionen</a>
+            <a href="#voices">Stimmen</a>
+            <a class="nav-extra" href="#stories">Feedback</a>
+            <a href="#faq">FAQ</a>
+            <a class="nav-guides" href="/de/guides/">Anleitungen</a>
+            <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736" class="ios">iPhone &amp; iPad ↗</a>
+            <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">DMG herunterladen</a>
+        </nav>
+        <div class="appearance" role="group" aria-label="Erscheinungsbild" hidden>
+            <button type="button" data-mode="light" aria-label="Heller Modus" title="Heller Modus">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            </button>
+            <button type="button" data-mode="system" aria-label="Systemeinstellung verwenden" title="Systemeinstellung verwenden">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>
+            </button>
+            <button type="button" data-mode="dark" aria-label="Dunkler Modus" title="Dunkler Modus">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+            </button>
+        </div>
+        <nav class="mac-language-menu" aria-label="Sprachauswahl">
     <details>
         <summary aria-label="Sprachauswahl: Deutsch">
             <svg class="mac-language-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5Z"/></svg>
@@ -205,79 +228,49 @@
         </div>
     </details>
 </nav>
-        </header>
+    </header>
 
+    <main class="ov-player" data-state="idle">
         <section class="mac-hero">
-            <div class="mac-hero-badges">
-                <span class="mac-eyebrow">LoudScript für Mac</span>
-                <span class="mac-free-badge">KOSTENLOS</span>
-                <span class="mac-beta-badge" tabindex="0" aria-describedby="beta-note">BETA<span class="mac-beta-note" id="beta-note" role="tooltip">Noch in der Beta: Vieles kann sich stark ändern, und gelegentlich kann ein Fehler auftreten.</span></span>
+            <img class="sky" src="/images/home/shortcut-sky.webp" width="1672" height="941" alt="" fetchpriority="high">
+            <div>
+                <h1>Ein Kürzel.<br>Sofort vorgelesen.</h1>
+                <p class="mac-intro">Lass dir markierten Text auf dem Mac offline vorlesen.</p>
             </div>
-            <h1 class="mac-title">Lass dir jeden Text<br>auf deinem Mac vorlesen.</h1>
-            <p class="mac-intro">
-                LoudScript ist eine kostenlose Vorlese-App für macOS. Lass dir ausgewählten Text, Bildschirmbereiche und PDFs auch offline vorlesen.
-            </p>
-            <div class="mac-cta-group" role="group" aria-label="LoudScript-Plattformen">
+
+            <div class="shortcut">
+                <button type="button" class="ov-keys" disabled aria-keyshortcuts="Alt+Meta+R" data-label-play="Beispiel abspielen" data-label-stop="Beispiel stoppen" aria-label="Beispiel abspielen">
+                    <span aria-hidden="true" class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
+                    <span aria-hidden="true" class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
+                    <span aria-hidden="true" class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
+                </button>
+                <div class="ov-feedback">
+                    <p class="ov-hint" role="status" data-idle="Tippe auf die Tasten für eine Hörprobe" data-played="Zum Wiederholen tippen" data-error="Das Beispiel konnte nicht abgespielt werden. Tippe auf die Tasten, um es erneut zu versuchen.">Tippe auf die Tasten für eine Hörprobe</p>
+                    <p class="ov-caption" aria-hidden="true"><span class="ov-sentence is-current"></span></p>
+                </div>
+            </div>
+
+            <div>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.3.8c.2 1.4-.5 3-1.4 4-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9C14.4 1.7 16 1 17.3.8ZM21.5 8.6c-3.8 2.2-3.3 7.3.8 8.9-.5 1.4-1.3 2.8-2.3 4.1-2.8 3.9-4.1 1-7.4 1-3.1 0-4.7 2.8-7.2-.6C.6 15.6 1 7 7.8 6.7c1.9-.1 3.7 1.3 4.8 1.3 1 0 3.3-1.6 5.3-1.4 1.5.1 2.8.8 3.6 2Z"/></svg>
                     Für Mac laden
                 </a>
-                <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736" class="mac-btn mac-btn-secondary mac-btn-compact">
-                    iOS/iPadOS ansehen
-                </a>
-            </div>
-            <details class="mac-curl">
-                <summary>
-                    <span class="mac-note">Notarisierte DMG-Datei · macOS 15.6+</span>
-                    <span class="mac-curl-toggle">
-                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
-                        <span>Mit curl herunterladen</span>
-                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                    </span>
-                </summary>
-                <div class="mac-command">
-                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
-                    <button type="button" hidden aria-label="Befehl kopieren" title="Befehl kopieren"
-                        data-copied="Befehl kopiert" data-manual="Befehl auswählen und kopieren">
-                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
-                    </button>
+                <div class="mac-hero-badges">
+                    <details class="mac-badge mac-badge-free" name="download-info">
+                        <summary aria-describedby="free-note">Kostenlos</summary>
+                        <span class="mac-badge-note" id="free-note" role="tooltip">LoudScript ist vorerst kostenlos. Die App könnte schon bald kostenpflichtig werden.</span>
+                    </details>
+                    <details class="mac-badge mac-badge-beta" name="download-info">
+                        <summary aria-describedby="beta-note">Beta</summary>
+                        <span class="mac-badge-note" id="beta-note" role="tooltip">Noch in der Beta: Vieles kann sich stark ändern, und gelegentlich kann ein Fehler auftreten.</span>
+                    </details>
+                    <span>macOS 15.6+</span>
                 </div>
-                <div class="mac-curl-note">
-                    <span role="status"></span>
-                    <span>Führe den Befehl im Terminal aus. Öffne dann die DMG-Datei und ziehe LoudScript in den Ordner „Programme“.</span>
-                </div>
-            </details>
-
-            <div class="ov-player" data-state="idle">
-                <button type="button" class="ov-keys" data-label-play="Beispiel abspielen" data-label-stop="Beispiel stoppen" aria-label="Beispiel abspielen">
-                    <span class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
-                    <span class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
-                    <span class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
-                </button>
-                <p class="ov-quote" lang="de"><span class="ov-quote-text">Willkommen! Wähle in einer beliebigen App Text aus, drücke das Tastenkürzel, und er wird dir vorgelesen.</span><span class="ov-quote-lit" aria-hidden="true"></span></p>
-                <div class="ov-voices" role="group" aria-label="Stimme des Beispiels" hidden></div>
-                <p class="ov-hint" role="status" data-idle="Drücke ⌥⌘R oder tippe auf die Tasten." data-played="Das war’s. Dieselben Tasten funktionieren in Safari, Mail, PDFs und überall sonst." data-error="Das Beispiel konnte nicht abgespielt werden. Tippe auf die Tasten, um es erneut zu versuchen.">Drücke ⌥⌘R oder tippe auf die Tasten.</p>
-                <script type="application/json" class="ov-samples">[{"voice":"supertonic","label":"Supertonic","lang":"de","src":"/audio/supertonic.v3.de.m4a","text":"Willkommen! Wähle in einer beliebigen App Text aus, drücke das Tastenkürzel, und er wird dir vorgelesen.","words":[{"start":0,"end":0.733,"from":0,"to":11},{"start":1.268,"end":1.66,"from":12,"to":17},{"start":1.66,"end":1.8,"from":18,"to":20},{"start":1.8,"end":2.04,"from":21,"to":26},{"start":2.04,"end":2.76,"from":27,"to":37},{"start":2.76,"end":3,"from":38,"to":41},{"start":3,"end":3.3,"from":42,"to":46},{"start":3.3,"end":3.879,"from":47,"to":51},{"start":4.114,"end":4.4,"from":52,"to":58},{"start":4.4,"end":4.64,"from":59,"to":62},{"start":4.64,"end":5.643,"from":63,"to":76},{"start":6.075,"end":6.16,"from":77,"to":80},{"start":6.16,"end":6.32,"from":81,"to":83},{"start":6.32,"end":6.5,"from":84,"to":88},{"start":6.5,"end":6.64,"from":89,"to":92},{"start":6.64,"end":7.346,"from":93,"to":104}]},{"voice":"kokoro","label":"Kokoro","lang":"en","src":"/audio/kokoro.82m.en.m4a","text":"Welcome! Select text in any app, press the shortcut, and hear it read aloud.","words":[{"start":0,"end":0.645,"from":0,"to":8},{"start":1.485,"end":1.72,"from":9,"to":15},{"start":1.72,"end":2.06,"from":16,"to":20},{"start":2.06,"end":2.28,"from":21,"to":23},{"start":2.28,"end":2.44,"from":24,"to":27},{"start":2.44,"end":2.746,"from":28,"to":32},{"start":3.017,"end":3.16,"from":33,"to":38},{"start":3.16,"end":3.34,"from":39,"to":42},{"start":3.34,"end":3.852,"from":43,"to":52},{"start":4.037,"end":4.12,"from":53,"to":56},{"start":4.12,"end":4.32,"from":57,"to":61},{"start":4.32,"end":4.42,"from":62,"to":64},{"start":4.42,"end":4.58,"from":65,"to":69},{"start":4.58,"end":5.029,"from":70,"to":76}]}]</script>
-            </div>
-
-            <div class="mac-hero-screenshots">
-                <figure class="mac-screenshot mac-screenshot-main">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">
-                        <img src="/images/mac/mac-main-window.webp" srcset="/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w" sizes="(max-width: 600px) calc(100vw - 34px), (max-width: 908px) calc(100vw - 50px), 858px" alt="LoudScript liest ein PDF mit synchroner Text- und Dokumenthervorhebung vor" width="2560" height="1410" fetchpriority="high" decoding="async">
-                    </picture>
-                </figure>
-                <figure class="mac-screenshot mac-screenshot-overlay">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-playback-settings-560.webp">
-                        <img src="/images/mac/mac-playback-settings.webp" srcset="/images/mac/mac-playback-settings-560.webp 560w, /images/mac/mac-playback-settings.webp 1120w" sizes="380px" alt="LoudScript-Sprachmodellauswahl mit lokalen Stimmen" width="1120" height="1416" decoding="async">
-                    </picture>
-                </figure>
             </div>
         </section>
 
-        <section class="mac-workflow" aria-label="So funktioniert LoudScript für Mac">
-            <span class="mac-section-label">So funktioniert es</span>
-            <h2>In drei Schritten zum Zuhören.</h2>
+        <section class="mac-workflow wrap" aria-labelledby="demo">
+            <h2 id="demo">LoudScript in Aktion.</h2>
             <div class="mac-demo">
                 <figure class="mac-demo-media">
                     <picture>
@@ -299,17 +292,14 @@
                 </figure>
                 <div class="mac-steps">
                     <article class="mac-step-card" data-chapter-start="0" data-chapter-end="14.75">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <h3>Auswählen oder erfassen</h3>
                         <p>Drücke ⌥⌘R für ausgewählten Text in jeder App oder ziehe mit OCR über Text auf dem Bildschirm.</p>
                     </article>
                     <article class="mac-step-card" data-chapter-start="14.75" data-chapter-end="21">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <h3>In PDFs mitlesen</h3>
                         <p>Sieh den extrahierten Text neben dem Original-PDF mit synchroner Satzhervorhebung.</p>
                     </article>
-                    <article class="mac-step-card" data-chapter-start="21" data-chapter-end="25.4">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <article class="mac-step-card" data-chapter-start="21" data-chapter-end="28.5">
                         <h3>Lokale Stimmen wechseln</h3>
                         <p>Wähle Supertonic-, Kokoro- oder Apple-Stimmen auf deinem Mac und ändere das Tempo jederzeit.</p>
                     </article>
@@ -317,236 +307,133 @@
             </div>
         </section>
 
-        <section class="mac-ways" aria-labelledby="ways-title">
-            <span class="mac-section-label">Deine Vorlesetaste</span>
-            <h2 id="ways-title">Ein Tastenkürzel, zwei Arten zu lesen.</h2>
-            <div class="mac-way-list">
-                <article class="mac-way">
-                    <span class="mac-way-icon mac-way-icon-selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H10a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1.5M8.5 20H10a2 2 0 0 0 2-2 2 2 0 0 0 2 2h1.5M12 6v12M9.5 12h5"/></svg></span>
-                    <div>
-                        <h3>Text ausgewählt</h3>
-                        <p>LoudScript liest ihn sofort vor.</p>
-                    </div>
-                </article>
-                <article class="mac-way">
-                    <span class="mac-way-icon mac-way-icon-capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5V7a3 3 0 0 1 3-3h1.5M15.5 4H17a3 3 0 0 1 3 3v1.5M20 15.5V17a3 3 0 0 1-3 3h-1.5M8.5 20H7a3 3 0 0 1-3-3v-1.5"/></svg></span>
-                    <div>
-                        <h3>Nichts ausgewählt</h3>
-                        <p>Ziehe über beliebigen Text auf dem Bildschirm. Beim ersten Mal fragt macOS nach der Bildschirmaufnahme.</p>
-                    </div>
-                </article>
+        <section class="features" id="inside" aria-labelledby="inside-title">
+            <div class="wrap features-heading">
+                <h2 id="inside-title">Das steckt drin.</h2>
+                <div class="feature-controls" hidden>
+                    <button type="button" aria-controls="feature-list" aria-label="Vorherige Funktion" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                    </button>
+                    <button type="button" aria-controls="feature-list" aria-label="Nächste Funktion">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </button>
+                </div>
             </div>
-            <ul class="mac-trust">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>Liest nur bei ⌥⌘R</li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Stimmen laufen auf deinem Mac</li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 2.8 8 7 9.8 4.2-1.8 7-5.4 7-9.8V5.8L12 3Z"/></svg>Jederzeit abschaltbar</li>
-            </ul>
+            <div id="feature-list">
+                <a class="feature feature-player" href="/de/read-selected-text-aloud-mac/" hreflang="de">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/audience-floating.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M12 11h7v6h-7z"/></svg>Schwebender Player</h3>
+                    <p>Bleib in deiner App, während du pausierst, das Tempo änderst oder mitliest.</p>
+                </a>
+                <a class="feature feature-pdf" href="/de/read-pdf-aloud-mac/" hreflang="de">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-pdf.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3z M14 3v6h5 M9 13h6m-6 4h4"/></svg>Markierungen im PDF</h3>
+                    <p>Lies direkt im PDF mit. Der vorgelesene Satz wird hervorgehoben.</p>
+                </a>
+                <a class="feature feature-capture" href="/de/screenshot-ocr-text-to-speech-mac/" hreflang="de">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-ocr.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4 M8 10V8h8v2m-4-2v8m-2 0h4"/></svg>Text im Bild</h3>
+                    <p>Ziehe einen Rahmen um Text in einem Screenshot oder Scan und höre ihn dir an.</p>
+                </a>
+                <a class="feature feature-models" href="/de/offline-text-to-speech-mac/" hreflang="de">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-offline-voices.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Offline-Stimmen</h3>
+                    <p>Probiere eine Apple-Stimme aus oder lade eine neue Stimme für unterwegs herunter.</p>
+                </a>
+                <a class="feature feature-save" href="/text-to-audio-file-mac/" hreflang="en">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-audio-file.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Audioexport <small class="mac-link-language" aria-label="Englische Seite">EN</small></h3>
+                    <p>Speichere den Text mit einer Apple-Stimme oder Supertonic als WAV-Datei für unterwegs.</p>
+                </a>
+            </div>
         </section>
 
         <section id="voices" class="mac-voices" aria-labelledby="voices-title">
-            <span class="mac-section-label">Lokale Stimmen</span>
-            <h2 id="voices-title">Wähle eine Stimme.</h2>
-            <p class="mac-section-intro">Die Stimmen von Apple funktionieren sofort. Die anderen laufen vollständig auf deinem Mac und werden im Hintergrund geladen. Klicke auf Abspielen, um vorher reinzuhören.</p>
-            <div class="mac-voice-grid">
-                <article class="mac-voice-card">
-                    <h3>Apple</h3>
-                    <p>In macOS integriert und mit den meisten Sprachen kompatibel.</p>
-                    <span class="mac-voice-meta">Integriert · sofort bereit</span>
-                </article>
-                <article class="mac-voice-card mac-voice-card-pick">
-                    <h3>Supertonic</h3>
-                    <p>Schnelle mehrsprachige Sprachausgabe mit wählbaren Stimmstilen.</p>
-                    <span class="mac-voice-meta">Empfohlen</span>
-                    <button type="button" class="mac-voice-play" data-voice="supertonic" data-label-play="Hörprobe von Supertonic abspielen" data-label-stop="Hörprobe von Supertonic stoppen" aria-label="Hörprobe von Supertonic abspielen" aria-pressed="false" hidden><svg class="mac-voice-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="mac-voice-icon-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
-                </article>
-                <article class="mac-voice-card">
-                    <h3>Kokoro</h3>
-                    <p>Kompakte Sprachausgabe mit englischen und mandarinchinesischen Stimmen.</p>
-                    <span class="mac-voice-meta">Benötigt einen Apple-Chip</span>
-                    <button type="button" class="mac-voice-play" data-voice="kokoro" data-label-play="Hörprobe von Kokoro abspielen" data-label-stop="Hörprobe von Kokoro stoppen" aria-label="Hörprobe von Kokoro abspielen" aria-pressed="false" hidden><svg class="mac-voice-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="mac-voice-icon-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
-                </article>
+            <div class="wrap split">
+                <div>
+                    <h2 id="voices-title">Finde deine Stimme.</h2>
+                    <p>Nutze die Stimmen von Apple oder lade eine neue herunter. Die Sprachausgabe läuft auf deinem Mac, auch offline.</p>
+                <a href="/de/offline-text-to-speech-mac/" hreflang="de">Offline-Stimmen vergleichen <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="sample">
+                    <div class="ov-voices" role="group" aria-label="Stimme des Beispiels" hidden></div>
+                    <p class="ov-quote" lang="de"><span class="ov-quote-text">Willkommen! Wähle in einer beliebigen App Text aus, drücke das Tastenkürzel, und er wird dir vorgelesen.</span><span class="ov-quote-lit" aria-hidden="true"></span></p>
+                    <div class="transport">
+                        <button type="button" class="ov-play" aria-label="Beispiel abspielen" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 5q0-2.6 2.3-1.3l12 7q2.2 1.3 0 2.6l-12 7Q6 21.6 6 19Z"/><rect class="stop" x="5" y="5" width="14" height="14" rx="3"/></svg>
+                        </button>
+                        <div class="track" aria-hidden="true"><span></span></div>
+                        <span class="time" aria-hidden="true"></span>
+                    </div>
+                    <p class="sample-error" role="status"></p>
+                    <script type="application/json" class="ov-samples">[{"voice":"supertonic","label":"Supertonic","lang":"de","src":"/audio/supertonic.v3.de.m4a","text":"Willkommen! Wähle in einer beliebigen App Text aus, drücke das Tastenkürzel, und er wird dir vorgelesen.","words":[{"start":0,"end":0.733,"from":0,"to":11},{"start":1.268,"end":1.66,"from":12,"to":17},{"start":1.66,"end":1.8,"from":18,"to":20},{"start":1.8,"end":2.04,"from":21,"to":26},{"start":2.04,"end":2.76,"from":27,"to":37},{"start":2.76,"end":3,"from":38,"to":41},{"start":3,"end":3.3,"from":42,"to":46},{"start":3.3,"end":3.879,"from":47,"to":51},{"start":4.114,"end":4.4,"from":52,"to":58},{"start":4.4,"end":4.64,"from":59,"to":62},{"start":4.64,"end":5.643,"from":63,"to":76},{"start":6.075,"end":6.16,"from":77,"to":80},{"start":6.16,"end":6.32,"from":81,"to":83},{"start":6.32,"end":6.5,"from":84,"to":88},{"start":6.5,"end":6.64,"from":89,"to":92},{"start":6.64,"end":7.346,"from":93,"to":104}]},{"voice":"kokoro","label":"Kokoro","lang":"en","src":"/audio/kokoro.82m.en.m4a","text":"Welcome! Select text in any app, press the shortcut, and hear it read aloud.","words":[{"start":0,"end":0.645,"from":0,"to":8},{"start":1.485,"end":1.72,"from":9,"to":15},{"start":1.72,"end":2.06,"from":16,"to":20},{"start":2.06,"end":2.28,"from":21,"to":23},{"start":2.28,"end":2.44,"from":24,"to":27},{"start":2.44,"end":2.746,"from":28,"to":32},{"start":3.017,"end":3.16,"from":33,"to":38},{"start":3.16,"end":3.34,"from":39,"to":42},{"start":3.34,"end":3.852,"from":43,"to":52},{"start":4.037,"end":4.12,"from":53,"to":56},{"start":4.12,"end":4.32,"from":57,"to":61},{"start":4.32,"end":4.42,"from":62,"to":64},{"start":4.42,"end":4.58,"from":65,"to":69},{"start":4.58,"end":5.029,"from":70,"to":76}]}]</script>
+                </div>
             </div>
         </section>
 
-        <section class="mac-features" aria-label="Wichtigste Funktionen">
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">PDF vorlesen</span>
-                <h2>Hör zu und behalte die Seite im Blick.</h2>
-                <p>Importiere die benötigten Seiten und folge dem gesprochenen Text im Originaldokument.</p>
-            </article>
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">Bildschirm-OCR</span>
-                <h2>Lies Text vor, der sich nicht auswählen lässt.</h2>
-                <p>Erfasse Text aus Bildern und Apps und lass ihn dir vorlesen.</p>
-            </article>
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">Wiedergabe im Hintergrund</span>
-                <h2>Hör weiter, während du arbeitest.</h2>
-                <p>Steuere die Wiedergabe über einen kleinen schwebenden Player, ohne das Fenster zu wechseln.</p>
-            </article>
-        </section>
-
-        <section class="mac-detail" aria-label="Funktion zum Vorlesen von PDFs">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">PDF vorlesen</span>
-                <h2>Text und Dokument bleiben zusammen.</h2>
-                <p>
-                    Lies den erkannten Text neben dem Original-PDF. LoudScript hebt den aktuellen Satz in beiden Ansichten hervor.
-                </p>
-                <ul class="mac-detail-list">
-                    <li>Wähle vor dem Import einen Seitenbereich aus</li>
-                    <li>Folge der Wiedergabe über mehrere PDF-Seiten</li>
-                    <li>Blende Text oder Übersicht aus, wenn du mehr Platz brauchst</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot" style="width: 100%">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">
-                        <img src="/images/mac/mac-main-window.webp" srcset="/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w" sizes="(max-width: 900px) calc(100vw - 66px), 606px" alt="PDF-Wiedergabe in LoudScript mit synchroner Text- und Dokumenthervorhebung" width="2560" height="1410" loading="lazy" decoding="async">
-                    </picture>
+        <section class="stories" id="stories" aria-labelledby="stories-title">
+            <h2 id="stories-title">Aus unserem Postfach.</h2>
+            <div class="letters wrap" role="radiogroup" aria-labelledby="stories-title">
+                <input type="radio" name="reader" id="reader-kevin" aria-describedby="quote-kevin" checked>
+                <label for="reader-kevin"><span aria-hidden="true">K</span><b>Kevin</b><small>Einen Roman schreiben</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Kevin<span>Dec 11, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-kevin">“I am a novelist and I use your tool to read back my prose.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-sergio" aria-describedby="quote-sergio">
+                <label for="reader-sergio"><span aria-hidden="true">S</span><b>Sergio</b><small>PDFs lesen</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Sergio<span>Nov 12, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-sergio">“Your software is amazing, and I love it. It is super useful :)”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-srikar" aria-describedby="quote-srikar">
+                <label for="reader-srikar"><span aria-hidden="true">S</span><b>Srikar</b><small>Tastaturkurzbefehle</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Srikar<span>Nov–Dec 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-srikar">“I've recently started using LoudScript and really like the PocketTTS and keyboard shortcuts.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-chirag" aria-describedby="quote-chirag">
+                <label for="reader-chirag"><span aria-hidden="true">C</span><b>Chirag</b><small>Unterstützung für Intel-Macs</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Chirag<span>May 19, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-chirag">“I am so happy having found this app. Thank you for developing it.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-craig" aria-describedby="quote-craig">
+                <label for="reader-craig"><span aria-hidden="true">C</span><b>Craig</b><small>Siri-Stimmen</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Craig<span>Jul 22, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-craig">“I love the app so far! Very well done.”</blockquote>
                 </figure>
             </div>
         </section>
 
-        <section class="mac-detail mac-detail-reverse" aria-label="Stimm- und Wiedergabeeinstellungen">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">Stimme & Wiedergabe</span>
-                <h2>Bestimme, wie LoudScript klingt.</h2>
-                <p>
-                    Wähle eine Stimme, stelle die Sprechgeschwindigkeit ein und aktiviere bei Bedarf die KI-Formatierung für flüssigere Formulierungen.
-                </p>
-                <ul class="mac-detail-list">
-                    <li>Verwalte heruntergeladene Stimmen in LoudScript</li>
-                    <li>Nutze Apple-Stimmen als Ausweichoption</li>
-                    <li>Ändere die Geschwindigkeit jederzeit</li>
-                    <li>Sichere Sprache als WAV-Audiodatei</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-playback-settings-560.webp">
-                        <img src="/images/mac/mac-playback-settings.webp" srcset="/images/mac/mac-playback-settings-560.webp 560w, /images/mac/mac-playback-settings.webp 1120w" sizes="(max-width: 900px) min(400px, calc(100vw - 66px)), 400px" alt="LoudScript-Sprachmodellauswahl mit Apple, Supertonic, Kokoro und PocketTTS" width="1120" height="1416" loading="lazy" decoding="async">
-                    </picture>
-                </figure>
-            </div>
-        </section>
-
-        <section class="mac-detail" aria-label="Funktion für den Leseverlauf">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">Leseverlauf</span>
-                <h2>Kehre zu allem zurück, was du gehört hast.</h2>
-                <p>
-                    LoudScript speichert jeden vorgelesenen Text mit Quelle, Sprache und Inhalt. Durchsuche deinen Verlauf und höre jederzeit erneut zu.
-                </p>
-                <ul class="mac-detail-list">
-                    <li>Sieh, woher jeder vorgelesene Text stammt</li>
-                    <li>Vergleiche Originaltext und formatierten Text</li>
-                    <li>Prüfe Lesedauer und Textdetails</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot mac-screenshot-constrained">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-history-overview-380.webp">
-                        <img src="/images/mac/mac-history-overview.webp" srcset="/images/mac/mac-history-overview-380.webp 380w, /images/mac/mac-history-overview.webp 760w" sizes="(max-width: 900px) min(400px, calc(100vw - 66px)), 400px" alt="LoudScript-Leseübersicht mit Sprache, Quelle, Text und Wiedergabedetails" width="760" height="1800" loading="lazy" decoding="async">
-                    </picture>
-                </figure>
-            </div>
-        </section>
-
-        <section class="mac-audiences" aria-labelledby="audiences-title">
-            <span class="mac-section-label">Für den Lesealltag gemacht</span>
-            <h2 id="audiences-title">Eine Vorlese-App für Mac – für Arbeit, Studium und Barrierefreiheit.</h2>
-            <div class="mac-audience-grid">
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-proofread.webp" srcset="/images/home/audience-proofread-600.webp 600w, /images/home/audience-proofread.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript liest einen Entwurf vor und hebt den aktuellen Satz hervor" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Korrekturlesen mit den Ohren</h3>
-                    <p>Höre Entwürfe, E-Mails und Skripte an, um fehlende Wörter, holprige Formulierungen und Wiederholungen zu entdecken.</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-study.webp" srcset="/images/home/audience-study-600.webp 600w, /images/home/audience-study.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript liest Lernmaterial vor und hebt den aktuellen Abschnitt hervor" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Lernen, ohne auf den Bildschirm zu starren</h3>
-                    <p>Höre ausgewählte Passagen, während du Notizen machst, Lernstoff wiederholst oder deinen Augen eine Pause gönnst.</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-ocr.webp" srcset="/images/home/audience-ocr-600.webp 600w, /images/home/audience-ocr.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript liest per Bildschirm-OCR erfassten Text vor, mit Bildschirm-OCR als Auslöser" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Nicht auswählbaren Text vorlesen</h3>
-                    <p>Nutze Bildschirm-OCR, wenn sich Wörter in einem Bild, PDF-Viewer oder einer Oberfläche nicht auswählen lassen.</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-floating.webp" srcset="/images/home/audience-floating-600.webp 600w, /images/home/audience-floating.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="Der schwebende Player von LoudScript liest ein Rezept vor und hebt den aktuellen Satz hervor" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>Weiterarbeiten und zuhören</h3>
-                    <p>Der schwebende Player bleibt über deinen Fenstern, während LoudScript im Hintergrund vorliest.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="mac-guides" id="guides" aria-labelledby="guides-title">
-            <span class="mac-section-label">Anleitungen zur Sprachausgabe auf dem Mac</span>
-            <h2 id="guides-title">Wähle die passende Vorlesemethode.</h2>
-            <div class="mac-guide-grid">
-                <a class="mac-guide-card" href="/de/read-selected-text-aloud-mac/" hreflang="de">
-                    <img class="mac-card-shot" src="/images/home/guide-selected-text.webp" srcset="/images/home/guide-selected-text-480.webp 480w, /images/home/guide-selected-text.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Ausgewählter Text</span>
-                    <h3>Ausgewählten Text auf dem Mac vorlesen</h3>
-                    <p>Nutze in Browsern, Editoren, E-Mail- und anderen Mac-Apps das Menü „Dienste“ oder Option-Command-R.</p>
-                </a>
-                <a class="mac-guide-card" href="/de/screenshot-ocr-text-to-speech-mac/" hreflang="de">
-                    <img class="mac-card-shot" src="/images/home/guide-ocr.webp" srcset="/images/home/guide-ocr-480.webp 480w, /images/home/guide-ocr.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Bildschirm-OCR</span>
-                    <h3>Bildschirmtext in Sprache umwandeln</h3>
-                    <p>Erfasse Wörter, die sich nicht auswählen lassen, erkenne sie mit macOS OCR und höre sie an.</p>
-                </a>
-                <a class="mac-guide-card" href="/de/offline-text-to-speech-mac/" hreflang="de">
-                    <img class="mac-card-shot" src="/images/home/guide-offline-voices.webp" srcset="/images/home/guide-offline-voices-480.webp 480w, /images/home/guide-offline-voices.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Lokale Stimmen</span>
-                    <h3>Offline-Text-to-Speech-Engines vergleichen</h3>
-                    <p>Vergleiche unterstützte Macs, Sprachen, Downloadgrößen und Stimmen.</p>
-                </a>
-                <a class="mac-guide-card" href="/de/read-pdf-aloud-mac/" hreflang="de">
-                    <img class="mac-card-shot" src="/images/home/guide-pdf.webp" srcset="/images/home/guide-pdf-480.webp 480w, /images/home/guide-pdf.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>PDF-Vorlesen</span>
-                    <h3>PDF auf dem Mac vorlesen</h3>
-                    <p>Importiere bis zu 50 Seiten und folge der synchronen Hervorhebung im Originaldokument.</p>
-                </a>
-                <a class="mac-guide-card" href="/de/best-text-to-speech-app-for-mac/" hreflang="de">
-                    <img class="mac-card-shot" src="/images/home/guide-chooser.webp" srcset="/images/home/guide-chooser-480.webp 480w, /images/home/guide-chooser.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>App-Auswahl</span>
-                    <h3>Text-to-Speech-App für den Mac auswählen</h3>
-                    <p>Vergleiche Arbeitsabläufe, Datenschutzgrenzen, Kompatibilität und Einschränkungen.</p>
-                </a>
-                <a class="mac-guide-card" href="/text-to-audio-file-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-audio-file.webp" srcset="/images/home/guide-audio-file-480.webp 480w, /images/home/guide-audio-file.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Audiodateien <small class="mac-link-language" aria-label="Englische Seite">EN</small></span>
-                    <h3>Text als Audiodatei sichern</h3>
-                    <p>Exportiere WAV-Dateien mit Apple- und Supertonic-Stimmen oder nutze den macOS-Befehl say.</p>
-                </a>
-                <a class="mac-guide-card" href="/kokoro-tts-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-kokoro.webp" srcset="/images/home/guide-kokoro-480.webp 480w, /images/home/guide-kokoro.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Kokoro-Stimmen <small class="mac-link-language" aria-label="Englische Seite">EN</small></span>
-                    <h3>Kokoro-Sprachausgabe auf dem Mac nutzen</h3>
-                    <p>Lade Kokoro direkt in LoudScript herunter und nutze es ohne Python auf Macs mit Apple-Chip.</p>
-                </a>
-                <a class="mac-guide-card" href="/speechify-alternative-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-speechify.webp" srcset="/images/home/guide-speechify-480.webp 480w, /images/home/guide-speechify.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Speechify-Alternative <small class="mac-link-language" aria-label="Englische Seite">EN</small></span>
-                    <h3>Kostenlose Speechify-Alternative für den Mac</h3>
-                    <p>Vergleiche Preis, Offline-Nutzung, ausgewählten Text, PDFs und Audioexport.</p>
-                </a>
-                <a class="mac-guide-card" href="/elevenreader-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-elevenreader.webp" srcset="/images/home/guide-elevenreader-480.webp 480w, /images/home/guide-elevenreader.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>ElevenReader auf dem Mac <small class="mac-link-language" aria-label="Englische Seite">EN</small></span>
-                    <h3>ElevenReader auf dem Mac nutzen</h3>
-                    <p>Sieh dir an, was ElevenReader heute auf dem Mac bietet und wann eine native App besser passt.</p>
-                </a>
-            </div>
-        </section>
-
-        <section class="mac-faq" aria-labelledby="faq-title">
-            <span class="mac-section-label">Häufig gestellte Fragen</span>
-            <h2 id="faq-title">Häufige Fragen zu LoudScript für Mac</h2>
+        <section class="mac-faq wrap split" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Häufig gestellte Fragen</h2>
             <div class="mac-faq-list">
                 <details>
                     <summary>Wie lasse ich ausgewählten Text auf dem Mac vorlesen?</summary>
@@ -554,7 +441,7 @@
                 </details>
                 <details>
                     <summary>Kann ich LoudScript über die Mac-Menüleiste steuern?</summary>
-                    <p>Ja. Über das Symbol in der Menüleiste kannst du die Auswahl vorlesen lassen, pausieren oder die Wiedergabe stoppen. Deaktiviere Show in Dock in den Einstellungen, um das Dock-Symbol bei geschlossenem Fenster auszublenden. <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">Die Vorlesefunktion des Mac mit LoudScript vergleichen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a></p>
+                    <p>Ja. Über das Symbol in der Menüleiste kannst du die Auswahl vorlesen lassen, pausieren oder die Wiedergabe stoppen. Deaktiviere Show in Dock in den Einstellungen, um das Dock-Symbol bei geschlossenem Fenster auszublenden. <a href="/macos-text-to-speech/" hreflang="en">Die Vorlesefunktion des Mac mit LoudScript vergleichen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a></p>
                 </details>
                 <details>
                     <summary>Kann LoudScript Text aus Bildschirmaufnahmen oder Bildern vorlesen?</summary>
@@ -580,38 +467,62 @@
         </section>
 
         <section class="mac-final-cta">
-            <div class="ov-keys ov-keys-small" aria-hidden="true">
-                <span class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
-                <span class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
-                <span class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
-            </div>
             <h2>Hör dir Texte auf deinem Mac an.</h2>
             <p>Kostenloser, notarisierter Direktdownload. Kein App Store-Konto erforderlich.</p>
-            <div class="mac-cta-group" role="group" aria-label="LoudScript für Mac laden">
-                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+            <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.3.8c.2 1.4-.5 3-1.4 4-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9C14.4 1.7 16 1 17.3.8ZM21.5 8.6c-3.8 2.2-3.3 7.3.8 8.9-.5 1.4-1.3 2.8-2.3 4.1-2.8 3.9-4.1 1-7.4 1-3.1 0-4.7 2.8-7.2-.6C.6 15.6 1 7 7.8 6.7c1.9-.1 3.7 1.3 4.8 1.3 1 0 3.3-1.6 5.3-1.4 1.5.1 2.8.8 3.6 2Z"/></svg>
                     LoudScript für Mac laden
                 </a>
-            </div>
+            <details class="mac-curl">
+                <summary>
+                    <span class="mac-curl-toggle">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
+                        <span>Mit curl herunterladen</span>
+                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </span>
+                </summary>
+                <div class="mac-command">
+                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
+                    <button type="button" hidden aria-label="Befehl kopieren" title="Befehl kopieren"
+                        data-copied="Befehl kopiert" data-manual="Befehl auswählen und kopieren">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
+                    </button>
+                </div>
+                <div class="mac-curl-note">
+                    <span role="status"></span>
+                    <span>Führe den Befehl im Terminal aus. Öffne dann die DMG-Datei und ziehe LoudScript in den Ordner „Programme“.</span>
+                </div>
+            </details>
         </section>
     </main>
 
-    <footer class="mac-footer">
-        <nav class="mac-footer-links" aria-label="Fußzeilennavigation">
-            <a href="/changelog.html" hreflang="en">Änderungen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-            <a href="/tos.html" hreflang="en">Nutzungsbedingungen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-            <a href="/privacy.html" hreflang="en">Datenschutz <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-            <a href="/support.html" hreflang="en">Support <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-            <a href="/de/read-selected-text-aloud-mac/" hreflang="de">Anleitung: ausgewählter Text</a>
-            <a href="/de/screenshot-ocr-text-to-speech-mac/" hreflang="de">OCR-Anleitung</a>
-            <a href="/de/offline-text-to-speech-mac/" hreflang="de">Offline-Stimmen</a>
-            <a href="/de/read-pdf-aloud-mac/" hreflang="de">PDF-Anleitung</a>
-            <a href="/de/best-text-to-speech-app-for-mac/" hreflang="de">Mac-App zum Vorlesen wählen</a>
-            <a href="/loudscript-mac-vs-ios/" hreflang="en">Mac vs iOS <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
-        </nav>
-        <p class="mac-footer-credit">
-            Entwickelt von <a href="https://twitter.com/hoyelam" rel="noopener">Hoye Lam</a> &middot; &copy;2026 Kin-Yee
-        </p>
+    <footer class="wrap">
+        <details id="guides">
+            <summary>Anleitungen zur Sprachausgabe auf dem Mac</summary>
+            <nav aria-label="Anleitungen">
+                <a href="/de/guides/">Anleitungen <span aria-hidden="true">→</span></a>
+                <a href="/de/read-selected-text-aloud-mac/" hreflang="de">Ausgewählten Text auf dem Mac vorlesen</a>
+                <a href="/de/screenshot-ocr-text-to-speech-mac/" hreflang="de">Bildschirmtext vorlesen</a>
+                <a href="/de/offline-text-to-speech-mac/" hreflang="de">Offline-Stimmen vergleichen</a>
+                <a href="/de/read-pdf-aloud-mac/" hreflang="de">PDF auf dem Mac vorlesen</a>
+                <a href="/de/best-text-to-speech-app-for-mac/" hreflang="de">8 Vorlese-Apps für den Mac vergleichen</a>
+                <a href="/text-to-audio-file-mac/" hreflang="en">Text als Audiodatei sichern <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/kokoro-tts-mac/" hreflang="en">Kokoro-Sprachausgabe auf dem Mac nutzen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/speechify-alternative-mac/" hreflang="en">Kostenlose Speechify-Alternative für den Mac <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/elevenreader-mac/" hreflang="en">ElevenReader auf dem Mac nutzen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/loudscript-mac-vs-ios/" hreflang="en">Mac vs iOS <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+            </nav>
+        </details>
+        <div class="footer-row">
+            <p>Entwickelt von <a href="https://twitter.com/hoyelam" rel="noopener">Hoye Lam</a> &middot; &copy;2026 Kin-Yee</p>
+            <nav aria-label="Fußzeilennavigation">
+                <a class="ios-footer" href="https://apps.apple.com/app/loudscript-text-reader/id6747320736">iPhone &amp; iPad ↗</a>
+                <a href="/changelog.html" hreflang="en">Änderungen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/support.html" hreflang="en">Support <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/privacy.html" hreflang="en">Datenschutz <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+                <a href="/tos.html" hreflang="en">Nutzungsbedingungen <small class="mac-link-language" aria-label="Englische Seite">EN</small></a>
+            </nav>
+        </div>
     </footer>
-
 </body>
 </html>

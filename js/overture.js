@@ -8,6 +8,11 @@ if (player) {
     const quoteLit = quote.querySelector(".ov-quote-lit");
     const voices = player.querySelector(".ov-voices");
     const hint = player.querySelector(".ov-hint");
+    const caption = player.querySelector(".ov-caption span");
+    const playButton = player.querySelector(".ov-play");
+    const progress = player.querySelector(".track span");
+    const timeLabel = player.querySelector(".time");
+    const error = player.querySelector(".sample-error");
     const audio = new Audio();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -31,10 +36,19 @@ if (player) {
     const lightSentence = (index) => {
         if (index === litSentence) return;
         litSentence = index;
+        caption.textContent = sentences[index]?.span.textContent ?? "";
         sentences.forEach(({ span }, position) => {
             span.classList.toggle("is-spoken", position < index);
             span.classList.toggle("is-current", position === index);
         });
+    };
+
+    const showProgress = (time) => {
+        const duration = Number.isFinite(audio.duration) ? audio.duration : sample.words.at(-1).end;
+        const remaining = Math.round(Math.max(0, duration - time));
+        const label = "0:" + String(remaining).padStart(2, "0");
+        if (timeLabel.textContent !== label) timeLabel.textContent = label;
+        progress.style.transform = "scaleX(" + Math.min(1, time / duration) + ")";
     };
 
     const followAudio = () => {
@@ -42,6 +56,7 @@ if (player) {
         let index = -1;
         while (index + 1 < sentences.length && sentences[index + 1].start <= time) index++;
         lightSentence(index);
+        showProgress(time);
         frame = requestAnimationFrame(followAudio);
     };
 
@@ -54,22 +69,30 @@ if (player) {
         if (state === "reading") followAudio();
         else lightSentence(-1);
         if (state === "loading") {
-            stopPreview();
             document.dispatchEvent(new CustomEvent("loudscript:audio", { detail: "overture" }));
             audio.currentTime = 0;
-            audio.play().catch(() => send("failed"));
+            audio.play().catch((reason) => {
+                // A new sample can interrupt a pending play request.
+                if (reason.name !== "AbortError") send("failed");
+            });
         } else if (state !== "reading") {
             audio.pause();
+            showProgress(0);
         }
-        hint.textContent = hint.dataset[state] ?? hint.dataset.idle;
         const stoppable = state === "loading" || state === "reading";
-        keys.setAttribute("aria-label", stoppable ? keys.dataset.labelStop : keys.dataset.labelPlay);
+        const label = stoppable ? keys.dataset.labelStop : keys.dataset.labelPlay;
+        keys.setAttribute("aria-label", label);
+        playButton.setAttribute("aria-label", label);
+        hint.textContent = stoppable ? label : hint.dataset[state] ?? hint.dataset.idle;
+        error.textContent = state === "error" ? hint.dataset.error : "";
     };
 
     const showSample = (next) => {
         sample = next;
         audio.src = sample.src;
+        showProgress(0);
         quote.lang = sample.lang;
+        caption.lang = sample.lang;
         quoteText.textContent = sample.text;
         sentences = [];
         for (const word of sample.words) {
@@ -103,6 +126,9 @@ if (player) {
     audio.addEventListener("ended", () => send("ended"));
     audio.addEventListener("error", () => send("failed"));
     keys.addEventListener("click", press);
+    keys.disabled = false;
+    playButton.hidden = false;
+    playButton.addEventListener("click", press);
 
     if (samples.length > 1) {
         for (const option of samples) {
@@ -121,6 +147,7 @@ if (player) {
                 if (option === sample) return;
                 send("stop");
                 showSample(option);
+                send("press");
                 if (!reducedMotion.matches) quote.animate({ opacity: [0.4, 1] }, { duration: 180, easing: "ease-out" });
             });
             voices.append(chip);
@@ -146,43 +173,7 @@ if (player) {
     window.addEventListener("keyup", (event) => lightHeld(event.altKey, event.metaKey));
     window.addEventListener("blur", () => lightHeld(false, false));
 
-    // The voice cards share one preview player, and only one clip plays on the page at a time.
-    const preview = new Audio();
-    let playingCard = null;
-    function stopPreview() {
-        if (!playingCard) return;
-        preview.pause();
-        playingCard.setAttribute("aria-pressed", "false");
-        playingCard.setAttribute("aria-label", playingCard.dataset.labelPlay);
-        playingCard = null;
-    }
-    preview.addEventListener("ended", stopPreview);
-    preview.addEventListener("error", stopPreview);
-    for (const card of document.querySelectorAll(".mac-voice-play")) {
-        const clip = samples.find(({ voice }) => voice === card.dataset.voice);
-        if (!clip) continue;
-        card.hidden = false;
-        card.addEventListener("click", () => {
-            const wasPlaying = playingCard === card;
-            stopPreview();
-            if (wasPlaying) return;
-            send("stop");
-            document.dispatchEvent(new CustomEvent("loudscript:audio", { detail: "overture" }));
-            playingCard = card;
-            card.setAttribute("aria-pressed", "true");
-            card.setAttribute("aria-label", card.dataset.labelStop);
-            preview.src = clip.src;
-            // A play() cut short by a quick switch to another card must not stop that card.
-            preview.play().catch(() => {
-                if (playingCard === card) stopPreview();
-            });
-        });
-    }
-
     document.addEventListener("loudscript:audio", (event) => {
-        if (event.detail !== "overture") {
-            send("stop");
-            stopPreview();
-        }
+        if (event.detail !== "overture") send("stop");
     });
 }

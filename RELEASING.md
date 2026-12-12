@@ -42,7 +42,7 @@ in `templates/download.html` and run `npm test`:
 
 ## Short DMG URL
 
-The homepage curl command uses `https://loudscript.app/LoudScript.dmg`. A separate Cloudflare Worker in `_workers/dmg.mjs` serves only that route. It reads the published `data/latest-mac-release.json` and returns a temporary redirect to the versioned GitHub asset. Normal releases require no Worker deployment. Keep the versioned DMG URL in the release record and appcast.
+The Guides hubs and homepage curl command use `https://loudscript.app/LoudScript.dmg`. A separate Cloudflare Worker in `_workers/dmg.mjs` serves only that route. It reads the published `data/latest-mac-release.json` and returns a temporary redirect to the versioned GitHub asset. Normal releases require no Worker deployment. Keep the hubs on this stable URL so a release does not change files outside the Mac release allowlist. Keep the versioned DMG URL in the release record and appcast.
 
 If the redirect code changes, run `npm test`, then check the Worker bundle from the website root with the workspace CLI.
 

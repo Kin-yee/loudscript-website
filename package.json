@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-release-pages.mjs && node scripts/build-localized-landing.mjs && node scripts/build-localized-guides.mjs && node scripts/build-sitemap.mjs && node scripts/version-static-assets.mjs",
+    "build": "node scripts/build-release-pages.mjs && node scripts/build-localized-landing.mjs && node scripts/build-localized-guides.mjs && node scripts/build-guide-library.mjs && node scripts/build-sitemap.mjs && node scripts/version-static-assets.mjs",
     "pretest": "node scripts/version-static-assets.mjs --check && npm run build",
     "test": "node --test scripts/test-*.mjs && npm run test:template-indexing && node scripts/validate-robots.mjs && node scripts/validate-localized-site.mjs && python3 scripts/test-404.py",
     "test:theme-codec": "node --test scripts/test-theme-codec.mjs",

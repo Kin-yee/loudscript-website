@@ -3,7 +3,7 @@
 <head>
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
-    <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,8 +39,8 @@
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/read-pdf-aloud-mac/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/read-pdf-aloud-mac/">
     <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fdc1752391">
     <meta name="color-scheme" content="dark light">
     <title>如何在 Mac 上朗读 PDF｜LoudScript</title>
     <script type="application/ld+json">
@@ -54,7 +54,7 @@
           "name": "如何在 Mac 上朗读 PDF",
           "description": "将 PDF 页面导入 LoudScript，收听时跟随同步高亮标记。",
           "datePublished": "2026-08-20",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-12",
           "inLanguage": "zh-Hans",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
@@ -62,7 +62,7 @@
           "totalTime": "PT3M",
           "tool": { "@type": "HowToTool", "name": "LoudScript Mac 版" },
           "step": [
-            { "@type": "HowToStep", "position": 1, "name": "打开 PDF", "text": "打开 LoudScript，选择你想收听的 PDF。" },
+            { "@type": "HowToStep", "position": 1, "name": "打开 PDF", "text": "在 LoudScript 主窗口中按 Command-O，选择已解锁且不超过 75 MB 的 PDF。" },
             { "@type": "HowToStep", "position": 2, "name": "选择页面", "text": "选择最多 50 个连续页面进行导入。" },
             { "@type": "HowToStep", "position": 3, "name": "开始播放", "text": "选择语音并按下“播放”，收听提取的文本。" },
             { "@type": "HowToStep", "position": 4, "name": "跟随文档", "text": "使用同步高亮标记，在原始 PDF 和提取的文本中跟随当前朗读的句子。" }
@@ -77,12 +77,21 @@
       ]
     }
     </script>
-</head>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=cd9c7d2c2b"></script>
+    <!-- LIBRARY_END --></head>
 <body class="mac-page">
     <main class="mac-shell">
         <header class="mac-nav">
-            <a href="/zh-hans/" class="mac-brand" aria-label="前往 LoudScript 首页"><img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScript App 图标" width="44" height="44"><span>LoudScript</span></a>
-            <nav class="mac-nav-links" aria-label="页面导航"><a href="/zh-hans/">概览</a><a href="/zh-hans/#guides">指南</a><a href="/support.html" hreflang="en">支持</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">下载 DMG</a></nav>
+            <a href="/zh-hans/" class="mac-brand" aria-label="前往 LoudScript 首页"><img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" class="mac-brand-logo" alt="LoudScript App 图标" width="44" height="44"><span>LoudScript</span></a>
+            <nav class="mac-nav-links" aria-label="页面导航"><a href="/zh-hans/">概览</a><a href="/zh-hans/guides/">指南</a><a href="/support.html" hreflang="en">支持</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">下载 DMG</a></nav>
             <!-- GUIDE_LANGUAGE_NAV_START -->
             <nav class="mac-language-menu" aria-label="语言选择">
                 <details>
@@ -129,39 +138,84 @@
             </nav>
             <!-- GUIDE_LANGUAGE_NAV_END -->
         </header>
-        <article class="seo-page">
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>指南</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="搜索指南" placeholder="搜索指南" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Mac 文本转语音指南">
+                    <div class="guide-group">
+                        <b>开始使用</b>
+                        <a href="/zh-hans/guides/" hreflang="zh-Hans" data-guide="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>简介</a>
+                        <a href="/help/" hreflang="en" data-guide="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>设置与快捷键 <small aria-label="英文页面">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>朗读</b>
+                        <a href="/zh-hans/read-selected-text-aloud-mac/" hreflang="zh-Hans" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>所选文本</a>
+                        <a href="/zh-hans/read-pdf-aloud-mac/" hreflang="zh-Hans" data-guide="pdf" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</a>
+                        <a href="/zh-hans/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hans" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>截屏 OCR</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>语音和音频</b>
+                        <a href="/zh-hans/offline-text-to-speech-mac/" hreflang="zh-Hans" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>离线语音</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="英文页面">EN</small></a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出音频 <small aria-label="英文页面">EN</small></a>
+                    </div>
+                    <div class="guide-group">
+                        <b>比较</b>
+                        <a href="/zh-hans/best-text-to-speech-app-for-mac/" hreflang="zh-Hans" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Mac 朗读 App</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>macOS 内置朗读 <small aria-label="英文页面">EN</small></a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify <small aria-label="英文页面">EN</small></a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader <small aria-label="英文页面">EN</small></a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac 与 iPhone、iPad <small aria-label="英文页面">EN</small></a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>找不到指南，请试试其他关键词。</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/zh-hans/">LoudScript</a> / PDF 朗读指南</p>
                 <h1>如何在 Mac 上朗读 PDF</h1>
                 <p class="seo-lede">导入你需要的页面，用本地语音收听，并在原始 PDF 和提取的文本中跟随当前朗读的句子。</p>
-                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新于 2026 年 11 月 14 日</p>
+                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新于 2026 年 12 月 12 日</p>
             </header>
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">四个步骤朗读 PDF</h2>
-                <ol class="seo-steps"><li><strong>打开 PDF</strong>：从 LoudScript 打开。</li><li><strong>选择页面范围。</strong>每次导入最多可包含 50 个连续页面。</li><li><strong>选择语音并按下“播放”。</strong>Apple 语音和下载的语音模型会在你的 Mac 上合成语音。</li><li><strong>跟随高亮标记。</strong>LoudScript 会在文档视图和提取文本视图中同时标记当前朗读的句子。</li></ol>
+                <ol class="seo-steps"><li><strong>打开 PDF</strong>：在 LoudScript 主窗口中按 Command-O。</li><li><strong>选择页面范围。</strong>最多选择连续的 50 页，然后点按“导入”。</li><li><strong>选择语音并按下“播放”。</strong>Apple 语音和下载的语音模型会在你的 Mac 上合成语音。</li><li><strong>跟着高亮标记阅读。</strong>LoudScript 会在文档视图和提取文本视图中同时标记当前朗读的句子。</li></ol>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
                 <h2 id="pdf-support">哪些 PDF 可以使用？</h2>
-                <p>LoudScript 会从你选择的页面提取文本。对于由图片构成的页面，它也能通过 Apple 在设备上运行的 Vision 文本识别来识别文字，因此只要印刷足够清晰，也支持扫描的阅读材料。</p>
-                <p>识别准确度取决于扫描质量、语言、版面和手写内容。受密码保护或损坏的文件，可能需要先解锁或修复。</p>
+                <p>LoudScript 使用 Apple 的设备端 Vision 文字识别技术处理导入的每一页，包括扫描件。它会尝试跳过重复的页眉、页码和脚注。如果听起来有遗漏，请对照原文检查。</p>
+                <p>即使只导入一页，整个 PDF 也不能超过 75 MB。请先解锁受密码保护的 PDF。模糊的扫描件、手写内容和复杂的排版都会影响识别准确率。</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-privacy">
                 <h2 id="pdf-privacy">PDF 隐私与处理方式</h2>
                 <p>PDF 文本提取、OCR 和语音合成都使用本地 macOS 框架，或已下载到你 Mac 上的语音模型。LoudScript 不会将 PDF 原始文本发送到产品分析服务。</p>
-                <p>可选的 AI 格式化功能是独立的。如果你启用它，要格式化的文本会经由 LoudScript 的服务器发送到 AI 模型提供商。确切的边界请参阅<a href="/privacy.html" hreflang="en">隐私政策</a>。</p>
+                <p>AI 格式化是可选功能。启用后，待处理的文本会经由 LoudScript 服务器发送给 AI 模型提供商。详情请参阅<a href="/privacy.html" hreflang="en">隐私政策</a>。</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-fit">
                 <h2 id="pdf-fit">LoudScript 适合用作 PDF 阅读器的情况</h2>
                 <ul><li>你想在收听时保持原始页面可见。</li><li>你只需要特定页面范围，而不是导入整本书。</li><li>你想在原生 Mac App 中使用本地语音和朗读历史记录。</li><li>你需要能跨页跟随播放的高亮标记。</li></ul>
-                <p>它不是有声书编辑器，目前也不定位为导出旁白音频文件的录音棚工具。</p>
+                <p>要将提取的文本保存为录音，请选择 Apple 语音或已安装的 Supertonic 语音，然后点按“导出音频”以创建 WAV 文件。</p>
             </section>
             <section class="seo-section seo-callout" aria-labelledby="pdf-download">
                 <h2 id="pdf-download">在 Mac 上试用 PDF 文本转语音</h2>
-                <p>LoudScript 免费提供，适用于 macOS 15.6 或更高版本，并支持 Intel 和 Apple 芯片 Mac。</p>
+                <p>LoudScript 测试版已通过公证，目前免费，日后可能收费。支持运行 macOS 15.6 或更高版本的 Intel 和 Apple 芯片 Mac。</p>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">下载 Mac 版 LoudScript</a>
             </section>
             <section class="seo-section" aria-labelledby="pdf-more"><h2 id="pdf-more">相关的 Mac 朗读指南</h2><div class="seo-related"><a href="/zh-hans/read-selected-text-aloud-mac/">朗读所选文本</a><a href="/zh-hans/screenshot-ocr-text-to-speech-mac/">使用 OCR 朗读屏幕上的文本</a><a href="/zh-hans/offline-text-to-speech-mac/">对比离线语音</a><a href="/zh-hans/best-text-to-speech-app-for-mac/">选择 Mac 文本转语音 App</a><a href="/text-to-audio-file-mac/" hreflang="en">将文本存储为音频文件（英文页面）</a><a href="/kokoro-tts-mac/" hreflang="en">无需 Python 使用 Kokoro（英文页面）</a></div></section>
-        </article>
+        </article><!-- LIBRARY_START -->
+        <nav class="guide-outline" aria-label="本页内容">
+            <b>本页内容</b>
+            <a href="#pdf-steps">四个步骤朗读 PDF</a>
+            <a href="#pdf-support">哪些 PDF 可以使用？</a>
+            <a href="#pdf-privacy">PDF 隐私与处理方式</a>
+            <a href="#pdf-fit">LoudScript 适合用作 PDF 阅读器的情况</a>
+            <a href="#pdf-download">在 Mac 上试用 PDF 文本转语音</a>
+            <a href="#pdf-more">相关的 Mac 朗读指南</a>
+        </nav><!-- LIBRARY_END -->
     </main>
     <footer class="mac-footer"><nav class="mac-footer-links" aria-label="页脚导航"><a href="/zh-hans/">LoudScript</a><a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56">下载</a><a href="/loudscript-mac-vs-ios/" hreflang="en">Mac 与 iOS</a><a href="/support.html" hreflang="en">支持</a><a href="/privacy.html" hreflang="en">隐私</a></nav><p class="mac-footer-credit">制作： <a href="https://hoyelam.com/" rel="author">Hoye Lam</a> · ©2026 Kin-Yee</p></footer>
 </body>

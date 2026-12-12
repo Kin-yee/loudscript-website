@@ -3,11 +3,12 @@
 <head>
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
-    <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
     <script defer src="/js/copy-command.js?v=12962909d9"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
-    <script defer src="/js/home-demo.js?v=1a8f17efaf"></script>
-    <script defer src="/js/overture.js?v=608d3a91c3"></script>
+    <script defer src="/js/home-features.js?v=2446fa5dbc"></script>
+    <script defer src="/js/home-demo.js?v=8ef7e81586"></script>
+    <script defer src="/js/overture.js?v=3c380f8492"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -46,16 +47,25 @@
     <link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/">
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        // Apply a saved override before the first paint. CSS follows the system otherwise.
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Storage is optional. */ }
+    </script>
+    <script defer src="/js/appearance.js?v=2da8ced347"></script>
+    <link rel="stylesheet" href="/css/landing.css?v=6d89db2aa3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fdc1752391">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=c6b8b8a1dd">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3bf0ad6dc9">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#130F22">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5FF">
+    <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#130F22">
+    <meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#F7F5FF">
 
     <title>Mac 文字轉語音 App（免費）｜LoudScript</title>
 
@@ -124,7 +134,7 @@
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-56",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
-          "isAccessibleForFree": true,
+          "isAccessibleFor免費": true,
           "downloadUrl": "https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg",
           "featureList": [
             "朗讀任何 Mac App 中選取的文字",
@@ -148,21 +158,34 @@
     </script>
 </head>
 
-<body class="mac-page">
-    <main class="mac-shell">
-        <header class="mac-nav">
-            <a href="/" class="mac-brand" aria-label="前往 LoudScript 首頁">
-                <img src="/images/loudscript-icon-88.webp" class="mac-brand-logo" alt="LoudScript App 圖示" width="44" height="44">
-                <span>LoudScript</span>
-            </a>
-            <nav class="mac-nav-links" aria-label="頁面導覽">
-                <a href="#guides">指南</a>
-                <a href="/changelog.html" hreflang="en">更新記錄 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-                <a href="/support.html" hreflang="en">支援 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-                <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736">查看 iOS/iPadOS 版</a>
-                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">下載 DMG</a>
-            </nav>
-            <nav class="mac-language-menu" aria-label="選擇語言">
+<body id="top">
+    <header class="mac-nav">
+        <a href="#top" class="mac-brand" aria-label="前往 LoudScript 首頁">
+            <img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" alt="" width="44" height="44">
+            LoudScript
+        </a>
+        <nav class="mac-nav-links" aria-label="頁面導覽">
+            <a href="#demo">使用方式</a>
+            <a class="nav-extra" href="#inside">功能</a>
+            <a href="#voices">語音</a>
+            <a class="nav-extra" href="#stories">讀者回饋</a>
+            <a href="#faq">常見問題</a>
+            <a class="nav-guides" href="/zh-hant/guides/">指南</a>
+            <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736" class="ios">iPhone &amp; iPad ↗</a>
+            <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-nav-cta">下載 DMG</a>
+        </nav>
+        <div class="appearance" role="group" aria-label="外觀" hidden>
+            <button type="button" data-mode="light" aria-label="淺色模式" title="淺色模式">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            </button>
+            <button type="button" data-mode="system" aria-label="跟隨系統設定" title="跟隨系統設定">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>
+            </button>
+            <button type="button" data-mode="dark" aria-label="深色模式" title="深色模式">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></svg>
+            </button>
+        </div>
+        <nav class="mac-language-menu" aria-label="選擇語言">
     <details>
         <summary aria-label="選擇語言: 繁體中文">
             <svg class="mac-language-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.8 10h14.4M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5Z"/></svg>
@@ -205,79 +228,49 @@
         </div>
     </details>
 </nav>
-        </header>
+    </header>
 
+    <main class="ov-player" data-state="idle">
         <section class="mac-hero">
-            <div class="mac-hero-badges">
-                <span class="mac-eyebrow">LoudScript Mac 版</span>
-                <span class="mac-free-badge">免費</span>
-                <span class="mac-beta-badge" tabindex="0" aria-describedby="beta-note">測試版<span class="mac-beta-note" id="beta-note" role="tooltip">目前仍在測試階段：功能可能大幅變動，偶爾也可能出現錯誤。</span></span>
+            <img class="sky" src="/images/home/shortcut-sky.webp" width="1672" height="941" alt="" fetchpriority="high">
+            <div>
+                <h1>一組快捷鍵，<br>立即朗讀。</h1>
+                <p class="mac-intro">在 Mac 上選取文字，就能離線使用文字轉語音。</p>
             </div>
-            <h1 class="mac-title">讓 Mac 朗讀<br>任何文字。</h1>
-            <p class="mac-intro">
-                LoudScript 是一款免費的 macOS 文字轉語音 App，可離線朗讀選取的文字、截圖中的文字和 PDF。
-            </p>
-            <div class="mac-cta-group" role="group" aria-label="LoudScript 平台">
+
+            <div class="shortcut">
+                <button type="button" class="ov-keys" disabled aria-keyshortcuts="Alt+Meta+R" data-label-play="播放範例" data-label-stop="停止範例" aria-label="播放範例">
+                    <span aria-hidden="true" class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
+                    <span aria-hidden="true" class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
+                    <span aria-hidden="true" class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
+                </button>
+                <div class="ov-feedback">
+                    <p class="ov-hint" role="status" data-idle="點按按鍵試聽" data-played="點按即可再次播放" data-error="範例無法播放。點一下按鍵再試一次。">點按按鍵試聽</p>
+                    <p class="ov-caption" aria-hidden="true"><span class="ov-sentence is-current"></span></p>
+                </div>
+            </div>
+
+            <div>
                 <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.3.8c.2 1.4-.5 3-1.4 4-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9C14.4 1.7 16 1 17.3.8ZM21.5 8.6c-3.8 2.2-3.3 7.3.8 8.9-.5 1.4-1.3 2.8-2.3 4.1-2.8 3.9-4.1 1-7.4 1-3.1 0-4.7 2.8-7.2-.6C.6 15.6 1 7 7.8 6.7c1.9-.1 3.7 1.3 4.8 1.3 1 0 3.3-1.6 5.3-1.4 1.5.1 2.8.8 3.6 2Z"/></svg>
                     下載 Mac 版
                 </a>
-                <a href="https://apps.apple.com/app/loudscript-text-reader/id6747320736" class="mac-btn mac-btn-secondary mac-btn-compact">
-                    查看 iOS/iPadOS 版
-                </a>
-            </div>
-            <details class="mac-curl">
-                <summary>
-                    <span class="mac-note">已公證的 DMG · macOS 15.6 或以上版本</span>
-                    <span class="mac-curl-toggle">
-                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
-                        <span>使用 curl 下載</span>
-                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-                    </span>
-                </summary>
-                <div class="mac-command">
-                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
-                    <button type="button" hidden aria-label="拷貝指令" title="拷貝指令"
-                        data-copied="已拷貝指令" data-manual="請選取並拷貝指令">
-                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
-                    </button>
+                <div class="mac-hero-badges">
+                    <details class="mac-badge mac-badge-free" name="download-info">
+                        <summary aria-describedby="free-note">免費</summary>
+                        <span class="mac-badge-note" id="free-note" role="tooltip">LoudScript 目前免費，近期可能會改為付費。</span>
+                    </details>
+                    <details class="mac-badge mac-badge-beta" name="download-info">
+                        <summary aria-describedby="beta-note">測試版</summary>
+                        <span class="mac-badge-note" id="beta-note" role="tooltip">目前仍在測試階段：功能可能大幅變動，偶爾也可能出現錯誤。</span>
+                    </details>
+                    <span>macOS 15.6 以上</span>
                 </div>
-                <div class="mac-curl-note">
-                    <span role="status"></span>
-                    <span>在「終端機」中執行此指令，然後打開 DMG 檔案，將 LoudScript 拖移到「應用程式」檔案夾。</span>
-                </div>
-            </details>
-
-            <div class="ov-player" data-state="idle">
-                <button type="button" class="ov-keys" data-label-play="播放範例" data-label-stop="停止範例" aria-label="播放範例">
-                    <span class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
-                    <span class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
-                    <span class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
-                </button>
-                <p class="ov-quote" lang="zh-Hant"><span class="ov-quote-text">歡迎！在任何應用程式中選取文字，按下快捷鍵，即可聽到朗讀。</span><span class="ov-quote-lit" aria-hidden="true"></span></p>
-                <div class="ov-voices" role="group" aria-label="範例語音" hidden></div>
-                <p class="ov-hint" role="status" data-idle="按下 ⌥⌘R 或點一下按鍵。" data-played="就是這樣。同樣的按鍵在 Safari、郵件、PDF 及其他任何地方都適用。" data-error="範例無法播放。點一下按鍵再試一次。">按下 ⌥⌘R 或點一下按鍵。</p>
-                <script type="application/json" class="ov-samples">[{"voice":"kokoro","label":"Kokoro","lang":"zh-Hant","src":"/audio/kokoro.82m.zh.m4a","text":"歡迎！在任何應用程式中選取文字，按下快捷鍵，即可聽到朗讀。","words":[{"start":0.13,"end":0.653,"from":0,"to":3},{"start":1.249,"end":1.36,"from":3,"to":4},{"start":1.36,"end":1.78,"from":4,"to":6},{"start":1.78,"end":2.18,"from":6,"to":10},{"start":2.18,"end":2.38,"from":10,"to":11},{"start":2.38,"end":2.82,"from":11,"to":13},{"start":2.82,"end":3.277,"from":13,"to":16},{"start":3.668,"end":3.96,"from":16,"to":18},{"start":3.96,"end":4.664,"from":18,"to":22},{"start":4.846,"end":5.16,"from":22,"to":24},{"start":5.16,"end":5.52,"from":24,"to":26},{"start":5.52,"end":6.144,"from":26,"to":29}]},{"voice":"supertonic","label":"Supertonic","lang":"en","src":"/audio/supertonic.v3.en.m4a","text":"Welcome! Select text in any app, press the shortcut, and hear it read aloud.","words":[{"start":0,"end":0.629,"from":0,"to":8},{"start":0.973,"end":1.2,"from":9,"to":15},{"start":1.2,"end":1.58,"from":16,"to":20},{"start":1.58,"end":1.8,"from":21,"to":23},{"start":1.8,"end":1.98,"from":24,"to":27},{"start":1.98,"end":2.275,"from":28,"to":32},{"start":2.807,"end":2.96,"from":33,"to":38},{"start":2.96,"end":3.14,"from":39,"to":42},{"start":3.14,"end":3.681,"from":43,"to":52},{"start":3.994,"end":4.1,"from":53,"to":56},{"start":4.1,"end":4.3,"from":57,"to":61},{"start":4.3,"end":4.4,"from":62,"to":64},{"start":4.4,"end":4.56,"from":65,"to":69},{"start":4.56,"end":5.079,"from":70,"to":76}]}]</script>
-            </div>
-
-            <div class="mac-hero-screenshots">
-                <figure class="mac-screenshot mac-screenshot-main">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">
-                        <img src="/images/mac/mac-main-window.webp" srcset="/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w" sizes="(max-width: 600px) calc(100vw - 34px), (max-width: 908px) calc(100vw - 50px), 858px" alt="LoudScript 正在朗讀 PDF，文字與文件同步醒目顯示" width="2560" height="1410" fetchpriority="high" decoding="async">
-                    </picture>
-                </figure>
-                <figure class="mac-screenshot mac-screenshot-overlay">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-playback-settings-560.webp">
-                        <img src="/images/mac/mac-playback-settings.webp" srcset="/images/mac/mac-playback-settings-560.webp 560w, /images/mac/mac-playback-settings.webp 1120w" sizes="380px" alt="LoudScript 語音模型選擇器，顯示本機語音選項" width="1120" height="1416" decoding="async">
-                    </picture>
-                </figure>
             </div>
         </section>
 
-        <section class="mac-workflow" aria-label="LoudScript Mac 版的運作方式">
-            <span class="mac-section-label">使用方式</span>
-            <h2>三個步驟，開始聆聽。</h2>
+        <section class="mac-workflow wrap" aria-labelledby="demo">
+            <h2 id="demo">看看 Mac 上的操作。</h2>
             <div class="mac-demo">
                 <figure class="mac-demo-media">
                     <picture>
@@ -299,17 +292,14 @@
                 </figure>
                 <div class="mac-steps">
                     <article class="mac-step-card" data-chapter-start="0" data-chapter-end="14.75">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <h3>選取或截圖辨識</h3>
                         <p>在任意 App 選取文字並按 ⌥⌘R，或拖曳框選螢幕上的文字透過 OCR 立即朗讀。</p>
                     </article>
                     <article class="mac-step-card" data-chapter-start="14.75" data-chapter-end="21">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <h3>PDF 同步高亮</h3>
                         <p>在原始 PDF 旁對照閱讀擷取的文字，目前朗讀的句子會在雙檢視中同步高亮。</p>
                     </article>
-                    <article class="mac-step-card" data-chapter-start="21" data-chapter-end="25.4">
-                        <span class="mac-step-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <article class="mac-step-card" data-chapter-start="21" data-chapter-end="28.5">
                         <h3>切換本機語音</h3>
                         <p>在 Mac 上隨時切換 Supertonic、Kokoro 或 Apple 語音，並自由調整語速。</p>
                     </article>
@@ -317,236 +307,133 @@
             </div>
         </section>
 
-        <section class="mac-ways" aria-labelledby="ways-title">
-            <span class="mac-section-label">你的朗讀按鍵</span>
-            <h2 id="ways-title">一個快捷鍵，兩種朗讀方式。</h2>
-            <div class="mac-way-list">
-                <article class="mac-way">
-                    <span class="mac-way-icon mac-way-icon-selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H10a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1.5M8.5 20H10a2 2 0 0 0 2-2 2 2 0 0 0 2 2h1.5M12 6v12M9.5 12h5"/></svg></span>
-                    <div>
-                        <h3>已選取文字</h3>
-                        <p>LoudScript 會立即朗讀。</p>
-                    </div>
-                </article>
-                <article class="mac-way">
-                    <span class="mac-way-icon mac-way-icon-capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5V7a3 3 0 0 1 3-3h1.5M15.5 4H17a3 3 0 0 1 3 3v1.5M20 15.5V17a3 3 0 0 1-3 3h-1.5M8.5 20H7a3 3 0 0 1-3-3v-1.5"/></svg></span>
-                    <div>
-                        <h3>未選取任何內容</h3>
-                        <p>框選螢幕上的任何文字。首次使用時，macOS 會要求螢幕錄製權限。</p>
-                    </div>
-                </article>
+        <section class="features" id="inside" aria-labelledby="inside-title">
+            <div class="wrap features-heading">
+                <h2 id="inside-title">功能一覽</h2>
+                <div class="feature-controls" hidden>
+                    <button type="button" aria-controls="feature-list" aria-label="上一項功能" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                    </button>
+                    <button type="button" aria-controls="feature-list" aria-label="下一項功能">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </button>
+                </div>
             </div>
-            <ul class="mac-trust">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>僅在按下 ⌥⌘R 時讀取</li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>語音在你的 Mac 上運作</li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 2.8 8 7 9.8 4.2-1.8 7-5.4 7-9.8V5.8L12 3Z"/></svg>隨時可以關閉</li>
-            </ul>
+            <div id="feature-list">
+                <a class="feature feature-player" href="/zh-hant/read-selected-text-aloud-mac/" hreflang="zh-Hant">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/audience-floating.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M12 11h7v6h-7z"/></svg>浮動播放器</h3>
+                    <p>不用切換 App，就能暫停、調整速度或跟著文字一起讀。</p>
+                </a>
+                <a class="feature feature-pdf" href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-pdf.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3z M14 3v6h5 M9 13h6m-6 4h4"/></svg>PDF 反白標示</h3>
+                    <p>一邊聆聽，一邊在 PDF 原始頁面上查看目前朗讀的句子。</p>
+                </a>
+                <a class="feature feature-capture" href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-ocr.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4 M8 10V8h8v2m-4-2v8m-2 0h4"/></svg>螢幕擷取</h3>
+                    <p>截圖或掃描文件裡無法選取的文字，拖曳框選就能聽。</p>
+                </a>
+                <a class="feature feature-models" href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-offline-voices.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>離線聲音</h3>
+                    <p>試聽 Apple 的聲音，或下載其他聲音離線聆聽。</p>
+                </a>
+                <a class="feature feature-save" href="/text-to-audio-file-mac/" hreflang="en">
+                    <div class="feature-scene" aria-hidden="true">
+                        <div class="feature-shot"><img src="/images/home/guide-audio-file.webp" width="960" height="600" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+                    <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>匯出音訊 <small class="mac-link-language" aria-label="英文頁面">EN</small></h3>
+                    <p>使用 Apple 的聲音或 Supertonic 將朗讀內容儲存為 WAV 檔，隨身帶著聽。</p>
+                </a>
+            </div>
         </section>
 
         <section id="voices" class="mac-voices" aria-labelledby="voices-title">
-            <span class="mac-section-label">本機語音</span>
-            <h2 id="voices-title">選擇一種聲音。</h2>
-            <p class="mac-section-intro">Apple 的聲音可立即使用。其他聲音完全在你的 Mac 上執行，並在背景下載。點按播放即可先試聽。</p>
-            <div class="mac-voice-grid">
-                <article class="mac-voice-card">
-                    <h3>Apple</h3>
-                    <p>macOS 內建，提供最廣泛的語言支援。</p>
-                    <span class="mac-voice-meta">內建 · 立即可用</span>
-                </article>
-                <article class="mac-voice-card mac-voice-card-pick">
-                    <h3>Supertonic</h3>
-                    <p>快速的多語言本機語音，提供多種語音風格。</p>
-                    <span class="mac-voice-meta">推薦</span>
-                    <button type="button" class="mac-voice-play" data-voice="supertonic" data-label-play="播放 Supertonic 試聽" data-label-stop="停止 Supertonic 試聽" aria-label="播放 Supertonic 試聽" aria-pressed="false" hidden><svg class="mac-voice-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="mac-voice-icon-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
-                </article>
-                <article class="mac-voice-card">
-                    <h3>Kokoro</h3>
-                    <p>精簡的本機語音，支援英文與普通話。</p>
-                    <span class="mac-voice-meta">需要 Apple 晶片</span>
-                    <button type="button" class="mac-voice-play" data-voice="kokoro" data-label-play="播放 Kokoro 試聽" data-label-stop="停止 Kokoro 試聽" aria-label="播放 Kokoro 試聽" aria-pressed="false" hidden><svg class="mac-voice-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg><svg class="mac-voice-icon-stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
-                </article>
+            <div class="wrap split">
+                <div>
+                    <h2 id="voices-title">找到喜歡的聲音。</h2>
+                    <p>使用 Apple 內建語音，或下載其他語音。即使離線，也能直接在 Mac 上朗讀。</p>
+                <a href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant">比較離線文字轉語音引擎 <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="sample">
+                    <div class="ov-voices" role="group" aria-label="範例語音" hidden></div>
+                    <p class="ov-quote" lang="zh-Hant"><span class="ov-quote-text">歡迎！在任何應用程式中選取文字，按下快捷鍵，即可聽到朗讀。</span><span class="ov-quote-lit" aria-hidden="true"></span></p>
+                    <div class="transport">
+                        <button type="button" class="ov-play" aria-label="播放範例" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 5q0-2.6 2.3-1.3l12 7q2.2 1.3 0 2.6l-12 7Q6 21.6 6 19Z"/><rect class="stop" x="5" y="5" width="14" height="14" rx="3"/></svg>
+                        </button>
+                        <div class="track" aria-hidden="true"><span></span></div>
+                        <span class="time" aria-hidden="true"></span>
+                    </div>
+                    <p class="sample-error" role="status"></p>
+                    <script type="application/json" class="ov-samples">[{"voice":"kokoro","label":"Kokoro","lang":"zh-Hant","src":"/audio/kokoro.82m.zh.m4a","text":"歡迎！在任何應用程式中選取文字，按下快捷鍵，即可聽到朗讀。","words":[{"start":0.13,"end":0.653,"from":0,"to":3},{"start":1.249,"end":1.36,"from":3,"to":4},{"start":1.36,"end":1.78,"from":4,"to":6},{"start":1.78,"end":2.18,"from":6,"to":10},{"start":2.18,"end":2.38,"from":10,"to":11},{"start":2.38,"end":2.82,"from":11,"to":13},{"start":2.82,"end":3.277,"from":13,"to":16},{"start":3.668,"end":3.96,"from":16,"to":18},{"start":3.96,"end":4.664,"from":18,"to":22},{"start":4.846,"end":5.16,"from":22,"to":24},{"start":5.16,"end":5.52,"from":24,"to":26},{"start":5.52,"end":6.144,"from":26,"to":29}]},{"voice":"supertonic","label":"Supertonic","lang":"en","src":"/audio/supertonic.v3.en.m4a","text":"Welcome! Select text in any app, press the shortcut, and hear it read aloud.","words":[{"start":0,"end":0.629,"from":0,"to":8},{"start":0.973,"end":1.2,"from":9,"to":15},{"start":1.2,"end":1.58,"from":16,"to":20},{"start":1.58,"end":1.8,"from":21,"to":23},{"start":1.8,"end":1.98,"from":24,"to":27},{"start":1.98,"end":2.275,"from":28,"to":32},{"start":2.807,"end":2.96,"from":33,"to":38},{"start":2.96,"end":3.14,"from":39,"to":42},{"start":3.14,"end":3.681,"from":43,"to":52},{"start":3.994,"end":4.1,"from":53,"to":56},{"start":4.1,"end":4.3,"from":57,"to":61},{"start":4.3,"end":4.4,"from":62,"to":64},{"start":4.4,"end":4.56,"from":65,"to":69},{"start":4.56,"end":5.079,"from":70,"to":76}]}]</script>
+                </div>
             </div>
         </section>
 
-        <section class="mac-features" aria-label="主要功能">
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">PDF 朗讀</span>
-                <h2>邊聽邊看原始頁面。</h2>
-                <p>匯入所需頁面，一邊聆聽，一邊在原始 PDF 中同步查看朗讀位置。</p>
-            </article>
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">截圖 OCR</span>
-                <h2>朗讀無法選取的文字。</h2>
-                <p>擷取圖片或 App 中的文字，然後聆聽內容。</p>
-            </article>
-            <article class="mac-feature-card">
-                <span class="mac-feature-label">背景播放</span>
-                <h2>工作時繼續聆聽。</h2>
-                <p>使用小型浮動播放器控制播放，無需切換視窗。</p>
-            </article>
-        </section>
-
-        <section class="mac-detail" aria-label="PDF 朗讀功能">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">PDF 朗讀</span>
-                <h2>讓文字與文件並排呈現。</h2>
-                <p>
-                    並排查看擷取的文字與原始 PDF。LoudScript 會在兩邊同步醒目顯示目前朗讀的句子。
-                </p>
-                <ul class="mac-detail-list">
-                    <li>匯入前選擇頁面範圍</li>
-                    <li>跨頁朗讀時自動跟隨播放進度</li>
-                    <li>需要更多空間時隱藏文字或概覽</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot" style="width: 100%">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-main-window-640.webp">
-                        <img src="/images/mac/mac-main-window.webp" srcset="/images/mac/mac-main-window-640.webp 640w, /images/mac/mac-main-window-1280.webp 1280w, /images/mac/mac-main-window.webp 2560w" sizes="(max-width: 900px) calc(100vw - 66px), 606px" alt="LoudScript PDF 播放畫面，文字與文件同步醒目顯示" width="2560" height="1410" loading="lazy" decoding="async">
-                    </picture>
+        <section class="stories" id="stories" aria-labelledby="stories-title">
+            <h2 id="stories-title">來自讀者的信</h2>
+            <div class="letters wrap" role="radiogroup" aria-labelledby="stories-title">
+                <input type="radio" name="reader" id="reader-kevin" aria-describedby="quote-kevin" checked>
+                <label for="reader-kevin"><span aria-hidden="true">K</span><b>Kevin</b><small>小說創作</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Kevin<span>Dec 11, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-kevin">“I am a novelist and I use your tool to read back my prose.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-sergio" aria-describedby="quote-sergio">
+                <label for="reader-sergio"><span aria-hidden="true">S</span><b>Sergio</b><small>閱讀 PDF</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Sergio<span>Nov 12, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-sergio">“Your software is amazing, and I love it. It is super useful :)”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-srikar" aria-describedby="quote-srikar">
+                <label for="reader-srikar"><span aria-hidden="true">S</span><b>Srikar</b><small>鍵盤快速鍵</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Srikar<span>Nov–Dec 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-srikar">“I've recently started using LoudScript and really like the PocketTTS and keyboard shortcuts.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-chirag" aria-describedby="quote-chirag">
+                <label for="reader-chirag"><span aria-hidden="true">C</span><b>Chirag</b><small>支援 Intel Mac</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Chirag<span>May 19, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-chirag">“I am so happy having found this app. Thank you for developing it.”</blockquote>
+                </figure>
+                <input type="radio" name="reader" id="reader-craig" aria-describedby="quote-craig">
+                <label for="reader-craig"><span aria-hidden="true">C</span><b>Craig</b><small>Siri 聲音</small></label>
+                <figure lang="en" translate="no">
+                    <figcaption>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                        Craig<span>Jul 22, 2026</span>
+                    </figcaption>
+                    <blockquote id="quote-craig">“I love the app so far! Very well done.”</blockquote>
                 </figure>
             </div>
         </section>
 
-        <section class="mac-detail mac-detail-reverse" aria-label="語音與播放設定">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">語音與播放</span>
-                <h2>自訂 LoudScript 的朗讀方式。</h2>
-                <p>
-                    選擇語音、調整語速，並可開啟 AI 文字整理，讓語句更流暢。
-                </p>
-                <ul class="mac-detail-list">
-                    <li>在 LoudScript 中管理已下載的語音</li>
-                    <li>使用 Apple 語音作為後備</li>
-                    <li>隨時調整語速</li>
-                    <li>將語音儲存為 WAV 音訊檔</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-playback-settings-560.webp">
-                        <img src="/images/mac/mac-playback-settings.webp" srcset="/images/mac/mac-playback-settings-560.webp 560w, /images/mac/mac-playback-settings.webp 1120w" sizes="(max-width: 900px) min(400px, calc(100vw - 66px)), 400px" alt="LoudScript 語音模型選擇器，顯示 Apple、Supertonic、Kokoro 與 PocketTTS" width="1120" height="1416" loading="lazy" decoding="async">
-                    </picture>
-                </figure>
-            </div>
-        </section>
-
-        <section class="mac-detail" aria-label="朗讀歷史功能">
-            <div class="mac-detail-text">
-                <span class="mac-section-label">朗讀歷史</span>
-                <h2>隨時重溫聽過的內容。</h2>
-                <p>
-                    LoudScript 會儲存每次朗讀的來源、語言與文字。搜尋歷史記錄，隨時再次聆聽。
-                </p>
-                <ul class="mac-detail-list">
-                    <li>查看每次朗讀的來源</li>
-                    <li>比較原始文字與格式化文字</li>
-                    <li>檢視朗讀時間與文字詳細資訊</li>
-                </ul>
-            </div>
-            <div class="mac-detail-img">
-                <figure class="mac-screenshot mac-screenshot-constrained">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="/images/mac/mac-history-overview-380.webp">
-                        <img src="/images/mac/mac-history-overview.webp" srcset="/images/mac/mac-history-overview-380.webp 380w, /images/mac/mac-history-overview.webp 760w" sizes="(max-width: 900px) min(400px, calc(100vw - 66px)), 400px" alt="LoudScript 朗讀概覽，顯示語言、來源、文字與播放詳細資訊" width="760" height="1800" loading="lazy" decoding="async">
-                    </picture>
-                </figure>
-            </div>
-        </section>
-
-        <section class="mac-audiences" aria-labelledby="audiences-title">
-            <span class="mac-section-label">為日常閱讀而設計</span>
-            <h2 id="audiences-title">專為工作、學習與輔助使用設計的 Mac 文字朗讀器。</h2>
-            <div class="mac-audience-grid">
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-proofread.webp" srcset="/images/home/audience-proofread-600.webp 600w, /images/home/audience-proofread.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript 正在朗讀草稿，並醒目顯示目前的句子" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>用耳朵校對</h3>
-                    <p>聆聽草稿、電子郵件與稿件，找出遺漏文字、不順語句與重複內容。</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-study.webp" srcset="/images/home/audience-study-600.webp 600w, /images/home/audience-study.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript 正在朗讀學習資料，並醒目顯示目前的段落" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>不用一直盯著螢幕學習</h3>
-                    <p>一邊聆聽選取的段落，一邊做筆記、複習資料，或讓眼睛休息。</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-ocr.webp" srcset="/images/home/audience-ocr-600.webp 600w, /images/home/audience-ocr.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript 正在朗讀透過截圖 OCR 擷取的文字，觸發方式顯示為截圖 OCR" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>朗讀無法選取的文字</h3>
-                    <p>當圖片、PDF 閱讀器或其他介面無法選取文字時，使用截圖 OCR 擷取並朗讀內容。</p>
-                </article>
-                <article class="mac-audience-card">
-                    <img class="mac-card-shot" src="/images/home/audience-floating.webp" srcset="/images/home/audience-floating-600.webp 600w, /images/home/audience-floating.webp 1200w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 1100px) calc(50vw - 82px), 470px" alt="LoudScript 浮動播放器正在朗讀一份食譜，並標示目前的句子" width="1200" height="750" loading="lazy" decoding="async">
-                    <h3>邊工作邊聆聽</h3>
-                    <p>讓浮動播放器保持在視窗上方，LoudScript 便會在背景繼續朗讀。</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="mac-guides" id="guides" aria-labelledby="guides-title">
-            <span class="mac-section-label">Mac 文字轉語音指南</span>
-            <h2 id="guides-title">選擇你需要的朗讀方式。</h2>
-            <div class="mac-guide-grid">
-                <a class="mac-guide-card" href="/zh-hant/read-selected-text-aloud-mac/" hreflang="zh-Hant">
-                    <img class="mac-card-shot" src="/images/home/guide-selected-text.webp" srcset="/images/home/guide-selected-text-480.webp 480w, /images/home/guide-selected-text.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>選取文字</span>
-                    <h3>在 Mac 上朗讀選取的文字</h3>
-                    <p>在瀏覽器、編輯器、郵件 App 與其他 Mac App 中使用「服務」選單或 Option-Command-R。</p>
-                </a>
-                <a class="mac-guide-card" href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant">
-                    <img class="mac-card-shot" src="/images/home/guide-ocr.webp" srcset="/images/home/guide-ocr-480.webp 480w, /images/home/guide-ocr.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>截圖 OCR</span>
-                    <h3>將螢幕文字轉換成語音</h3>
-                    <p>框選無法選取的文字，使用 macOS OCR 辨識後朗讀。</p>
-                </a>
-                <a class="mac-guide-card" href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant">
-                    <img class="mac-card-shot" src="/images/home/guide-offline-voices.webp" srcset="/images/home/guide-offline-voices-480.webp 480w, /images/home/guide-offline-voices.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>本機語音</span>
-                    <h3>比較離線文字轉語音引擎</h3>
-                    <p>比較各引擎支援的 Mac 機型、語言、下載大小與語音。</p>
-                </a>
-                <a class="mac-guide-card" href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant">
-                    <img class="mac-card-shot" src="/images/home/guide-pdf.webp" srcset="/images/home/guide-pdf-480.webp 480w, /images/home/guide-pdf.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>PDF 朗讀</span>
-                    <h3>在 Mac 上朗讀 PDF</h3>
-                    <p>匯入最多 50 頁，並在原始文件中跟隨同步醒目提示。</p>
-                </a>
-                <a class="mac-guide-card" href="/zh-hant/best-text-to-speech-app-for-mac/" hreflang="zh-Hant">
-                    <img class="mac-card-shot" src="/images/home/guide-chooser.webp" srcset="/images/home/guide-chooser-480.webp 480w, /images/home/guide-chooser.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>選擇 App</span>
-                    <h3>選擇 Mac 文字轉語音 App</h3>
-                    <p>比較重要的工作流程、隱私界線、相容性與限制。</p>
-                </a>
-                <a class="mac-guide-card" href="/text-to-audio-file-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-audio-file.webp" srcset="/images/home/guide-audio-file-480.webp 480w, /images/home/guide-audio-file.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>音訊檔案 <small class="mac-link-language" aria-label="英文頁面">EN</small></span>
-                    <h3>將文字轉語音儲存為音訊檔</h3>
-                    <p>使用 Apple 與 Supertonic 語音匯出 WAV 檔，或使用 macOS 的 say 指令。</p>
-                </a>
-                <a class="mac-guide-card" href="/kokoro-tts-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-kokoro.webp" srcset="/images/home/guide-kokoro-480.webp 480w, /images/home/guide-kokoro.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Kokoro 語音 <small class="mac-link-language" aria-label="英文頁面">EN</small></span>
-                    <h3>在 Mac 上使用 Kokoro 文字轉語音</h3>
-                    <p>在 LoudScript 中下載 Kokoro，無需 Python 即可在配備 Apple 晶片的 Mac 上執行。</p>
-                </a>
-                <a class="mac-guide-card" href="/speechify-alternative-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-speechify.webp" srcset="/images/home/guide-speechify-480.webp 480w, /images/home/guide-speechify.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Speechify 替代方案 <small class="mac-link-language" aria-label="英文頁面">EN</small></span>
-                    <h3>免費的 Mac 版 Speechify 替代方案</h3>
-                    <p>比較價格、離線使用、選取文字、PDF 與音訊匯出。</p>
-                </a>
-                <a class="mac-guide-card" href="/elevenreader-mac/" hreflang="en">
-                    <img class="mac-card-shot" src="/images/home/guide-elevenreader.webp" srcset="/images/home/guide-elevenreader-480.webp 480w, /images/home/guide-elevenreader.webp 960w" sizes="(max-width: 600px) calc(100vw - 82px), (max-width: 900px) calc(50vw - 82px), (max-width: 1100px) calc(33vw - 76px), 292px" alt="" width="960" height="600" loading="lazy" decoding="async">
-                    <span>Mac 上的 ElevenReader <small class="mac-link-language" aria-label="英文頁面">EN</small></span>
-                    <h3>在 Mac 上使用 ElevenReader</h3>
-                    <p>了解 ElevenReader 目前在 Mac 上提供哪些功能，以及原生朗讀 App 適合哪些情境。</p>
-                </a>
-            </div>
-        </section>
-
-        <section class="mac-faq" aria-labelledby="faq-title">
-            <span class="mac-section-label">常見問題</span>
-            <h2 id="faq-title">LoudScript Mac 版常見問題</h2>
+        <section class="mac-faq wrap split" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">常見問題</h2>
             <div class="mac-faq-list">
                 <details>
                     <summary>如何讓 Mac 朗讀選取的文字？</summary>
@@ -554,7 +441,7 @@
                 </details>
                 <details>
                     <summary>可以從 Mac 選單列使用 LoudScript 嗎？</summary>
-                    <p>可以。按一下選單列圖像即可朗讀選取的文字、暫停或停止朗讀。在設定中關閉 Show in Dock，關閉視窗後就只會顯示選單列圖像。 <a href="/macos-text-to-speech/" hreflang="en" style="color: var(--link)">比較 Mac 內建朗讀功能與 LoudScript <small class="mac-link-language" aria-label="英文頁面">EN</small></a></p>
+                    <p>可以。按一下選單列圖像即可朗讀選取的文字、暫停或停止朗讀。在設定中關閉 Show in Dock，關閉視窗後就只會顯示選單列圖像。 <a href="/macos-text-to-speech/" hreflang="en">比較 Mac 內建朗讀功能與 LoudScript <small class="mac-link-language" aria-label="英文頁面">EN</small></a></p>
                 </details>
                 <details>
                     <summary>LoudScript 可以朗讀截圖或圖片中的文字嗎？</summary>
@@ -580,38 +467,62 @@
         </section>
 
         <section class="mac-final-cta">
-            <div class="ov-keys ov-keys-small" aria-hidden="true">
-                <span class="ov-key" data-key="alt"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M3 5h6l6 14h6M14 5h7"/></svg></span></span>
-                <span class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
-                <span class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
-            </div>
             <h2>開始在 Mac 上聆聽。</h2>
             <p>免費直接下載，並已通過 Apple 公證。無需 App Store 帳戶。</p>
-            <div class="mac-cta-group" role="group" aria-label="下載 LoudScript Mac 版">
-                <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+            <a href="https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg" download data-download-version="0.1.56" class="mac-btn mac-btn-primary">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.3.8c.2 1.4-.5 3-1.4 4-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9C14.4 1.7 16 1 17.3.8ZM21.5 8.6c-3.8 2.2-3.3 7.3.8 8.9-.5 1.4-1.3 2.8-2.3 4.1-2.8 3.9-4.1 1-7.4 1-3.1 0-4.7 2.8-7.2-.6C.6 15.6 1 7 7.8 6.7c1.9-.1 3.7 1.3 4.8 1.3 1 0 3.3-1.6 5.3-1.4 1.5.1 2.8.8 3.6 2Z"/></svg>
                     下載 LoudScript Mac 版
                 </a>
-            </div>
+            <details class="mac-curl">
+                <summary>
+                    <span class="mac-curl-toggle">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="m5 7 3 3-3 3m5 0h4"/></svg>
+                        <span>使用 curl 下載</span>
+                        <svg class="mac-curl-chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </span>
+                </summary>
+                <div class="mac-command">
+                    <code dir="ltr" translate="no"><b>curl</b> <span>-fLO</span> https://loudscript.app/<wbr>LoudScript.dmg</code>
+                    <button type="button" hidden aria-label="拷貝指令" title="拷貝指令"
+                        data-copied="已拷貝指令" data-manual="請選取並拷貝指令">
+                        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4V3.5A1.5 1.5 0 0 0 11.5 2h-7A1.5 1.5 0 0 0 3 3.5v8A1.5 1.5 0 0 0 4.5 13H5"/></svg>
+                    </button>
+                </div>
+                <div class="mac-curl-note">
+                    <span role="status"></span>
+                    <span>在「終端機」中執行此指令，然後打開 DMG 檔案，將 LoudScript 拖移到「應用程式」檔案夾。</span>
+                </div>
+            </details>
         </section>
     </main>
 
-    <footer class="mac-footer">
-        <nav class="mac-footer-links" aria-label="頁尾導覽">
-            <a href="/changelog.html" hreflang="en">更新記錄 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-            <a href="/tos.html" hreflang="en">條款 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-            <a href="/privacy.html" hreflang="en">隱私權 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-            <a href="/support.html" hreflang="en">支援 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-            <a href="/zh-hant/read-selected-text-aloud-mac/" hreflang="zh-Hant">選取文字指南</a>
-            <a href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant">OCR 指南</a>
-            <a href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant">離線語音</a>
-            <a href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant">PDF 指南</a>
-            <a href="/zh-hant/best-text-to-speech-app-for-mac/" hreflang="zh-Hant">挑選文字轉語音 App</a>
-            <a href="/loudscript-mac-vs-ios/" hreflang="en">Mac vs iOS <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
-        </nav>
-        <p class="mac-footer-credit">
-            製作： <a href="https://twitter.com/hoyelam" rel="noopener">Hoye Lam</a> &middot; &copy;2026 Kin-Yee
-        </p>
+    <footer class="wrap">
+        <details id="guides">
+            <summary>Mac 文字轉語音指南</summary>
+            <nav aria-label="指南">
+                <a href="/zh-hant/guides/">指南 <span aria-hidden="true">→</span></a>
+                <a href="/zh-hant/read-selected-text-aloud-mac/" hreflang="zh-Hant">在 Mac 上朗讀選取的文字</a>
+                <a href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant">朗讀螢幕上無法選取的文字</a>
+                <a href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant">比較離線文字轉語音引擎</a>
+                <a href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant">在 Mac 上朗讀 PDF</a>
+                <a href="/zh-hant/best-text-to-speech-app-for-mac/" hreflang="zh-Hant">比較 8 種 Mac 文字轉語音工具</a>
+                <a href="/text-to-audio-file-mac/" hreflang="en">將朗讀內容儲存為音訊檔 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/kokoro-tts-mac/" hreflang="en">在 Mac 上使用 Kokoro 文字轉語音 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/speechify-alternative-mac/" hreflang="en">免費的 Mac 版 Speechify 替代方案 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/elevenreader-mac/" hreflang="en">在 Mac 上使用 ElevenReader <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/loudscript-mac-vs-ios/" hreflang="en">Mac vs iOS <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+            </nav>
+        </details>
+        <div class="footer-row">
+            <p>製作： <a href="https://twitter.com/hoyelam" rel="noopener">Hoye Lam</a> &middot; &copy;2026 Kin-Yee</p>
+            <nav aria-label="頁尾導覽">
+                <a class="ios-footer" href="https://apps.apple.com/app/loudscript-text-reader/id6747320736">iPhone &amp; iPad ↗</a>
+                <a href="/changelog.html" hreflang="en">更新記錄 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/support.html" hreflang="en">支援 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/privacy.html" hreflang="en">隱私權 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+                <a href="/tos.html" hreflang="en">條款 <small class="mac-link-language" aria-label="英文頁面">EN</small></a>
+            </nav>
+        </div>
     </footer>
-
 </body>
 </html>

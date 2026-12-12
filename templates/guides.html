@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{textDirection}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow" data-build-only="robots">
+    <title>{{title}}</title>
+    <meta name="description" content="{{intro}}">
+    <link rel="canonical" href="{{canonical}}">
+    {{alternates}}
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
+    <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
+</head>
+<body class="mac-page">
+    <main class="mac-shell">
+        <header class="mac-nav">
+            <a href="{{homeUrl}}" class="mac-brand" aria-label="{{homeLabel}}"><img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" class="mac-brand-logo" width="44" height="44" alt=""><span>LoudScript</span></a>
+            <nav class="mac-nav-links" aria-label="{{navigation}}">
+                <a href="{{homeUrl}}">{{overview}}</a>
+                <a href="{{libraryUrl}}" aria-current="page">{{guides}}</a>
+                <a href="/support.html" hreflang="en">{{support}}</a>
+                <a href="https://loudscript.app/LoudScript.dmg" download class="mac-nav-cta">{{download}}</a>
+            </nav>
+{{languages}}
+        </header>
+        <article class="seo-page">
+            <h1>{{title}}</h1>
+            <p class="library-intro">{{intro}}</p>
+            <a class="library-start" href="{{selectedUrl}}">
+                <div>
+                    <span>{{start}}</span>
+                    <h2>{{selected}}</h2>
+                    <strong>{{learn}} <span aria-hidden="true">→</span></strong>
+                </div>
+                <div class="library-player" aria-hidden="true">
+                    <img src="/images/home/audience-floating.webp" width="1200" height="750" alt="">
+                </div>
+            </a>
+            <h2 class="library-title">{{more}}</h2>
+            <div class="library-tasks">{{tasks}}</div>
+            <h2 class="library-title">{{compare}}</h2>
+            <div class="library-list">{{comparisons}}</div>
+        </article>
+    </main>
+</body>
+</html>
