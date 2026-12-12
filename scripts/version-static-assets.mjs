@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 // Content hashes on relative JS module imports and HTML asset references make
 // every deploy fetch the exact files its markup and scripts were written against.
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const htmlAssetReference = /(["'])\/?((?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?\1/g;
+const htmlAssetReference = /(["'])\/?((?:css|js)\/[\w.-]+\.(?:css|js)|images\/loudscript-icon-\d+\.webp|favicon\.ico|favicon-\d+x\d+\.png|apple-touch-icon\.png)(?:\?v=[0-9a-f]*)?\1/g;
 const jsImportReference = /(\bfrom\s*)(["'])\.\/([\w.-]+\.js)(?:\?v=[0-9a-f]*)?\2/g;
 const skippedDirectories = new Set([".git", "node_modules"]);
 
@@ -71,7 +71,7 @@ for (const file of jsFiles) {
   }
 }
 
-// Step 2: Version /css and /js references in all HTML files.
+// Step 2: Version styles, scripts and app icons in all HTML files.
 for (const file of await filesWithExtension(siteRoot, ".html")) {
   const html = await readFile(file, "utf8");
   const updated = await versionHtml(html);
@@ -81,6 +81,6 @@ for (const file of await filesWithExtension(siteRoot, ".html")) {
 }
 
 if (stale.length > 0) {
-  console.error(`Stale /css or /js references; run npm run build:\n${stale.join("\n")}`);
+  console.error(`Stale asset references; run npm run build:\n${stale.join("\n")}`);
   process.exit(1);
 }

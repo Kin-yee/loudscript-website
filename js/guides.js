@@ -66,6 +66,14 @@
             results.querySelector("a")?.focus();
         }
     });
+    results.addEventListener("keydown", event => {
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        const link = event.target.closest("a");
+        if (!link) return;
+        event.preventDefault();
+        const next = event.key === "ArrowUp" ? link.previousElementSibling ?? input : link.nextElementSibling;
+        next?.focus();
+    });
     function close() {
         input.value = "";
         expanded = false;

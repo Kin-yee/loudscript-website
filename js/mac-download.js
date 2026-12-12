@@ -4,7 +4,7 @@ function trackDownload(event) {
   window.plausible?.("Mac DMG Click");
 }
 
-for (const link of document.querySelectorAll("a[data-download-version]")) {
+for (const link of document.querySelectorAll('a[data-download-version], a[href="https://loudscript.app/LoudScript.dmg"]')) {
   link.addEventListener("click", trackDownload);
   link.addEventListener("auxclick", trackDownload);
 }

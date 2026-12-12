@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { locales, hreflangAlternates, localizedUrl } from "./locales.mjs";
-import { guideLastModified, latestMacRelease } from "./site-metadata.mjs";
+import { guideLastModified } from "./site-metadata.mjs";
 import { languageNavigation, localizedGuideText } from "./build-localized-guides.mjs";
 import { withoutGuideLayout } from "./guide-layout.mjs";
 
@@ -79,13 +79,13 @@ for (const locale of locales) {
 
   const values = {
     ...labels,
-    lang: id, canonical: localizedUrl(locale, "guides"),
+    lang: id, textDirection: locale.textDirection, canonical: localizedUrl(locale, "guides"),
     alternates: hreflangAlternates("guides").map(([lang, url]) => `<link rel="alternate" hreflang="${lang}" href="${url}">`).join("\n    "),
     languages: languageNavigation("guides", id, locale.languageAria),
     homeUrl: locale.href, libraryUrl: href("home"), selectedUrl: href("selected"),
     overview: localizedGuideText[id]?.Overview ?? "Overview",
     homeLabel: m["nav.homeAria"], navigation: m["nav.pageAria"], support: m["nav.support"], guides: m["nav.guides"],
-    download: m["nav.downloadDmg"], downloadUrl: latestMacRelease.downloadUrl, version: latestMacRelease.version,
+    download: m["nav.downloadDmg"],
     selected: m["guides.selected.title"],
     tasks: ["pdf", "capture", "models", "save"].map(key => `
                 <a ${target(key)} class="task-${key}">

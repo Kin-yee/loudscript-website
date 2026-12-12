@@ -8,6 +8,7 @@ if (player) {
     const quoteLit = quote.querySelector(".ov-quote-lit");
     const voices = player.querySelector(".ov-voices");
     const hint = player.querySelector(".ov-hint");
+    const caption = player.querySelector(".ov-caption span");
     const playButton = player.querySelector(".ov-play");
     const progress = player.querySelector(".track span");
     const timeLabel = player.querySelector(".time");
@@ -35,6 +36,7 @@ if (player) {
     const lightSentence = (index) => {
         if (index === litSentence) return;
         litSentence = index;
+        caption.textContent = sentences[index]?.span.textContent ?? "";
         sentences.forEach(({ span }, position) => {
             span.classList.toggle("is-spoken", position < index);
             span.classList.toggle("is-current", position === index);
@@ -90,6 +92,7 @@ if (player) {
         audio.src = sample.src;
         showProgress(0);
         quote.lang = sample.lang;
+        caption.lang = sample.lang;
         quoteText.textContent = sample.text;
         sentences = [];
         for (const word of sample.words) {

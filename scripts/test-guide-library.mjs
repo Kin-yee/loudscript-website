@@ -17,6 +17,9 @@ for (const locale of locales) {
     assert.ok(hub.includes(`<h1>${labels[locale.id].title}</h1>`));
     assert.deepEqual(Object.keys(labels[locale.id]).sort(), Object.keys(labels.en).sort());
     assert.ok(!hub.includes("undefined"));
+    // The Mac release job only commits changes to its existing list of release pages.
+    assert.ok(hub.includes('href="https://loudscript.app/LoudScript.dmg" download'));
+    assert.ok(!hub.includes("data-download-version"));
     const url = localizedUrl(locale, "guides");
     assert.ok(hub.includes(`rel="canonical" href="${url}"`));
     assert.ok(sitemap.includes(`<loc>${url}</loc>`));

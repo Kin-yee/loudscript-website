@@ -3,12 +3,12 @@
 <head>
     <link rel="preconnect" href="https://plausible.io" crossorigin>
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
-    <script defer src="/js/mac-download.js?v=c23ba99ac7"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
     <script defer src="/js/copy-command.js?v=12962909d9"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <script defer src="/js/home-features.js?v=2446fa5dbc"></script>
     <script defer src="/js/home-demo.js?v=8ef7e81586"></script>
-    <script defer src="/js/overture.js?v=8f0db11434"></script>
+    <script defer src="/js/overture.js?v=3c380f8492"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -47,7 +47,7 @@
     <link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/">
     <link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/">
     <link rel="alternate" hreflang="x-default" href="https://loudscript.app/">
-    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script>
         // Apply a saved override before the first paint. CSS follows the system otherwise.
@@ -57,10 +57,10 @@
         } catch { /* Storage is optional. */ }
     </script>
     <script defer src="/js/appearance.js?v=2da8ced347"></script>
-    <link rel="stylesheet" href="/css/landing.css?v=92dad2ed42">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="stylesheet" href="/css/landing.css?v=6d89db2aa3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fdc1752391">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=c6b8b8a1dd">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3bf0ad6dc9">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="color-scheme" content="dark light">
@@ -161,7 +161,7 @@
 <body id="top">
     <header class="mac-nav">
         <a href="#top" class="mac-brand" aria-label="Accéder à la page d’accueil de LoudScript">
-            <img src="/images/loudscript-icon-88.webp" alt="" width="44" height="44">
+            <img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" alt="" width="44" height="44">
             LoudScript
         </a>
         <nav class="mac-nav-links" aria-label="Navigation de la page">
@@ -244,7 +244,10 @@
                     <span aria-hidden="true" class="ov-key" data-key="meta"><span class="ov-key-face"><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></span></span>
                     <span aria-hidden="true" class="ov-key" data-key="r"><span class="ov-key-face">R</span></span>
                 </button>
-                <p class="ov-hint" role="status" data-idle="Touchez les touches pour écouter un extrait" data-played="Touchez pour réécouter" data-error="L’extrait n’a pas pu être lu. Touchez les touches pour réessayer.">Touchez les touches pour écouter un extrait</p>
+                <div class="ov-feedback">
+                    <p class="ov-hint" role="status" data-idle="Touchez les touches pour écouter un extrait" data-played="Touchez pour réécouter" data-error="L’extrait n’a pas pu être lu. Touchez les touches pour réessayer.">Touchez les touches pour écouter un extrait</p>
+                    <p class="ov-caption" aria-hidden="true"><span class="ov-sentence is-current"></span></p>
+                </div>
             </div>
 
             <div>
