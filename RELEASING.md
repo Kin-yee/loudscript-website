@@ -13,6 +13,8 @@ npm test
 
 `npm run build` cannot author changelog notes or appcast entries. Fix release drift through the Mac release lane and rerun `npm test`. To check committed files without rebuilding, run `node scripts/validate-localized-site.mjs`.
 
+`npm run build` generates `/llms.txt` from `templates/_llms.txt`. Keep the leading underscore so GitHub Pages excludes the raw template from the published site.
+
 ## Homebrew Cask sync
 
 `LoudScript-mac/packaging/homebrew/Casks/loudscript.rb` tracks the same version

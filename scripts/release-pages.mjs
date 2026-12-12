@@ -3,7 +3,7 @@ import { latestMacRelease, siteLastModified } from "./site-metadata.mjs";
 
 export const releasePages = [
   { template: "download.html", output: "download/index.html" },
-  { template: "llms.txt", output: "llms.txt" }
+  { template: "_llms.txt", output: "llms.txt" }
 ];
 
 export const releasedDisplayUS = new Date(`${latestMacRelease.released}T00:00:00Z`)
