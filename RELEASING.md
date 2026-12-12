@@ -39,3 +39,15 @@ in `templates/download.html` and run `npm test`:
 <h3>Install with Homebrew</h3>
 <code class="seo-code">brew install --cask kin-yee/tap/loudscript</code>
 ```
+
+## Short DMG URL
+
+The homepage curl command uses `https://loudscript.app/LoudScript.dmg`. A separate Cloudflare Worker in `_workers/dmg.mjs` serves only that route. It reads the published `data/latest-mac-release.json` and returns a temporary redirect to the versioned GitHub asset. Normal releases require no Worker deployment. Keep the versioned DMG URL in the release record and appcast.
+
+If the redirect code changes, run `npm test`, then check the Worker bundle from the website root with the workspace CLI.
+
+```sh
+../LoudScript-API/node_modules/.bin/wrangler deploy _workers/dmg.mjs --no-autoconfig --name loudscript-dmg-redirect --compatibility-date 2026-12-12 --route 'https://loudscript.app/LoudScript.dmg' --strict --dry-run
+```
+
+For an approved production update, omit `--dry-run`. Verify that `curl -fLO https://loudscript.app/LoudScript.dmg` downloads a file matching the published SHA-256.
