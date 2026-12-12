@@ -56,6 +56,7 @@ const routes = [
 ];
 const staticPages = [
   { route: "download/", lastModified: siteLastModified },
+  { route: "theme/", lastModified: "2026-12-11" },
   { route: "speechify-alternative-mac/", lastModified: "2026-11-14" },
   { route: "elevenreader-mac/", lastModified: "2026-11-14" },
   { route: "loudscript-mac-vs-ios/", lastModified: "2026-08-20" },
