@@ -42,6 +42,7 @@ function publicReleaseLastModified(html) {
 
 const routes = [
   { route: "", lastModified: siteLastModified },
+  { route: "voices", lastModified: "2026-12-14" },
   { route: "guides", lastModified: "2026-12-14" },
   ...Object.entries(guideLastModified).map(([route, lastModified]) => ({ route, lastModified }))
 ];

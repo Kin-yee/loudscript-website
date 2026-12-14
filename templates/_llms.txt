@@ -6,6 +6,7 @@
 
 - [LoudScript homepage](https://loudscript.app/): Product overview, voice samples and Mac download.
 - [LoudScript guides](https://loudscript.app/guides/): Search Mac reading, voice, audio export, setup and comparison guides.
+- [Compare offline voices for Mac](https://loudscript.app/voices/) lets you hear Supertonic, Kokoro, PocketTTS and Phonon read the same English passage in male and female voices.
 - [macOS text to speech](https://loudscript.app/macos-text-to-speech/): Set up Speak Selection, compare the built-in shortcut with LoudScript and listen to the same sentence in two offline voices.
 - [Download LoudScript for Mac](https://loudscript.app/download/): Current version, notarized DMG, requirements, file size, and SHA-256 checksum.
 - [Choose a text-to-speech app for Mac](https://loudscript.app/best-text-to-speech-app-for-mac/): Disclosed, dated comparison of eight Mac text-to-speech apps, including macOS Read & Speak, LoudScript, Speechify, NaturalReader, ElevenReader, Voice Dream Reader, Aloud and Sandbook.

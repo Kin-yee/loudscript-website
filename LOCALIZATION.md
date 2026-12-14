@@ -6,6 +6,23 @@ Locale configuration lives in `scripts/locales.mjs`. Edit shared landing markup 
 
 Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `Apple`, `Supertonic`, `Kokoro`, `PocketTTS`, `Phonon`, `Read with LoudScript`) stay unchanged in translations and are enforced by `scripts/validate-localized-site.mjs`. The validator also enforces `hreflang="en"` and the `EN` badge on localized landing links to `/changelog.html`, `/support.html`, `/tos.html`, and `/privacy.html`, and enforces `hreflang="en"` on localized guide links to English-only guides, `/support.html`, and `/privacy.html`. As a copy convention, also name the language in localized guide link text pointing to English-only pages.
 
+## Voice comparison
+
+Edit `templates/voices.html` and `data/voices.json` for the localized `/voices/` pages. Their headings also link from the landing pages and guide hubs. All eight recordings use the same English passage. The homepage retains its separate multilingual previews.
+
+The shared selector defaults to Female. A link ending in `?voice=male` selects Male. The captions follow the versions in the Mac app’s `SpeechModelDomain.swift`.
+
+| Model | Female | Male |
+| --- | --- | --- |
+| Supertonic v3 | F1 | M1 |
+| Kokoro 82M ANE v3 | Heart | Michael |
+| PocketTTS v2.1 INT8 | Alba MacKenna | Peter Yearsley |
+| Phonon 31M English | Zoey | Easton |
+
+The previews were synthesized locally with the app’s Supertonic ONNX pipeline and FluidAudio configurations, trimmed, level-matched and encoded as mono AAC at 24 kHz. Keep the credits and license links in the template. The optional Apple preview uses Samantha or Daniel when the browser exposes the corresponding local system voice.
+
+After changing a recording, verify the transcript and run `node scripts/build-voices.mjs --waveforms` with ffmpeg and ffprobe installed. Check the sentence transition after “Welcome!” and commit `data/voice-waveforms.json` so regular builds need no audio tools. Run `npm run build` and `npm test`.
+
 ## Guide library
 
 Edit the guide hub in `templates/guides.html` and its localized labels in `data/guide-library.json`. The library also reuses translated titles and descriptions from each landing locale. To add a topic, register its route, group and icon in `scripts/build-guide-library.mjs`. The builder uses the localized routes in `guideLastModified` and marks English-only links with EN.

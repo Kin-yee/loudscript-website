@@ -8,6 +8,7 @@ const root = new URL("../", import.meta.url);
 const read = file => readFile(new URL(file, root), "utf8");
 const write = (file, content) => writeFile(new URL(file, root), content);
 const template = await read("templates/guides.html");
+const voiceCopy = JSON.parse(await read("data/voices.json"));
 const translations = JSON.parse(await read("data/guide-library.json"));
 
 const groups = {
@@ -101,7 +102,7 @@ for (const locale of locales) {
                     <span>${m[`features.${key}.body`]}</span>
                 </a>`).join(""),
     moreGuides: linkList(["proofread", "papers", "supertonic"]),
-    comparisons: linkList(groups.compare)
+    comparisons: `<a href="/${prefix}voices/" hreflang="${id}">${icon("models")}${voiceCopy[id].heading}<span aria-hidden="true">→</span></a>` + linkList(groups.compare)
   };
   const hub = template.replace('content="noindex, follow" data-build-only="robots"', 'content="index, follow"')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {

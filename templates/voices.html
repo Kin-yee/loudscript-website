@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{textDirection}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow" data-build-only="robots">
+    <title>{{title}} | LoudScript</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="{{canonical}}">
+    {{alternates}}
+    <meta property="og:site_name" content="LoudScript">
+    <meta property="og:title" content="{{title}} | LoudScript">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:locale" content="{{ogLocale}}">
+    {{ogAlternates}}
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://loudscript.app/images/home/guide-offline-voices.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}} | LoudScript">
+    <meta name="twitter:description" content="{{description}}">
+    <meta name="twitter:image" content="https://loudscript.app/images/home/guide-offline-voices.webp">
+    <script type="application/ld+json">{{schema}}</script>
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <link rel="stylesheet" href="/css/voices.css?v=44fe2b91a8">
+    <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
+    <script type="module" src="/js/voices.js?v=0735d240c7"></script>
+</head>
+<body class="mac-page">
+    <div class="mac-shell">
+        <header class="mac-nav">
+            <a href="{{homeUrl}}" class="mac-brand" aria-label="{{homeLabel}}"><img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" class="mac-brand-logo" width="44" height="44" alt=""><span>LoudScript</span></a>
+            <nav class="mac-nav-links" aria-label="{{navigation}}">
+                <a href="{{homeUrl}}">{{overview}}</a>
+                <a href="{{homeUrl}}guides/">{{guides}}</a>
+                <a href="https://loudscript.app/LoudScript.dmg" download class="mac-nav-cta">{{download}}</a>
+            </nav>
+{{languages}}
+        </header>
+        <main class="voices">
+            <h1>{{heading}}</h1>
+            <p class="intro">{{intro}}</p>
+            <div class="actions">
+                <div id="voice-picker" role="radiogroup" aria-label="{{voice}}" hidden>
+                    <label><input type="radio" name="voice" value="female" checked><span>{{female}}</span></label>
+                    <label><input type="radio" name="voice" value="male"><span>{{male}}</span></label>
+                </div>
+                <button id="copy" type="button" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6L9 6"/></svg>
+                    {{copy}}
+                </button>
+                <div class="feedback" role="status" id="share-status"></div>
+                <input id="share-url" aria-label="{{copy}}" readonly hidden>
+            </div>
+            <div class="player">
+                <div class="reading">
+                    <p id="passage" lang="en" translate="no">{{passage}}</p>
+                    <button type="button" id="sequence" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l12-8zM20 5v14"/></svg>
+                        <span>{{playAll}}</span>
+                    </button>
+                </div>
+                {{tracks}}
+                <p id="error" role="alert" class="feedback"></p>
+            </div>
+            <footer>
+                <p>{{offline}} {{apple}} <button id="apple" type="button" hidden></button></p>
+                <a href="{{homeUrl}}offline-text-to-speech-mac/">{{guide}} <span aria-hidden="true">→</span></a>
+                <a href="{{homeUrl}}guides/">{{guides}} <span aria-hidden="true">→</span></a>
+                <details>
+                    <summary>{{credits}}</summary>
+                    <p><a href="https://huggingface.co/Supertone/supertonic-3">Supertonic 3 · Supertone · F1 / M1</a></p>
+                    <p><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro · hexgrad · Heart / Michael</a></p>
+                    <p><a href="https://huggingface.co/kyutai/pocket-tts">PocketTTS · Kyutai</a> · <a href="https://huggingface.co/kyutai/tts-voices#alba-mackenna">Alba MacKenna</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+                    <p><a href="https://huggingface.co/kyutai/tts-voices#voice-zero">PocketTTS · Peter Yearsley · Voice-Zero</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+                    <p><a href="https://huggingface.co/gradium/phonon-31m-en">Phonon 31M · Gradium · Zoey / Easton</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
+                    <p><a href="https://huggingface.co/FluidInference/pocket-tts-coreml">Core ML · Fluid Inference</a></p>
+                </details>
+            </footer>
+        </main>
+    </div>
+    <script id="recordings" type="application/json">{{recordings}}</script>
+</body>
+</html>
