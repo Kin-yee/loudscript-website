@@ -37,12 +37,11 @@
           "name": "How to save text to speech as an audio file on Mac",
           "description": "Write speech to an audio file with the macOS say command, or export a WAV file from LoudScript.",
           "datePublished": "2026-11-14",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "inLanguage": "en",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
           "mainEntityOfPage": "https://loudscript.app/text-to-audio-file-mac/",
-          "totalTime": "PT2M",
           "tool": [
             { "@type": "HowToTool", "name": "Terminal and the macOS say command" },
             { "@type": "HowToTool", "name": "LoudScript for Mac" }
@@ -141,7 +140,7 @@
                 <p class="seo-breadcrumb"><a href="/">LoudScript</a> / Audio file guide</p>
                 <h1>Save text to speech as an audio file on Mac</h1>
                 <p class="seo-lede">macOS can already do this. The <code>say</code> command in Terminal writes speech to an audio file. LoudScript adds an Export Audio button that saves WAV files from Apple System voices and Supertonic.</p>
-                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 12, 2026</p>
+                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 14, 2026</p>
             </header>
             <section class="seo-section" aria-labelledby="audio-say">
                 <h2 id="audio-say">How do I convert text to an audio file on Mac?</h2>
@@ -181,9 +180,15 @@
                 </tbody></table></div>
                 <p>Exports use your current speed setting. The <a href="/kokoro-tts-mac/">Kokoro guide</a> compares the downloadable models.</p>
             </section>
+            <section class="seo-section" aria-labelledby="audio-limits">
+                <h2 id="audio-limits">Why can I play a PDF but not export it?</h2>
+                <p>If <strong>Export Audio</strong> is missing, switch to Apple System or an installed Supertonic model. If the button is visible but disabled, check the text length.</p>
+                <p>LoudScript can play an imported PDF with more text than it can export at once. The limit for one WAV file is 100,000 UTF-16 code units. Most English letters count as one unit. Some characters, including many emoji, count as two.</p>
+                <p>Reopen the original PDF and <a href="/read-pdf-aloud-mac/#pdf-support">import a smaller page range</a>. Save each range as a separate WAV file. A page of dense text can use more of the limit than several pages of slides.</p>
+            </section>
             <section class="seo-section" aria-labelledby="audio-file">
                 <h2 id="audio-file">What file does LoudScript create?</h2>
-                <ul><li><strong>Format.</strong> WAV only, with uncompressed audio. Supertonic writes mono 32-bit float samples. Apple System exports keep the format of the Apple voice. With the default voice on our test Mac, that was mono 32-bit float at 22,050 Hz.</li><li><strong>Filename.</strong> LoudScript suggests the document’s file name, then the source title, then the first sentence on the first nonblank line. It replaces <code>/ : \ ? % * | " &lt; &gt;</code> with spaces and keeps up to 60 characters. If nothing is left, the name is “LoudScript Audio.wav”. You can rename the file in the save dialog.</li><li><strong>Location.</strong> The folder you pick in the save dialog. You can create a new folder there.</li><li><strong>Safe saving.</strong> LoudScript builds the audio in a private temporary folder and moves the finished file into place. A cancelled or failed export leaves no partial file.</li><li><strong>Length.</strong> Export Audio turns off when the text is over the 100,000-character limit shown under the editor.</li></ul>
+                <ul><li><strong>Format.</strong> WAV only, with uncompressed audio. Supertonic writes mono 32-bit float samples. Apple System exports keep the format of the Apple voice. With the default voice on our test Mac, that was mono 32-bit float at 22,050 Hz.</li><li><strong>Filename.</strong> LoudScript suggests the document’s file name, then the source title, then the first sentence on the first nonblank line. It replaces <code>/ : \ ? % * | " &lt; &gt;</code> with spaces and keeps up to 60 characters. If nothing is left, the name is “LoudScript Audio.wav”. You can rename the file in the save dialog.</li><li><strong>Location.</strong> The folder you pick in the save dialog. You can create a new folder there.</li><li><strong>Safe saving.</strong> LoudScript builds the audio in a private temporary folder and moves the finished file into place. A cancelled or failed export leaves no partial file.</li><li><strong>Length.</strong> For long documents, check the <a href="#audio-limits">export limit</a> before choosing a page range.</li></ul>
                 <p>LoudScript does not export MP3. For a smaller file, open Terminal in the folder containing your WAV and run the following command. Replace <code>speech.wav</code> with your filename, using quotes if it contains spaces. Choose an unused name for the M4A file.</p>
                 <code class="seo-code">afconvert -f m4af -d aac speech.wav speech.m4a</code>
             </section>
@@ -209,6 +214,7 @@
             <a href="#audio-options">Which say options change the voice and speed?</a>
             <a href="#audio-loudscript">How do I export speech to a WAV file in LoudScript?</a>
             <a href="#audio-voices">Which LoudScript voices can export audio?</a>
+            <a href="#audio-limits">Why can I play a PDF but not export it?</a>
             <a href="#audio-file">What file does LoudScript create?</a>
             <a href="#audio-choose">Should I use say or LoudScript?</a>
             <a href="#audio-sources">Sources</a>

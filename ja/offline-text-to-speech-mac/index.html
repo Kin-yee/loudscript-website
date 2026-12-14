@@ -60,7 +60,7 @@
           "headline": "Macのオフライン音声読み上げ｜LoudScriptのローカル音声エンジンを比較",
           "description": "Mac版LoudScriptで使えるApple、Supertonic、Kokoro、PocketTTS、Phononの音声を比較します。",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/ja/offline-text-to-speech-mac/"
@@ -188,8 +188,8 @@
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/ja/">LoudScript</a> / オフライン音声ガイド</p>
                 <h1>Macのオフライン音声読み上げ</h1>
-                <p class="seo-lede">LoudScriptでは、Mac上でテキストを読み上げる5つの音声エンジンを使えます。対応機種、言語、モデルのサイズ、安定性を比較して、用途に合うものを選びましょう。</p>
-                <p class="seo-byline">作成者: <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 2026年12月12日更新</p>
+                <p class="seo-lede">macOS 15.6以降のIntel Macでは、LoudScriptでAppleの音声、Supertonic、PocketTTSを使ってオフラインで読み上げられます。Appleシリコン搭載MacではKokoroとPhononも使えます。</p>
+                <p class="seo-byline">作成者: <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 2026年12月14日更新</p>
             </header>
 
             <section class="seo-section" aria-labelledby="comparison">
@@ -203,43 +203,49 @@
                                 <th scope="col">対応言語</th>
                                 <th scope="col">ダウンロード</th>
                                 <th scope="col">状態</th>
+                                <th scope="col">音声の書き出し</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Appleシステム音声</strong></td>
+                                <th scope="row">Appleシステム音声</th>
                                 <td>IntelおよびAppleシリコン</td>
                                 <td>macOSにインストール済みの声を使用</td>
                                 <td>内蔵</td>
                                 <td>安定版</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Supertonic</strong></td>
+                                <th scope="row">Supertonic</th>
                                 <td>IntelおよびAppleシリコン</td>
                                 <td>31言語、10種類の音声スタイル</td>
                                 <td>約420MB</td>
                                 <td>安定版</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Kokoro</strong></td>
+                                <th scope="row">Kokoro</th>
                                 <td>Appleシリコン</td>
                                 <td>英語と中国語（標準語）</td>
                                 <td>約320MB</td>
                                 <td>ベータ版</td>
+                                <td>再生のみ</td>
                             </tr>
                             <tr>
-                                <td><strong>PocketTTS</strong></td>
+                                <th scope="row">PocketTTS</th>
                                 <td>IntelおよびAppleシリコン</td>
                                 <td>英語、ドイツ語、スペイン語、フランス語、イタリア語、ポルトガル語</td>
                                 <td>約1GB</td>
                                 <td>安定版</td>
+                                <td>再生のみ</td>
                             </tr>
                             <tr>
-                                <td><strong>Phonon</strong></td>
+                                <th scope="row">Phonon</th>
                                 <td>Appleシリコン</td>
                                 <td>英語（米国・英国の25種類の声）</td>
                                 <td>約175MB</td>
                                 <td>ベータ版</td>
+                                <td>再生のみ</td>
                             </tr>
                         </tbody>
                     </table>
@@ -275,6 +281,7 @@
                 <div class="seo-related">
                     <a href="/ja/read-selected-text-aloud-mac/">選択したテキストを読み上げる</a>
                     <a href="/ja/screenshot-ocr-text-to-speech-mac/">OCRでスクリーンショットを読み上げる</a>
+                    <a href="/text-to-audio-file-mac/" hreflang="en">テキストを音声ファイルとして保存する（英語）</a>
                 </div>
             </section>
 

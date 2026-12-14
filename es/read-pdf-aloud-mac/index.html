@@ -54,12 +54,11 @@
           "name": "Cómo leer un PDF en voz alta en Mac",
           "description": "Importa páginas de PDF en LoudScript y sigue el resaltado sincronizado mientras escuchas.",
           "datePublished": "2026-08-20",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "inLanguage": "es",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
           "mainEntityOfPage": "https://loudscript.app/es/read-pdf-aloud-mac/",
-          "totalTime": "PT3M",
           "tool": { "@type": "HowToTool", "name": "LoudScript para Mac" },
           "step": [
             { "@type": "HowToStep", "position": 1, "name": "Abrir un PDF", "text": "Pulsa Comando-O en la ventana principal de LoudScript y elige un PDF desbloqueado de hasta 75 MB." },
@@ -182,16 +181,23 @@
                 <p class="seo-breadcrumb"><a href="/es/">LoudScript</a> / Guía de lectura de PDF</p>
                 <h1>Cómo leer un PDF en voz alta en Mac</h1>
                 <p class="seo-lede">Importa las páginas que necesitas, escucha con una voz local y sigue la frase actual en el PDF original y en el texto extraído.</p>
-                <p class="seo-byline">Por <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Actualizado el 12 de diciembre de 2026</p>
+                <p class="seo-byline">Por <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Actualizado el 14 de diciembre de 2026</p>
             </header>
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">Lee un PDF en cuatro pasos</h2>
                 <ol class="seo-steps"><li><strong>Abre el PDF</strong> pulsando Comando-O en la ventana principal de LoudScript.</li><li><strong>Elige un intervalo de páginas.</strong> Selecciona hasta 50 páginas consecutivas y haz clic en «Importar».</li><li><strong>Selecciona una voz y pulsa «Reproducir».</strong> Las voces de Apple y los modelos de voz descargados generan la voz en tu Mac.</li><li><strong>Sigue el resaltado.</strong> LoudScript marca la frase actual tanto en la vista del documento como en la del texto extraído.</li></ol>
+                <figure class="seo-figure">
+                    <img src="/images/mac/mac-main-window-1280.webp" width="1280" height="705" loading="lazy" decoding="async" alt="LoudScript con el texto extraído a la izquierda, el PDF original a la derecha y los controles de reproducción debajo.">
+                </figure>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
-                <h2 id="pdf-support">¿Qué tipos de PDF funcionan?</h2>
+                <h2 id="pdf-support">¿Puedo escuchar un PDF de más de 50 páginas?</h2>
+                <p>Sí. El límite de 50 páginas se aplica a cada importación. Para un PDF de 90 páginas, importa las páginas 1–50, vuelve a abrir el archivo y selecciona las páginas 51–90. El archivo completo no puede superar los 75 MB, aunque solo selecciones una página. Desbloquea primero los PDF protegidos con contraseña.</p>
+            </section>
+            <section class="seo-section" aria-labelledby="pdf-scans">
+                <h2 id="pdf-scans">¿Qué ocurre con las páginas escaneadas?</h2>
                 <p>LoudScript usa la tecnología de reconocimiento de texto Vision de Apple en tu Mac para leer todas las páginas importadas, incluidas las escaneadas. Intenta omitir los encabezados repetidos, los números de página y las notas al pie. Si al escuchar un pasaje parece que falta algo, comprueba la página original.</p>
-                <p>El PDF completo no puede ocupar más de 75 MB, aunque solo importes una página. Desbloquea los PDF protegidos con contraseña antes de importarlos. Los escaneos con poco contraste, la escritura a mano y las maquetaciones complejas pueden reducir la precisión del reconocimiento.</p>
+                <p>Los escaneos poco nítidos, la escritura a mano y los diseños complejos pueden reducir la precisión del reconocimiento.</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-privacy">
                 <h2 id="pdf-privacy">Privacidad y procesamiento de PDF</h2>
@@ -202,6 +208,7 @@
                 <h2 id="pdf-fit">¿Cuándo conviene usar LoudScript para leer PDF?</h2>
                 <ul><li>Quieres mantener visible la página original mientras escuchas.</li><li>Necesitas un intervalo de páginas concreto en lugar de importar un libro entero.</li><li>Quieres voz local e historial de lectura en una app nativa para Mac.</li><li>Necesitas un resaltado que siga la reproducción de una página a otra.</li></ul>
                 <p>Para guardar una grabación del texto extraído, elige una voz de Apple o una voz de Supertonic que tengas instalada. A continuación, haz clic en «Exportar audio» para crear un archivo WAV.</p>
+                <p>Si puedes escuchar el PDF pero la opción Exportar audio está desactivada, importa menos páginas y guarda cada intervalo en un archivo WAV independiente. El límite de exportación depende de la cantidad de texto reconocido.</p>
             </section>
             <section class="seo-section seo-callout" aria-labelledby="pdf-download">
                 <h2 id="pdf-download">Prueba el texto a voz para PDF en Mac</h2>
@@ -213,7 +220,8 @@
         <nav class="guide-outline" aria-label="En esta página">
             <b>En esta página</b>
             <a href="#pdf-steps">Lee un PDF en cuatro pasos</a>
-            <a href="#pdf-support">¿Qué tipos de PDF funcionan?</a>
+            <a href="#pdf-support">¿Puedo escuchar un PDF de más de 50 páginas?</a>
+            <a href="#pdf-scans">¿Qué ocurre con las páginas escaneadas?</a>
             <a href="#pdf-privacy">Privacidad y procesamiento de PDF</a>
             <a href="#pdf-fit">¿Cuándo conviene usar LoudScript para leer PDF?</a>
             <a href="#pdf-download">Prueba el texto a voz para PDF en Mac</a>

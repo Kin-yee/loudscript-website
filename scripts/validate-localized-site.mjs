@@ -27,15 +27,15 @@ const guideRoutes = [
 ];
 const firstPartySeoPages = [
   { route: "download", schemaType: "SoftwareApplication", titlePhrase: "Download LoudScript for Mac", lastModified: siteLastModified },
-  { route: "speechify-alternative-mac", schemaType: "TechArticle", titlePhrase: "Speechify Alternative for Mac", lastModified: "2026-12-12" },
-  { route: "elevenreader-mac", schemaType: "TechArticle", titlePhrase: "ElevenReader Mac App", lastModified: "2026-12-12" },
-  { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-12-12" },
+  { route: "speechify-alternative-mac", schemaType: "TechArticle", titlePhrase: "Speechify Alternative for Mac", lastModified: "2026-12-14" },
+  { route: "elevenreader-mac", schemaType: "TechArticle", titlePhrase: "ElevenReader Mac App", lastModified: "2026-12-14" },
+  { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-12-14" },
   { route: "macos-text-to-speech", schemaType: "TechArticle", titlePhrase: "macOS Text to Speech", lastModified: "2026-12-12" },
   { route: "kokoro-tts-mac", schemaType: "TechArticle", titlePhrase: "Kokoro TTS on Mac", lastModified: "2026-12-12" },
   { route: "supertonic-tts-mac", schemaType: "TechArticle", titlePhrase: "Supertonic 3 TTS on Mac", lastModified: "2026-12-14" },
   { route: "proofread-manuscript-mac", schemaType: "TechArticle", titlePhrase: "Proofread a Manuscript by Listening on Mac", lastModified: "2026-12-14" },
   { route: "listen-to-research-papers-mac", schemaType: "TechArticle", titlePhrase: "Listen to Research Papers on Mac", lastModified: "2026-12-14" },
-  { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-12-12" },
+  { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-12-14" },
   { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-12-12" }
 ];
 const voiceSamples = JSON.parse(await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8"));
@@ -501,7 +501,7 @@ for (const page of firstPartySeoPages) {
 }
 
 // Checking matched translations alone misses new English paragraphs without a dictionary key.
-const sharedGuideNames = /\b(?:Read with LoudScript|LoudScript|Ho Ye Lam|PDF|Supertonic|Kokoro|PocketTTS|Phonon|Speechify|NaturalReader|ElevenReader|Voice Dream Reader|Aloud|M4A|Sandbook)\b/g;
+const sharedGuideNames = /\b(?:Read with LoudScript|LoudScript|Ho Ye Lam|PDF|Supertonic|Kokoro|PocketTTS|Phonon|Speechify|NaturalReader|ElevenReader|Voice Dream Reader|Aloud|M4A|WAV|Sandbook)\b/g;
 function assertGuideCopyCovered(route, html, entity) {
   const article = html.match(/<article class="seo-page">([\s\S]*?)<\/article>/)?.[1];
   assert(article, `${route}: missing guide article`);

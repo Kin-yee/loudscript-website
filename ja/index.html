@@ -85,7 +85,7 @@
           "@id": "https://loudscript.app/ja/#webpage",
           "url": "https://loudscript.app/ja/",
           "name": "Mac向けテキスト読み上げアプリ（無料）｜LoudScript",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "isPartOf": { "@id": "https://loudscript.app/#website" },
           "about": { "@id": "https://loudscript.app/#mac-app" },
           "mainEntity": { "@id": "https://loudscript.app/#mac-app" },
@@ -130,18 +130,18 @@
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "Text-to-speech reader",
           "softwareVersion": "0.1.56",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "installUrl": "https://loudscript.app/download/",
           "releaseNotes": "https://loudscript.app/changelog.html#version-0-1-56",
           "processorRequirements": "Intel or Apple silicon Mac; some downloadable voices require Apple silicon",
           "isAccessibleFor無料": true,
           "downloadUrl": "https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.56/LoudScript-0.1.56.dmg",
           "featureList": [
-            "あらゆるMacアプリで選択したテキストを読み上げ",
+            "対応するMacアプリで選択したテキストを読み上げ",
             "OCRでスクリーンショットの文字を抽出して読み上げ",
             "必要なPDFページを読み込み、文書上で読み上げ箇所を確認",
             "Apple、Supertonic、Kokoro、PocketTTS、Phononによるデバイス上の音声合成",
-            "音声をWAVオーディオファイルに書き出し",
+            "Appleの音声またはインストール済みのSupertonicモデルでWAVファイルに書き出し",
             "フローティング再生コントロールと読み上げ履歴"
           ],
           "offers": {
@@ -293,7 +293,7 @@
                 <div class="mac-steps">
                     <article class="mac-step-card" data-chapter-start="0" data-chapter-end="14.75">
                         <h3>選択またはキャプチャ</h3>
-                        <p>任意のアプリで選択したテキストに⌥⌘Rを押すか、OCRで画面上の文字を囲んで読み上げます。</p>
+                        <p>対応アプリでテキストを選択して⌥⌘Rを押すか、画面上の文字をドラッグで囲んでOCRで読み取ります。</p>
                     </article>
                     <article class="mac-step-card" data-chapter-start="14.75" data-chapter-end="21">
                         <h3>PDFと同期して読む</h3>
@@ -437,7 +437,7 @@
             <div class="mac-faq-list">
                 <details>
                     <summary>Macで選択したテキストを読み上げるには？</summary>
-                    <p>アプリでテキストを選択し、サービスメニューから<strong>Read with LoudScript</strong>を選ぶか、「選択したテキスト」へのアクセスを有効にして<strong>Option-Command-R</strong>を押します。</p>
+                    <p>対応アプリでテキストを選択し、サービスメニューから<strong>Read with LoudScript</strong>を選びます。<strong>Option-Command-R</strong>で選択範囲を読み上げるには、アクセシビリティへのアクセスを許可してください。</p>
                 </details>
                 <details>
                     <summary>MacのメニューバーからLoudScriptを操作できますか？</summary>
@@ -449,7 +449,7 @@
                 </details>
                 <details>
                     <summary>PDFを読み上げられますか？</summary>
-                    <p>はい。一度に最大50ページを読み込めます。元のPDFと抽出したテキストを並べ、読み上げ中の文をハイライトします。</p>
+                    <p>はい。ロックのかかっていない75 MB以下のPDFから、1回に連続する50ページまで読み込めます。元のPDFと抽出したテキストを並べ、読み上げ中の文をハイライトします。</p>
                 </details>
                 <details>
                     <summary>LoudScriptはオフラインで使えますか？</summary>

@@ -60,7 +60,7 @@
           "headline": "Synthèse vocale hors ligne sur Mac : comparez les moteurs locaux de LoudScript",
           "description": "Un comparatif pratique d’Apple, Supertonic, Kokoro, PocketTTS et Phonon dans LoudScript pour Mac.",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/fr/offline-text-to-speech-mac/"
@@ -188,8 +188,8 @@
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/fr/">LoudScript</a> / Guide des voix hors ligne</p>
                 <h1>Synthèse vocale hors ligne sur Mac</h1>
-                <p class="seo-lede">LoudScript propose cinq moteurs qui synthétisent la parole sur votre Mac. Comparez la compatibilité, les langues, la taille des modèles et leur maturité avant de choisir la technologie adaptée à votre usage.</p>
-                <p class="seo-byline">Par <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Mis à jour le 12 décembre 2026</p>
+                <p class="seo-lede">Sur un Mac Intel sous macOS 15.6 ou version ultérieure, LoudScript lit les textes hors ligne avec les voix Apple, Supertonic ou PocketTTS. Les Mac avec puce Apple prennent aussi en charge Kokoro et Phonon.</p>
+                <p class="seo-byline">Par <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Mis à jour le 14 décembre 2026</p>
             </header>
 
             <section class="seo-section" aria-labelledby="comparison">
@@ -203,43 +203,49 @@
                                 <th scope="col">Langues</th>
                                 <th scope="col">Téléchargement</th>
                                 <th scope="col">État</th>
+                                <th scope="col">Export audio</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Voix système Apple</strong></td>
+                                <th scope="row">Voix système Apple</th>
                                 <td>Processeur Intel ou puce Apple</td>
                                 <td>Utilise les voix installées dans macOS</td>
                                 <td>Intégré</td>
                                 <td>Stable</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Supertonic</strong></td>
+                                <th scope="row">Supertonic</th>
                                 <td>Processeur Intel ou puce Apple</td>
                                 <td>31 langues et 10 styles de voix</td>
                                 <td>Environ 420 Mo</td>
                                 <td>Stable</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Kokoro</strong></td>
+                                <th scope="row">Kokoro</th>
                                 <td>Puce Apple</td>
                                 <td>Anglais et mandarin</td>
                                 <td>Environ 320 Mo</td>
                                 <td>Bêta</td>
+                                <td>Lecture seule</td>
                             </tr>
                             <tr>
-                                <td><strong>PocketTTS</strong></td>
+                                <th scope="row">PocketTTS</th>
                                 <td>Processeur Intel ou puce Apple</td>
                                 <td>Anglais, allemand, espagnol, français, italien et portugais</td>
                                 <td>Environ 1 Go</td>
                                 <td>Stable</td>
+                                <td>Lecture seule</td>
                             </tr>
                             <tr>
-                                <td><strong>Phonon</strong></td>
+                                <th scope="row">Phonon</th>
                                 <td>Puce Apple</td>
                                 <td>Anglais, 25 voix américaines et britanniques</td>
                                 <td>Environ 175 Mo</td>
                                 <td>Bêta</td>
+                                <td>Lecture seule</td>
                             </tr>
                         </tbody>
                     </table>
@@ -275,6 +281,7 @@
                 <div class="seo-related">
                     <a href="/fr/read-selected-text-aloud-mac/">Écouter du texte sélectionné</a>
                     <a href="/fr/screenshot-ocr-text-to-speech-mac/">Lire des captures avec l’OCR</a>
+                    <a href="/text-to-audio-file-mac/" hreflang="en">Enregistrer du texte sous forme de fichier audio (en anglais)</a>
                 </div>
             </section>
 
