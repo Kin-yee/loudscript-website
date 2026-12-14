@@ -8,9 +8,11 @@ Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `A
 
 ## Voice comparison
 
-Edit `templates/voices.html` and `data/voices.json` for the localized `/voices/` pages. Their headings also link from the landing pages and guide hubs. The player uses the recordings and transcripts from `data/voice-samples.json`. Only English has a recording from both engines. Keep unsupported Mac processors separate from missing samples.
+Edit `templates/voices.html` and `data/voices.json` for the localized `/voices/` pages. Their headings also link from the landing pages and guide hubs. All four recordings use the same English passage. The homepage retains its separate multilingual previews.
 
-After changing a recording, refresh the analysis as described in `scripts/build-voice-samples.mjs`, then run `node scripts/build-voices.mjs --waveforms` with ffmpeg installed. Check in `data/voice-waveforms.json` so regular builds need no audio tools. Run `npm run build` and `npm test`.
+The comparison uses the original Supertonic and Kokoro clips. The PocketTTS clip uses Kyutai’s English April 2026 model with Alba MacKenna’s Alba voice. The Phonon clip uses Gradium’s 31M English model with Easton. Both were synthesized locally with the Mac app’s FluidAudio configuration, trimmed, level-matched and encoded as mono AAC at 24 kHz. Keep the credits and license links in the template. Apple previews use a local system voice when the browser exposes it.
+
+After changing a recording, verify the transcript and run `node scripts/build-voices.mjs --waveforms` with ffmpeg and ffprobe installed. Check the sentence transition after “Welcome!” and commit `data/voice-waveforms.json` so regular builds need no audio tools. Run `npm run build` and `npm test`.
 
 ## Guide library
 

@@ -33,104 +33,94 @@ test("voice comparisons are discoverable in every locale with reciprocal alterna
   }
 });
 
-test("only genuine matching previews have players, with native audio fallback", async () => {
+test("all four models read the same two sentences with native audio fallback and no settings", async () => {
   const sources = JSON.parse(await read("data/voice-samples.json"));
-  assert.deepEqual(new Set(samples.map(s => s.src)), new Set(Object.values(sources).flat().map(s => s.src)));
-  for (const { peaks, duration, ...clip } of samples) {
-    assert.ok((await stat(new URL(clip.src.slice(1), root))).size > 0);
-    assert.deepEqual(clip, Object.values(sources).flat().find(s => s.src === clip.src));
-    assert.ok(duration >= clip.words.at(-1).end);
+  const text = page.match(/<p id="passage"[^>]*>(.*?)<\/p>/)[1];
+  assert.equal(text.match(/<span>/g).length, 2);
+  assert.equal(text.replace(/<[^>]*>/g, ""), sources.en[0].text);
+  assert.doesNotMatch(page, /<select|data-intel|data-engine|Mac processor/);
+  assert.deepEqual(samples.map(s => s.label), ["Supertonic", "Kokoro", "PocketTTS", "Phonon"]);
+  assert.deepEqual(samples.map(s => s.src), [...sources.en.map(s => s.src),
+    "/audio/pockettts.alba.en.m4a", "/audio/phonon.easton.en.m4a"]);
+  for (const { peaks, duration, secondStart, src, label } of samples) {
+    assert.ok((await stat(new URL(src.slice(1), root))).size > 0);
+    assert.ok(secondStart > 0 && secondStart < 2 && duration > secondStart);
     assert.equal(peaks.length, 96);
     assert.equal(Math.max(...peaks), 100);
     assert.ok(peaks.every(p => p >= 0));
+    assert.ok(page.includes(`<audio controls preload="none" lang="en" aria-label="${label}" src="${src}"`));
   }
-  assert.equal(sources.en[0].text, sources.en[1].text);
-  assert.ok(page.includes(sources.en[0].text));
-  assert.deepEqual([...page.matchAll(/<audio controls preload="none"[^>]*src="([^"]+)"/g)].map(m => m[1]),
-    sources.en.map(s => s.src));
-  assert.match(page, /data-engine="pockettts" data-intel="true"><strong>PocketTTS/);
-  assert.match(page, /data-engine="phonon" data-intel="false"><strong>Phonon/);
+  assert.ok(page.includes("Alba MacKenna"));
+  assert.ok(page.includes("Gradium · Easton"));
 });
 
-// Drive the real controller without a browser dependency. Use the generated choices and engine matrix.
+// Drive the real controller without a browser dependency.
 const script = await read("js/voices.js");
-function player(search = "") {
+function player() {
   const element = () => ({
-    classList: { toggle() {}, add() {}, remove() {} }, style: { setProperty() {} },
+    classList: { toggle() {}, add() { this.current = true; }, remove() { this.current = false; } }, style: { setProperty() {} },
     setAttribute() {}, addEventListener(name, handler) { this["on" + name] = handler; },
     children: [], append() {}, replaceChildren() {}, parentElement: {},
     querySelector: element, querySelectorAll: () => [], focus() {}, select() {}
   });
   const ids = Object.fromEntries([...page.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, element()]));
   ids.recordings.textContent = recordings(page);
-  for (const [, id, content] of page.matchAll(/<select id="(\w+)">(.*?)<\/select>/gs)) {
-    const options = [...content.matchAll(/<option value="([^"]+)"([^>]*)>/g)].map(([, value, attrs]) =>
-      ({ value, selected: attrs.includes("selected") }));
-    Object.assign(ids[id], { id, options, value: (options.find(o => o.selected) ?? options[0]).value });
-  }
-  const engines = [...page.matchAll(/data-engine="(\w+)" data-intel="(\w+)"/g)].map(([, engine, intel]) =>
-    ({ dataset: { engine, intel } }));
+  ids.passage.children = [element(), element()];
   const rows = [...page.matchAll(/data-voice="(\w+)"/g)].map(([, voice]) => {
     const audio = { ...element(), currentTime: 0, paused: true,
       async play() { this.paused = false; }, pause() { this.paused = true; } };
-    const play = element();
-    return { dataset: { voice }, audio, play, querySelector: key => ({ audio, ".play": play }[key] ?? element()) };
+    const play = element(), input = element();
+    return { dataset: { voice }, audio, play, input, querySelector: key => ({ audio, ".play": play, input }[key] ?? element()) };
   });
   const document = {
     getElementById: id => ids[id], createElement: element, querySelector: element,
-    querySelectorAll: key => ({ ".track": rows, "[data-engine]": engines }[key] ?? [])
+    querySelectorAll: key => key === ".track" ? rows : []
   };
   const navigator = {};
   runInNewContext(script, {
-    document, navigator, window: element(), URL, URLSearchParams, history: { replaceState() {} },
-    location: { pathname: "/de/voices/", origin: "https://loudscript.app", search },
+    document, navigator, window: element(), URL,
+    location: { pathname: "/de/voices/", origin: "https://loudscript.app", search: "?mac=intel&speed=2" },
     requestAnimationFrame() {}, cancelAnimationFrame() {}
   });
-  return { ids, rows, engines, navigator };
+  return { ids, rows, navigator };
 }
 
-test("filters stop playback and distinguish incompatible engines, language gaps and unavailable previews", () => {
-  const { ids, rows, engines } = player("?mac=bogus&speed=99&language=none");
-  assert.deepEqual([ids.mac.value, ids.speed.value, ids.language.value], ["all", "1", "en"]);
-  rows[1].play.onclick();
-  ids.mac.value = "intel";
-  ids.mac.onchange();
-  assert.ok(rows[1].audio.paused);
-  assert.deepEqual(rows.map(row => row.hidden), [false, true]);
-  assert.deepEqual(engines.filter(e => !e.hidden).map(e => e.dataset.engine), ["pockettts"]);
-  ids.language.value = "zh-Hans";
-  ids.language.onchange();
-  assert.ok(rows.every(row => row.hidden));
-  assert.equal(ids.result.textContent, copy.en.empty);
-  ids.mac.value = "silicon";
-  ids.mac.onchange();
-  assert.equal(rows[1].audio.src, "/audio/kokoro.82m.zh.m4a");
-  assert.equal(ids.result.textContent, copy.en.single);
+test("seeking highlights entire sentences until the recording ends", () => {
+  const { ids, rows } = player();
+  for (const { input, audio } of rows) {
+    for (const seconds of [0.2, 1.8, 3.9]) {
+      input.value = seconds;
+      input.oninput();
+      assert.deepEqual(ids.passage.children.map(node => Boolean(node.classList.current)),
+        seconds < 1 ? [true, false] : [false, true]);
+    }
+    audio.onended();
+    assert.ok(ids.passage.children.every(node => !node.classList.current));
+  }
 });
 
-test("play both hands off, speed changes apply immediately and manual playback is exclusive", () => {
-  const { ids, rows: [a, b] } = player();
+test("play all hands off between four models, manual playback is exclusive and errors stop playback", () => {
+  const { ids, rows } = player();
   ids.sequence.onclick();
-  assert.equal(a.audio.paused, false);
-  ids.speed.value = "1.5";
-  ids.speed.onchange();
-  assert.equal(a.audio.playbackRate, 1.5);
-  a.audio.onended();
-  assert.equal(b.audio.paused, false);
-  assert.equal(b.audio.playbackRate, 1.5);
-  a.play.onclick();
-  assert.ok(b.audio.paused);
-  a.audio.onerror();
-  assert.ok(a.audio.paused);
+  for (const row of rows) {
+    assert.deepEqual(rows.filter(track => !track.audio.paused), [row]);
+    row.audio.onended();
+  }
+  assert.ok(rows.every(row => row.audio.paused));
+  rows[2].play.onclick();
+  rows[3].play.onclick();
+  assert.ok(rows[2].audio.paused);
+  rows[3].audio.onerror();
+  assert.ok(rows[3].audio.paused);
   assert.ok(ids.error.textContent.includes(copy.en.error));
 });
 
-test("sharing preserves localized settings, drops unrelated parameters and handles clipboard denial", async () => {
-  const { ids, navigator } = player("?language=fr&mac=intel&speed=1.25&other=omit");
+test("sharing preserves the locale, drops obsolete settings and handles clipboard denial", async () => {
+  const { ids, navigator } = player();
   let link;
   navigator.clipboard = { async writeText(value) { link = value; } };
   await ids.copy.onclick();
-  assert.equal(link, "https://loudscript.app/de/voices/?mac=intel&language=fr&speed=1.25");
+  assert.equal(link, "https://loudscript.app/de/voices/");
   assert.equal(ids["share-status"].textContent, copy.en.copied);
   navigator.clipboard = undefined;
   await ids.copy.onclick();

@@ -1,18 +1,12 @@
 const byId = id => document.getElementById(id);
 const { samples, labels } = JSON.parse(byId("recordings").textContent);
-const mac = byId("mac");
-const language = byId("language");
-const speed = byId("speed");
 const sequence = byId("sequence");
 const passage = byId("passage");
 const error = byId("error");
 const status = byId("share-status");
 const fallback = byId("share-url");
-const filters = [mac, language, speed];
-const engines = [...document.querySelectorAll("[data-engine]")];
 const tracks = [...document.querySelectorAll(".track")].map(row => ({
-    row,
-    voice: row.dataset.voice,
+    sample: samples.find(s => s.voice === row.dataset.voice),
     audio: row.querySelector("audio"),
     play: row.querySelector(".play"),
     wave: row.querySelector(".wave"),
@@ -20,33 +14,14 @@ const tracks = [...document.querySelectorAll(".track")].map(row => ({
     time: row.querySelector(".time")
 }));
 
-// Only accept values in the rendered controls. Shared links omit unrelated query parameters.
-const params = new URLSearchParams(location.search);
-for (const select of filters) {
-    const value = params.get(select.id);
-    if ([...select.options].some(option => option.value === value)) select.value = value;
-}
-
-function comparisonUrl() {
-    const url = new URL(location.pathname, location.origin);
-    for (const select of filters) url.searchParams.set(select.id, select.value);
-    return url;
-}
-
-function updateLinks() {
-    status.textContent = "";
-    fallback.hidden = true;
-    const { search } = comparisonUrl();
-    for (const link of document.querySelectorAll(".mac-language-options a")) link.search = search;
-}
-
+byId("copy").hidden = false;
 byId("copy").addEventListener("click", async () => {
-    const url = comparisonUrl().href;
+    const url = new URL(location.pathname, location.origin).href;
     try {
         await navigator.clipboard.writeText(url);
-        if (url === comparisonUrl().href) status.textContent = labels.copied;
+        status.textContent = labels.copied;
+        fallback.hidden = true;
     } catch {
-        if (url !== comparisonUrl().href) return;
         status.textContent = labels.manual;
         fallback.value = url;
         fallback.hidden = false;
@@ -56,21 +31,63 @@ byId("copy").addEventListener("click", async () => {
 });
 
 let active;
-let playingBoth = false;
+let playingAll = false;
 let frame;
 let highlighted;
 
+// Apple voices stay on the listener’s device. Never substitute a network or third-party voice.
+const apple = byId("apple");
+const synth = window.speechSynthesis;
+let appleVoice;
+let utterance;
+
+function findAppleVoice() {
+    if (utterance) return;
+    appleVoice = synth.getVoices().find(v => v.localService && v.lang === "en-US" &&
+        v.voiceURI.startsWith("com.apple.voice.") && v.name === "Samantha");
+    apple.hidden = !appleVoice;
+    if (appleVoice) apple.textContent = labels.play + " · " + appleVoice.name;
+}
+
+if (synth) {
+    findAppleVoice();
+    synth.addEventListener("voiceschanged", findAppleVoice);
+    apple.addEventListener("click", () => {
+        const stopping = Boolean(utterance);
+        reset();
+        setSequence(false);
+        if (stopping) return;
+        error.textContent = "";
+        const speech = new SpeechSynthesisUtterance(passage.textContent);
+        speech.voice = appleVoice;
+        speech.lang = appleVoice.lang;
+        speech.onstart = () => { if (utterance === speech) highlight(0); };
+        speech.onboundary = event => {
+            if (utterance === speech && event.charIndex > passage.children[0].textContent.length) highlight(1);
+        };
+        speech.onend = speech.onerror = () => {
+            if (utterance !== speech) return;
+            utterance = null;
+            highlight(-1);
+            findAppleVoice();
+        };
+        utterance = speech;
+        apple.textContent = labels.stop + " · " + appleVoice.name;
+        synth.speak(speech);
+    });
+}
+
 function setSequence(on) {
-    playingBoth = on;
+    playingAll = on;
     sequence.classList.toggle("running", on);
-    sequence.querySelector("span").textContent = on ? labels.stop : labels.both;
+    sequence.querySelector("span").textContent = on ? labels.stop : labels.playAll;
 }
 
 function highlight(index) {
-    const word = passage.children[index];
-    if (highlighted === word) return;
+    const sentence = passage.children[index];
+    if (highlighted === sentence) return;
     highlighted?.classList.remove("current");
-    highlighted = word;
+    highlighted = sentence;
     highlighted?.classList.add("current");
 }
 
@@ -96,7 +113,7 @@ function draw(track) {
         slider.setAttribute("aria-valuetext", display);
     }
     wave.style.setProperty("--progress", Math.min(100, 100 * seconds / duration) + "%");
-    if (active === track) highlight(sample.words.findIndex(w => seconds >= w.start && seconds < w.end));
+    if (active === track) highlight(seconds < sample.secondStart ? 0 : 1);
 }
 
 function tick() {
@@ -107,6 +124,11 @@ function tick() {
 
 function reset() {
     cancelAnimationFrame(frame);
+    if (utterance) {
+        utterance = null;
+        synth.cancel();
+        findAppleVoice();
+    }
     highlight(-1);
     const previous = active;
     active = null;
@@ -129,7 +151,6 @@ async function start(track) {
     error.textContent = "";
     const { audio } = track;
     if (audio.error) audio.load();
-    audio.playbackRate = Number(speed.value);
     try {
         await audio.play();
         cancelAnimationFrame(frame);
@@ -140,7 +161,13 @@ async function start(track) {
 }
 
 for (const track of tracks) {
-    const { play, audio, wave, slider } = track;
+    const { play, audio, wave, slider, sample } = track;
+    const bars = sample.peaks.map((peak, i) => {
+        const height = Math.max(1, peak * 0.22);
+        return `M${4 * i + 2} ${24 - height}v${2 * height}`;
+    }).join("");
+    for (const path of wave.querySelectorAll("path")) path.setAttribute("d", bars);
+    draw(track);
     audio.controls = false;
     wave.hidden = play.hidden = false;
     play.addEventListener("click", () => {
@@ -162,72 +189,20 @@ for (const track of tracks) {
     audio.addEventListener("ended", () => {
         if (active !== track) return;
         reset();
-        if (playingBoth && track === tracks[0]) start(tracks[1]);
+        const next = tracks[tracks.indexOf(track) + 1];
+        if (playingAll && next) start(next);
         else setSequence(false);
     });
 }
 
+sequence.hidden = false;
 sequence.addEventListener("click", () => {
     reset();
-    setSequence(!playingBoth);
-    if (playingBoth) start(tracks[0]);
+    setSequence(!playingAll);
+    if (playingAll) start(tracks[0]);
 });
 
-function showRecordings() {
-    reset();
-    setSequence(false);
-    error.textContent = "";
-    const matches = [];
-    for (const engine of engines) {
-        const compatible = mac.value !== "intel" || engine.dataset.intel === "true";
-        const sample = samples.find(s => s.voice === engine.dataset.engine && s.lang === language.value);
-        if (compatible && sample) matches.push(sample);
-        engine.hidden = !compatible || Boolean(sample);
-    }
-    for (const track of tracks) {
-        const sample = matches.find(s => s.voice === track.voice);
-        track.row.hidden = !sample;
-        if (!sample) continue;
-        track.sample = sample;
-        track.audio.src = sample.src;
-        track.audio.lang = sample.lang;
-        track.audio.defaultPlaybackRate = Number(speed.value);
-        const bars = sample.peaks.map((peak, i) => {
-            const height = Math.max(1, peak * 0.22);
-            return `M${4 * i + 2} ${24 - height}v${2 * height}`;
-        }).join("");
-        for (const path of track.wave.querySelectorAll("path")) path.setAttribute("d", bars);
-        draw(track);
-    }
-    sequence.hidden = matches.length !== 2;
-    byId("result").textContent = matches.length === 2 ? "" : matches.length ? labels.single : labels.empty;
-    passage.parentElement.hidden = !matches.length;
-    if (!matches.length) return;
-    const { text, words, lang } = matches[0];
-    passage.lang = lang;
-    passage.replaceChildren();
-    let offset = 0;
-    for (const { from, to } of words) {
-        const word = document.createElement("span");
-        word.textContent = text.slice(from, to);
-        passage.append(text.slice(offset, from), word);
-        offset = to;
-    }
-}
-
-for (const select of filters) {
-    select.addEventListener("change", () => {
-        if (select === speed) {
-            for (const { audio } of tracks) audio.defaultPlaybackRate = audio.playbackRate = Number(speed.value);
-        } else showRecordings();
-        updateLinks();
-        history.replaceState(null, "", comparisonUrl());
-    });
-}
 window.addEventListener("pagehide", () => {
     reset();
     setSequence(false);
 });
-showRecordings();
-updateLinks();
-document.querySelector(".settings").hidden = false;
