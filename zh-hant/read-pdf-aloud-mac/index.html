@@ -54,12 +54,11 @@
           "name": "如何在 Mac 上朗讀 PDF",
           "description": "將 PDF 頁面匯入 LoudScript，聆聽時跟隨同步反白。",
           "datePublished": "2026-08-20",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "inLanguage": "zh-Hant",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
           "mainEntityOfPage": "https://loudscript.app/zh-hant/read-pdf-aloud-mac/",
-          "totalTime": "PT3M",
           "tool": { "@type": "HowToTool", "name": "LoudScript Mac 版" },
           "step": [
             { "@type": "HowToStep", "position": 1, "name": "開啟 PDF", "text": "在 LoudScript 主視窗中按下 Command-O，選擇已解鎖且不超過 75 MB 的 PDF。" },
@@ -155,11 +154,14 @@
                         <a href="/zh-hant/read-selected-text-aloud-mac/" hreflang="zh-Hant" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>選取文字</a>
                         <a href="/zh-hant/read-pdf-aloud-mac/" hreflang="zh-Hant" data-guide="pdf" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</a>
                         <a href="/zh-hant/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hant" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>截圖 OCR</a>
+                        <a href="/proofread-manuscript-mac/" hreflang="en" data-guide="proofread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19l-5 1ZM14 6l4 4m-5 10h8"/></svg>文稿校對 <small aria-label="英文頁面">EN</small></a>
+                        <a href="/listen-to-research-papers-mac/" hreflang="en" data-guide="papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12M11 7h6m-6 3h6m-6 3h3"/></svg>研究論文 <small aria-label="英文頁面">EN</small></a>
                     </div>
                     <div class="guide-group">
                         <b>語音與音訊</b>
                         <a href="/zh-hant/offline-text-to-speech-mac/" hreflang="zh-Hant" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>離線語音</a>
                         <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="英文頁面">EN</small></a>
+                        <a href="/supertonic-tts-mac/" hreflang="en" data-guide="supertonic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Supertonic <small aria-label="英文頁面">EN</small></a>
                         <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>匯出音訊 <small aria-label="英文頁面">EN</small></a>
                     </div>
                     <div class="guide-group">
@@ -179,16 +181,23 @@
                 <p class="seo-breadcrumb"><a href="/zh-hant/">LoudScript</a> / PDF 朗讀指南</p>
                 <h1>如何在 Mac 上朗讀 PDF</h1>
                 <p class="seo-lede">匯入你需要的頁面，以本機語音聆聽，並在原始 PDF 與擷取的文字中跟隨目前朗讀的句子。</p>
-                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新於 2026 年 12 月 12 日</p>
+                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新於 2026 年 12 月 14 日</p>
             </header>
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">四個步驟朗讀 PDF</h2>
                 <ol class="seo-steps"><li><strong>開啟 PDF</strong>：在 LoudScript 主視窗中按下 Command-O。</li><li><strong>選擇頁面範圍。</strong>最多選取連續的 50 頁，然後按一下「匯入」。</li><li><strong>選擇語音並按下「播放」。</strong>Apple 語音與下載的語音模型會在你的 Mac 上合成語音。</li><li><strong>跟著反白標示閱讀。</strong>LoudScript 會在文件檢視與擷取文字檢視中同時標示目前朗讀的句子。</li></ol>
+                <figure class="seo-figure">
+                    <img src="/images/mac/mac-main-window-1280.webp" width="1280" height="705" loading="lazy" decoding="async" alt="LoudScript 左側顯示擷取的文字，右側顯示原始 PDF，下方是播放控制項。">
+                </figure>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
-                <h2 id="pdf-support">哪些 PDF 可以使用？</h2>
+                <h2 id="pdf-support">超過 50 頁的 PDF 也能朗讀嗎？</h2>
+                <p>可以。50 頁是每次匯入的上限。以 90 頁的 PDF 為例，先匯入第 1 至 50 頁，再重新開啟檔案，選取第 51 至 90 頁。即使只選一頁，整個檔案也不能超過 75 MB。請先解鎖受密碼保護的 PDF。</p>
+            </section>
+            <section class="seo-section" aria-labelledby="pdf-scans">
+                <h2 id="pdf-scans">掃描頁面會如何處理？</h2>
                 <p>LoudScript 使用 Apple 的裝置端 Vision 文字辨識技術處理匯入的每一頁，包括掃描文件。它會嘗試略過重複的頁首、頁碼和註腳。若聽起來有遺漏，請對照原文檢查。</p>
-                <p>即使只匯入一頁，整份 PDF 也不能超過 75 MB。請先解鎖受密碼保護的 PDF。模糊的掃描文件、手寫內容和複雜的排版都會影響辨識準確度。</p>
+                <p>模糊的掃描文件、手寫內容和複雜的排版都會影響辨識準確度。</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-privacy">
                 <h2 id="pdf-privacy">PDF 隱私權與處理方式</h2>
@@ -199,6 +208,7 @@
                 <h2 id="pdf-fit">LoudScript 適合當 PDF 閱讀器的情況</h2>
                 <ul><li>你想在聆聽時保持原始頁面可見。</li><li>你只需要特定頁面範圍，而不是匯入整本書。</li><li>你想在原生 Mac App 中使用本機語音與朗讀歷史。</li><li>你需要能跨頁跟隨播放的反白。</li></ul>
                 <p>若要將擷取的文字儲存為錄音，請選擇 Apple 語音或已安裝的 Supertonic 語音，然後按一下「匯出音訊」來建立 WAV 檔。</p>
+                <p>如果能播放 PDF 但無法點選「匯出音訊」，請減少每次匯入的頁數，將各段分別儲存為 WAV 檔。匯出上限取決於辨識出的文字量。</p>
             </section>
             <section class="seo-section seo-callout" aria-labelledby="pdf-download">
                 <h2 id="pdf-download">在 Mac 上試用 PDF 文字轉語音</h2>
@@ -210,7 +220,8 @@
         <nav class="guide-outline" aria-label="本頁內容">
             <b>本頁內容</b>
             <a href="#pdf-steps">四個步驟朗讀 PDF</a>
-            <a href="#pdf-support">哪些 PDF 可以使用？</a>
+            <a href="#pdf-support">超過 50 頁的 PDF 也能朗讀嗎？</a>
+            <a href="#pdf-scans">掃描頁面會如何處理？</a>
             <a href="#pdf-privacy">PDF 隱私權與處理方式</a>
             <a href="#pdf-fit">LoudScript 適合當 PDF 閱讀器的情況</a>
             <a href="#pdf-download">在 Mac 上試用 PDF 文字轉語音</a>

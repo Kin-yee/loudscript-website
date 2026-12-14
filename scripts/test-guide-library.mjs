@@ -47,3 +47,18 @@ for (const locale of locales) {
     }
   });
 }
+
+test("English workflow guides are linked from every hub and stay independent of versioned releases", async () => {
+  for (const route of ["proofread-manuscript-mac", "listen-to-research-papers-mac", "supertonic-tts-mac"]) {
+    const page = await read(route + "/index.html");
+    assert.ok(page.includes('href="https://loudscript.app/LoudScript.dmg" download'), route);
+    assert.ok(!page.includes("data-download-version"), route);
+    for (const { id, prefix } of locales) {
+      const hub = await read(prefix + "guides/index.html");
+      const article = hub.match(/<article class="seo-page">([\s\S]*?)<\/article>/)[1];
+      const link = article.match(new RegExp(`<a href="/${route}/" hreflang="en">.*?</a>`));
+      assert.ok(link, `${id} hub lacks ${route}`);
+      assert.equal(link[0].includes(">EN</small>"), id !== "en", route);
+    }
+  }
+});

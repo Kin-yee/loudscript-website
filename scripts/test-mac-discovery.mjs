@@ -94,7 +94,8 @@ test("voice comparisons use the advertised recordings and matching transcripts",
   assert.equal(english.text, supertonic.text);
   for (const [route, clips] of [
     ["macos-text-to-speech", [english, supertonic]],
-    ["kokoro-tts-mac", [english, mandarin]]
+    ["kokoro-tts-mac", [english, mandarin]],
+    ["supertonic-tts-mac", [supertonic, samples.es.find(s => s.voice === "supertonic")]]
   ]) {
     const page = await read(route + "/index.html");
     for (const clip of clips) {
@@ -103,4 +104,57 @@ test("voice comparisons use the advertised recordings and matching transcripts",
         tag.includes('src="' + clip.src + '"') && tag.includes('preload="none"') && tag.includes("controls")));
     }
   }
+});
+
+test("Mac fact links in llms.txt resolve to published pages and existing sections", async () => {
+  const summary = await read("llms.txt");
+  const sitemap = await read("sitemap.xml");
+  const pages = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url));
+  const links = [...summary.matchAll(/\[[^\]]+\]\((https:\/\/loudscript\.app\/[^)]*)\)/g)];
+  assert.ok(links.some(([, href]) => href.includes("#")), "missing section references");
+  for (const [, href] of links) {
+    const { origin, pathname, hash } = new URL(href);
+    assert.ok(pages.has(origin + pathname), href);
+    if (!hash) continue;
+    const html = await read(pathname.replace(/\/$/, "/index.html").slice(1));
+    assert.ok(html.includes('id="' + hash.slice(1) + '"'), href);
+  }
+});
+
+test("Mac app schema matches localized features and PDF limits are visible in each FAQ", async () => {
+  for (const locale of locales) {
+    const copy = JSON.parse(await read("locales/" + locale.id + ".json"));
+    const html = await read(locale.output);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const app = schema["@graph"].find(item => item["@type"] === "SoftwareApplication");
+    for (const key of ["selectedText", "export"]) {
+      assert.ok(app.featureList.includes(copy["schema.feature." + key]), locale.id + " " + key);
+    }
+    const audio = copy["schema.feature.export"];
+    for (const term of ["Apple", "Supertonic", "WAV"]) assert.ok(audio.includes(term), locale.id);
+    const pdf = copy["faq.pdf.answer"];
+    assert.ok(pdf.includes("50") && pdf.includes("75") && html.includes(pdf), locale.id);
+  }
+});
+
+test("every localized engine table distinguishes WAV export from playback", async () => {
+  for (const locale of locales) {
+    const html = await read(locale.prefix + "offline-text-to-speech-mac/index.html");
+    const table = html.match(/<section [^>]*aria-labelledby="comparison"[\s\S]*?<\/table>/)[0];
+    const rows = [...table.matchAll(/<th scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)];
+    assert.equal(rows.length, 5, locale.id);
+    for (const [, engine, row] of rows) {
+      const cells = [...row.matchAll(/<td>([^<]+)<\/td>/g)];
+      assert.equal(cells.length, 5, locale.id + " " + engine);
+      assert.equal(cells.at(-1)[1] === "WAV", /Apple|Supertonic/.test(engine), locale.id + " " + engine);
+    }
+  }
+});
+
+test("Mac export limit agrees across the audio guide and the machine-readable summary", async () => {
+  const guide = await read("text-to-audio-file-mac/index.html");
+  const section = guide.match(/<h2 id="audio-limits">[\s\S]*?<\/section>/)[0];
+  const summary = await read("llms.txt");
+  const reference = summary.split("\n").find(line => line.includes("/text-to-audio-file-mac/#audio-limits"));
+  for (const source of [section, reference]) assert.match(source, /100,000 UTF-16 code units/);
 });

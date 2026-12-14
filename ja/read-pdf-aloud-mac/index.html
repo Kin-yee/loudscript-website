@@ -54,12 +54,11 @@
           "name": "MacでPDFを読み上げる方法",
           "description": "PDFのページをLoudScriptに読み込むと、読み上げに合わせて該当箇所がハイライト表示されます。",
           "datePublished": "2026-08-20",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "inLanguage": "ja",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
           "mainEntityOfPage": "https://loudscript.app/ja/read-pdf-aloud-mac/",
-          "totalTime": "PT3M",
           "tool": { "@type": "HowToTool", "name": "Mac版LoudScript" },
           "step": [
             { "@type": "HowToStep", "position": 1, "name": "PDFを開く", "text": "LoudScriptのメインウインドウでCommand-Oを押し、ロックのかかっていない75MB以下のPDFを選びます。" },
@@ -155,11 +154,14 @@
                         <a href="/ja/read-selected-text-aloud-mac/" hreflang="ja" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>選択したテキスト</a>
                         <a href="/ja/read-pdf-aloud-mac/" hreflang="ja" data-guide="pdf" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</a>
                         <a href="/ja/screenshot-ocr-text-to-speech-mac/" hreflang="ja" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>スクリーンショットとOCR</a>
+                        <a href="/proofread-manuscript-mac/" hreflang="en" data-guide="proofread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19l-5 1ZM14 6l4 4m-5 10h8"/></svg>原稿の校正 <small aria-label="英語ページ">EN</small></a>
+                        <a href="/listen-to-research-papers-mac/" hreflang="en" data-guide="papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12M11 7h6m-6 3h6m-6 3h3"/></svg>研究論文 <small aria-label="英語ページ">EN</small></a>
                     </div>
                     <div class="guide-group">
                         <b>音声とオーディオ</b>
                         <a href="/ja/offline-text-to-speech-mac/" hreflang="ja" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>オフライン音声</a>
                         <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="英語ページ">EN</small></a>
+                        <a href="/supertonic-tts-mac/" hreflang="en" data-guide="supertonic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Supertonic <small aria-label="英語ページ">EN</small></a>
                         <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>音声の書き出し <small aria-label="英語ページ">EN</small></a>
                     </div>
                     <div class="guide-group">
@@ -179,16 +181,23 @@
                 <p class="seo-breadcrumb"><a href="/ja/">LoudScript</a> / PDF読み上げガイド</p>
                 <h1>MacでPDFを読み上げる方法</h1>
                 <p class="seo-lede">必要なページを読み込み、ローカル音声で聴きながら、元のPDFと抽出したテキストで読み上げ中の文を追えます。</p>
-                <p class="seo-byline">作成者: <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 2026年12月12日更新</p>
+                <p class="seo-byline">作成者: <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 2026年12月14日更新</p>
             </header>
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">4つの手順でPDFを読み上げる</h2>
                 <ol class="seo-steps"><li><strong>PDFを開きます。</strong>LoudScriptのメインウインドウでCommand-Oを押します。</li><li><strong>ページ範囲を選びます。</strong>連続するページを最大50ページまで選び、「Import」をクリックします。</li><li><strong>声を選んで「Play」を押します。</strong>Appleの音声とダウンロードした音声モデルは、Mac上で音声を合成します。</li><li><strong>ハイライト表示を確認します。</strong>LoudScriptは、元のPDFと抽出したテキストの両方で読み上げ中の文をハイライト表示します。</li></ol>
+                <figure class="seo-figure">
+                    <img src="/images/mac/mac-main-window-1280.webp" width="1280" height="705" loading="lazy" decoding="async" alt="LoudScriptの左側に抽出されたテキスト、右側に元のPDF、下部に再生コントロールが表示されています。">
+                </figure>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
-                <h2 id="pdf-support">どんなPDFに対応していますか？</h2>
+                <h2 id="pdf-support">50ページを超えるPDFも読み上げられますか？</h2>
+                <p>はい。50ページは1回の読み込みの上限です。90ページのPDFなら、まず1〜50ページを読み込み、ファイルを開き直して51〜90ページを選択します。1ページだけを選ぶ場合も、ファイル全体のサイズは75 MB以下にしてください。パスワードで保護されたPDFは先にロックを解除してください。</p>
+            </section>
+            <section class="seo-section" aria-labelledby="pdf-scans">
+                <h2 id="pdf-scans">スキャンしたページはどうなりますか？</h2>
                 <p>LoudScriptは、スキャンしたページを含め、読み込んだすべてのページでAppleのVisionを使ってMac上で文字を認識します。ヘッダ、ページ番号、脚注はできるだけ読み飛ばします。文章が途中で途切れて聞こえる場合は、元のページを確認してください。</p>
-                <p>1ページだけ読み込む場合でも、PDF全体のサイズが75MB以下である必要があります。パスワードで保護されたPDFは、読み込む前にロックを解除してください。印字の薄いスキャン画像、手書きの文字、複雑なレイアウトでは認識精度が下がることがあります。</p>
+                <p>薄いスキャン画像、手書きの文字、複雑なレイアウトでは認識精度が下がることがあります。</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-privacy">
                 <h2 id="pdf-privacy">PDFのプライバシーと処理</h2>
@@ -199,6 +208,7 @@
                 <h2 id="pdf-fit">LoudScriptがPDFリーダーとして向いているとき</h2>
                 <ul><li>聴きながら元のページを表示しておきたい。</li><li>本を丸ごと読み込むのではなく、必要なページ範囲だけを読みたい。</li><li>ネイティブのMacアプリで、ローカル音声と読み上げ履歴を使いたい。</li><li>ページをまたいで再生に合わせて動くハイライトが必要。</li></ul>
                 <p>抽出したテキストの読み上げを録音として保存するには、Appleの音声かインストール済みのSupertonicの音声を選び、「Export Audio」をクリックしてWAVファイルを書き出します。</p>
+                <p>PDFを再生できても「オーディオを書き出す」が無効な場合は、読み込むページ数を減らし、範囲ごとに別のWAVファイルに保存してください。書き出しの上限は認識されたテキストの量で決まります。</p>
             </section>
             <section class="seo-section seo-callout" aria-labelledby="pdf-download">
                 <h2 id="pdf-download">MacでPDFの音声読み上げを試す</h2>
@@ -210,7 +220,8 @@
         <nav class="guide-outline" aria-label="このページの内容">
             <b>このページの内容</b>
             <a href="#pdf-steps">4つの手順でPDFを読み上げる</a>
-            <a href="#pdf-support">どんなPDFに対応していますか？</a>
+            <a href="#pdf-support">50ページを超えるPDFも読み上げられますか？</a>
+            <a href="#pdf-scans">スキャンしたページはどうなりますか？</a>
             <a href="#pdf-privacy">PDFのプライバシーと処理</a>
             <a href="#pdf-fit">LoudScriptがPDFリーダーとして向いているとき</a>
             <a href="#pdf-download">MacでPDFの音声読み上げを試す</a>

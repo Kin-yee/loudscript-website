@@ -4,10 +4,10 @@ const record = JSON.parse(readFileSync(new URL("../data/latest-mac-release.json"
 
 export const siteLastModified = record.siteLastModified;
 export const guideLastModified = Object.freeze({
-  "read-selected-text-aloud-mac": "2026-12-12",
-  "screenshot-ocr-text-to-speech-mac": "2026-12-12",
-  "offline-text-to-speech-mac": "2026-12-12",
-  "best-text-to-speech-app-for-mac": "2026-12-12",
-  "read-pdf-aloud-mac": "2026-12-12"
+  "read-selected-text-aloud-mac": "2026-12-14",
+  "screenshot-ocr-text-to-speech-mac": "2026-12-14",
+  "offline-text-to-speech-mac": "2026-12-14",
+  "best-text-to-speech-app-for-mac": "2026-12-14",
+  "read-pdf-aloud-mac": "2026-12-14"
 });
 export const latestMacRelease = Object.freeze(record.latestMacRelease);

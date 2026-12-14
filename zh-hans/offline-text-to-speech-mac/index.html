@@ -60,7 +60,7 @@
           "headline": "Mac 离线文本转语音：比较 LoudScript 的本地引擎",
           "description": "比较 Mac 版 LoudScript 中的 Apple、Supertonic、Kokoro、PocketTTS 和 Phonon 语音。",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/zh-hans/offline-text-to-speech-mac/"
@@ -162,11 +162,14 @@
                         <a href="/zh-hans/read-selected-text-aloud-mac/" hreflang="zh-Hans" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>所选文本</a>
                         <a href="/zh-hans/read-pdf-aloud-mac/" hreflang="zh-Hans" data-guide="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF</a>
                         <a href="/zh-hans/screenshot-ocr-text-to-speech-mac/" hreflang="zh-Hans" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>截屏 OCR</a>
+                        <a href="/proofread-manuscript-mac/" hreflang="en" data-guide="proofread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19l-5 1ZM14 6l4 4m-5 10h8"/></svg>文稿校对 <small aria-label="英文页面">EN</small></a>
+                        <a href="/listen-to-research-papers-mac/" hreflang="en" data-guide="papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12M11 7h6m-6 3h6m-6 3h3"/></svg>研究论文 <small aria-label="英文页面">EN</small></a>
                     </div>
                     <div class="guide-group">
                         <b>语音和音频</b>
                         <a href="/zh-hans/offline-text-to-speech-mac/" hreflang="zh-Hans" data-guide="models" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>离线语音</a>
                         <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro <small aria-label="英文页面">EN</small></a>
+                        <a href="/supertonic-tts-mac/" hreflang="en" data-guide="supertonic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Supertonic <small aria-label="英文页面">EN</small></a>
                         <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出音频 <small aria-label="英文页面">EN</small></a>
                     </div>
                     <div class="guide-group">
@@ -185,8 +188,8 @@
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/zh-hans/">LoudScript</a> / 离线语音指南</p>
                 <h1>Mac 离线文本转语音</h1>
-                <p class="seo-lede">LoudScript 的五款语音引擎都在 Mac 上合成语音。你可以根据硬件、语言、下载大小和版本状态选择合适的引擎。</p>
-                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新于 2026 年 12 月 12 日</p>
+                <p class="seo-lede">在运行 macOS 15.6 或更高版本的 Intel Mac 上，LoudScript 可使用 Apple 语音、Supertonic 或 PocketTTS 离线朗读。搭载 Apple 芯片的 Mac 还支持 Kokoro 和 Phonon。</p>
+                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新于 2026 年 12 月 14 日</p>
             </header>
 
             <section class="seo-section" aria-labelledby="comparison">
@@ -200,43 +203,49 @@
                                 <th scope="col">语言支持</th>
                                 <th scope="col">下载大小</th>
                                 <th scope="col">状态</th>
+                                <th scope="col">音频导出</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Apple 系统语音</strong></td>
+                                <th scope="row">Apple 系统语音</th>
                                 <td>Intel 和 Apple 芯片</td>
                                 <td>使用 macOS 已安装的语音</td>
                                 <td>内置</td>
                                 <td>稳定版</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Supertonic</strong></td>
+                                <th scope="row">Supertonic</th>
                                 <td>Intel 和 Apple 芯片</td>
                                 <td>31 种语言，10 种语音风格</td>
                                 <td>约 420 MB</td>
                                 <td>稳定版</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Kokoro</strong></td>
+                                <th scope="row">Kokoro</th>
                                 <td>Apple 芯片</td>
                                 <td>英语和普通话</td>
                                 <td>约 320 MB</td>
                                 <td>测试版</td>
+                                <td>仅限播放</td>
                             </tr>
                             <tr>
-                                <td><strong>PocketTTS</strong></td>
+                                <th scope="row">PocketTTS</th>
                                 <td>Intel 和 Apple 芯片</td>
                                 <td>英语、德语、西班牙语、法语、意大利语、葡萄牙语</td>
                                 <td>约 1 GB</td>
                                 <td>稳定版</td>
+                                <td>仅限播放</td>
                             </tr>
                             <tr>
-                                <td><strong>Phonon</strong></td>
+                                <th scope="row">Phonon</th>
                                 <td>Apple 芯片</td>
                                 <td>英语，25 种美式和英式英语语音</td>
                                 <td>约 175 MB</td>
                                 <td>测试版</td>
+                                <td>仅限播放</td>
                             </tr>
                         </tbody>
                     </table>
@@ -272,6 +281,7 @@
                 <div class="seo-related">
                     <a href="/zh-hans/read-selected-text-aloud-mac/">朗读所选文本</a>
                     <a href="/zh-hans/screenshot-ocr-text-to-speech-mac/">使用 OCR 朗读截屏</a>
+                    <a href="/text-to-audio-file-mac/" hreflang="en">将文本存储为音频文件（英文页面）</a>
                 </div>
             </section>
 
