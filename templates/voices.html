@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{textDirection}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow" data-build-only="robots">
+    <title>{{title}} | LoudScript</title>
+    <meta name="description" content="{{intro}}">
+    <link rel="canonical" href="{{canonical}}">
+    {{alternates}}
+    <meta property="og:title" content="{{title}} | LoudScript">
+    <meta property="og:description" content="{{intro}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:locale" content="{{ogLocale}}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://loudscript.app/images/home/guide-offline-voices.webp">
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <link rel="stylesheet" href="/css/voices.css?v=ef6f518813">
+    <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
+    <script type="module" src="/js/voices.js?v=1495ad2781"></script>
+</head>
+<body class="mac-page">
+    <div class="mac-shell">
+        <header class="mac-nav">
+            <a href="{{homeUrl}}" class="mac-brand" aria-label="{{homeLabel}}"><img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" class="mac-brand-logo" width="44" height="44" alt=""><span>LoudScript</span></a>
+            <nav class="mac-nav-links" aria-label="{{navigation}}">
+                <a href="{{homeUrl}}">{{overview}}</a>
+                <a href="{{homeUrl}}guides/">{{guides}}</a>
+                <a href="https://loudscript.app/LoudScript.dmg" download class="mac-nav-cta">{{download}}</a>
+            </nav>
+{{languages}}
+        </header>
+        <main class="voices">
+            <h1>{{heading}}</h1>
+            <p class="intro">{{intro}}</p>
+            <div class="settings" hidden>
+                <label>{{mac}}<select id="mac">
+                    <option value="all">{{all}}</option>
+                    <option value="silicon">{{silicon}}</option>
+                    <option value="intel">Intel</option>
+                </select></label>
+                <label>{{language}}<select id="language">{{options}}</select></label>
+                <label>{{speed}}<select id="speed">{{speeds}}</select></label>
+                <button id="copy" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6L9 6"/></svg>
+                    {{copy}}
+                </button>
+            </div>
+            <div class="feedback" role="status" id="share-status"></div>
+            <input id="share-url" aria-label="{{copy}}" readonly hidden>
+            <div class="player">
+                <div class="reading">
+                    <p id="passage" lang="en" translate="no">{{passage}}</p>
+                    <button type="button" id="sequence" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l12-8zM20 5v14"/></svg>
+                        <span>{{both}}</span>
+                    </button>
+                </div>
+                {{tracks}}
+                <p id="result" role="status" class="feedback"></p>
+                <p id="error" role="alert" class="feedback"></p>
+            </div>
+            <section class="missing">
+                <h2>{{missing}}</h2>
+                <ul>{{missingRows}}</ul>
+            </section>
+            <footer>
+                <p>{{offline}}</p>
+                <a href="{{homeUrl}}offline-text-to-speech-mac/">{{guide}} <span aria-hidden="true">→</span></a>
+                <a href="{{homeUrl}}guides/">{{guides}} <span aria-hidden="true">→</span></a>
+            </footer>
+        </main>
+    </div>
+    <script id="recordings" type="application/json">{{recordings}}</script>
+</body>
+</html>

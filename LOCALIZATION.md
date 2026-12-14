@@ -6,6 +6,12 @@ Locale configuration lives in `scripts/locales.mjs`. Edit shared landing markup 
 
 Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `Apple`, `Supertonic`, `Kokoro`, `PocketTTS`, `Phonon`, `Read with LoudScript`) stay unchanged in translations and are enforced by `scripts/validate-localized-site.mjs`. The validator also enforces `hreflang="en"` and the `EN` badge on localized landing links to `/changelog.html`, `/support.html`, `/tos.html`, and `/privacy.html`, and enforces `hreflang="en"` on localized guide links to English-only guides, `/support.html`, and `/privacy.html`. As a copy convention, also name the language in localized guide link text pointing to English-only pages.
 
+## Voice comparison
+
+Edit `templates/voices.html` and `data/voices.json` for the localized `/voices/` pages. Their headings also link from the landing pages and guide hubs. The player uses the recordings and transcripts from `data/voice-samples.json`. Only English has a recording from both engines. Keep unsupported Mac processors separate from missing samples.
+
+After changing a recording, refresh the analysis as described in `scripts/build-voice-samples.mjs`, then run `node scripts/build-voices.mjs --waveforms` with ffmpeg installed. Check in `data/voice-waveforms.json` so regular builds need no audio tools. Run `npm run build` and `npm test`.
+
 ## Guide library
 
 Edit the guide hub in `templates/guides.html` and its localized labels in `data/guide-library.json`. The library also reuses translated titles and descriptions from each landing locale. To add a topic, register its route, group and icon in `scripts/build-guide-library.mjs`. The builder uses the localized routes in `guideLastModified` and marks English-only links with EN.

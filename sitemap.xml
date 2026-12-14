@@ -106,6 +106,110 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/" />
   </url>
   <url>
+    <loc>https://loudscript.app/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/zh-hant/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/zh-hans/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/de/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/es/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/fr/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/ja/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
+    <loc>https://loudscript.app/nl/voices/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/voices/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/voices/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://loudscript.app/de/voices/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://loudscript.app/es/voices/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://loudscript.app/fr/voices/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://loudscript.app/ja/voices/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://loudscript.app/nl/voices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://loudscript.app/voices/" />
+  </url>
+  <url>
     <loc>https://loudscript.app/guides/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />

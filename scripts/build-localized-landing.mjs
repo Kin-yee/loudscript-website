@@ -80,6 +80,8 @@ const voiceSamples = JSON.parse(
   await readFile(path.join(siteRoot, "data", "voice-samples.json"), "utf8")
 );
 
+const voiceCopy = JSON.parse(await readFile(path.join(siteRoot, "data", "voices.json"), "utf8"));
+
 for (const locale of locales) {
   const messages = JSON.parse(
     await readFile(path.join(siteRoot, "locales", `${locale.id}.json`), "utf8")
@@ -126,6 +128,8 @@ for (const locale of locales) {
   // The sample sentence goes in after the messages, so a translation can never rewrite part of it.
   const samples = voiceSamples[locale.id];
   html = html
+    .replace("{{voicesUrl}}", `${locale.href}voices/`)
+    .replace("{{voicesHeading}}", () => escapeHtml(voiceCopy[locale.id].heading))
     .replace("{{heroSampleLang}}", () => samples[0].lang)
     .replace("{{heroSampleText}}", () => escapeHtml(samples[0].text))
     .replace("{{{heroSamples}}}", () => JSON.stringify(samples).replaceAll("<", "\\u003c"));
