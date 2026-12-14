@@ -12,8 +12,8 @@ const translations = JSON.parse(await read("data/guide-library.json"));
 
 const groups = {
   start: ["home", "help"],
-  reading: ["selected", "pdf", "capture"],
-  voices: ["models", "kokoro", "save"],
+  reading: ["selected", "pdf", "capture", "proofread", "papers"],
+  voices: ["models", "kokoro", "supertonic", "save"],
   compare: ["chooser", "native", "speechify", "elevenreader", "platform"]
 };
 const routes = {
@@ -22,8 +22,11 @@ const routes = {
   selected: "read-selected-text-aloud-mac",
   pdf: "read-pdf-aloud-mac",
   capture: "screenshot-ocr-text-to-speech-mac",
+  proofread: "proofread-manuscript-mac",
+  papers: "listen-to-research-papers-mac",
   models: "offline-text-to-speech-mac",
   kokoro: "kokoro-tts-mac",
+  supertonic: "supertonic-tts-mac",
   save: "text-to-audio-file-mac",
   chooser: "best-text-to-speech-app-for-mac",
   native: "macos-text-to-speech",
@@ -37,8 +40,11 @@ const icons = {
   selected: "M5 8V5h14v3m-7-3v14m-4 0h8",
   pdf: "M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4",
   capture: "M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7",
+  proofread: "M4 20l1-5L17 3l4 4L9 19l-5 1ZM14 6l4 4m-5 10h8",
+  papers: "M8 3h12v14H8zM4 7v14h12M11 7h6m-6 3h6m-6 3h3",
   models: "M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4",
   kokoro: "M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z",
+  supertonic: "M3 12h4l3-9 4 18 3-9h4",
   save: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
   chooser: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   native: "M3 4h18v13H3zM12 17v4m-4 0h8",
@@ -68,7 +74,7 @@ function searchEntries(key, article) {
 
 for (const locale of locales) {
   const { id, prefix } = locale;
-  const labels = { ...translations[id], kokoro: "Kokoro", speechify: "Speechify", elevenreader: "ElevenReader" };
+  const labels = { ...translations[id], kokoro: "Kokoro", supertonic: "Supertonic", speechify: "Speechify", elevenreader: "ElevenReader" };
   const m = JSON.parse(await read(`locales/${id}.json`));
   const localized = key => key === "home" || Object.hasOwn(guideLastModified, routes[key]);
   const href = key => `/${localized(key) ? prefix : ""}${routes[key]}/`;
@@ -77,6 +83,8 @@ for (const locale of locales) {
   const directory = `${prefix}guides/`;
   await mkdir(new URL(directory, root), { recursive: true });
 
+  const linkList = keys => keys.map(key => `
+                <a ${target(key)}>${icon(key)}${m[`guides.${key}.title`] ?? labels[key]}${badge(key)}<span aria-hidden="true">→</span></a>`).join("");
   const values = {
     ...labels,
     lang: id, textDirection: locale.textDirection, canonical: localizedUrl(locale, "guides"),
@@ -92,8 +100,8 @@ for (const locale of locales) {
                     ${icon(key)}<strong>${m[`features.${key}.title`]}${badge(key)}</strong>
                     <span>${m[`features.${key}.body`]}</span>
                 </a>`).join(""),
-    comparisons: groups.compare.map(key => `
-                <a ${target(key)}>${icon(key)}${m[`guides.${key}.title`] ?? labels[key]}${badge(key)}<span aria-hidden="true">→</span></a>`).join("")
+    moreGuides: linkList(["proofread", "papers", "supertonic"]),
+    comparisons: linkList(groups.compare)
   };
   const hub = template.replace('content="noindex, follow" data-build-only="robots"', 'content="index, follow"')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {

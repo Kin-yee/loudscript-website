@@ -94,7 +94,8 @@ test("voice comparisons use the advertised recordings and matching transcripts",
   assert.equal(english.text, supertonic.text);
   for (const [route, clips] of [
     ["macos-text-to-speech", [english, supertonic]],
-    ["kokoro-tts-mac", [english, mandarin]]
+    ["kokoro-tts-mac", [english, mandarin]],
+    ["supertonic-tts-mac", [supertonic, samples.es.find(s => s.voice === "supertonic")]]
   ]) {
     const page = await read(route + "/index.html");
     for (const clip of clips) {

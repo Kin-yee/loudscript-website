@@ -32,6 +32,9 @@ const firstPartySeoPages = [
   { route: "loudscript-mac-vs-ios", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac vs iPhone and iPad", lastModified: "2026-12-14" },
   { route: "macos-text-to-speech", schemaType: "TechArticle", titlePhrase: "macOS Text to Speech", lastModified: "2026-12-12" },
   { route: "kokoro-tts-mac", schemaType: "TechArticle", titlePhrase: "Kokoro TTS on Mac", lastModified: "2026-12-12" },
+  { route: "supertonic-tts-mac", schemaType: "TechArticle", titlePhrase: "Supertonic 3 TTS on Mac", lastModified: "2026-12-14" },
+  { route: "proofread-manuscript-mac", schemaType: "TechArticle", titlePhrase: "Proofread a Manuscript by Listening on Mac", lastModified: "2026-12-14" },
+  { route: "listen-to-research-papers-mac", schemaType: "TechArticle", titlePhrase: "Listen to Research Papers on Mac", lastModified: "2026-12-14" },
   { route: "text-to-audio-file-mac", schemaType: "HowTo", titlePhrase: "Save Text to Speech as an Audio File on Mac", lastModified: "2026-12-14" },
   { route: "help", schemaType: "TechArticle", titlePhrase: "LoudScript for Mac Help", lastModified: "2026-12-12" }
 ];
@@ -42,6 +45,9 @@ const englishOnlyGuideTargets = [
   "/speechify-alternative-mac/",
   "/elevenreader-mac/",
   "/kokoro-tts-mac/",
+  "/supertonic-tts-mac/",
+  "/proofread-manuscript-mac/",
+  "/listen-to-research-papers-mac/",
   "/text-to-audio-file-mac/",
   "/loudscript-mac-vs-ios/",
   "/support.html",
