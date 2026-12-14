@@ -60,7 +60,7 @@
           "headline": "Offline text-to-speech for Mac: compare LoudScript's local engines",
           "description": "A practical comparison of Apple, Supertonic, Kokoro, PocketTTS, and Phonon in LoudScript for Mac.",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/offline-text-to-speech-mac/"
@@ -185,8 +185,8 @@
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/">LoudScript</a> / Offline voices guide</p>
                 <h1>Offline text-to-speech for Mac</h1>
-                <p class="seo-lede">LoudScript offers five speech engines that synthesize text on your Mac. Compare compatibility, languages, model size, and maturity before choosing the voice technology that fits your workflow.</p>
-                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 12, 2026</p>
+                <p class="seo-lede">On an Intel Mac running macOS 15.6 or later, LoudScript can read aloud offline with Apple voices, Supertonic or PocketTTS. Apple silicon Macs can also run Kokoro and Phonon.</p>
+                <p class="seo-byline">By <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Updated December 14, 2026</p>
             </header>
 
             <section class="seo-section" aria-labelledby="comparison">
@@ -200,43 +200,49 @@
                                 <th scope="col">Language coverage</th>
                                 <th scope="col">Download</th>
                                 <th scope="col">Status</th>
+                                <th scope="col">Audio export</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Apple System</strong></td>
+                                <th scope="row">Apple System</th>
                                 <td>Intel and Apple silicon</td>
                                 <td>Uses voices installed in macOS</td>
                                 <td>Built in</td>
                                 <td>Stable</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Supertonic</strong></td>
+                                <th scope="row">Supertonic</th>
                                 <td>Intel and Apple silicon</td>
                                 <td>31 languages and 10 voice styles</td>
                                 <td>About 420 MB</td>
                                 <td>Stable</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Kokoro</strong></td>
+                                <th scope="row">Kokoro</th>
                                 <td>Apple silicon</td>
                                 <td>English and Mandarin</td>
                                 <td>About 320MB</td>
                                 <td>Beta</td>
+                                <td>Playback only</td>
                             </tr>
                             <tr>
-                                <td><strong>PocketTTS</strong></td>
+                                <th scope="row">PocketTTS</th>
                                 <td>Intel and Apple silicon</td>
                                 <td>English, German, Spanish, French, Italian, Portuguese</td>
                                 <td>About 1GB</td>
                                 <td>Stable</td>
+                                <td>Playback only</td>
                             </tr>
                             <tr>
-                                <td><strong>Phonon</strong></td>
+                                <th scope="row">Phonon</th>
                                 <td>Apple silicon</td>
                                 <td>English, 25 US and UK voices</td>
                                 <td>About 175MB</td>
                                 <td>Beta</td>
+                                <td>Playback only</td>
                             </tr>
                         </tbody>
                     </table>
@@ -272,6 +278,7 @@
                 <div class="seo-related">
                     <a href="/read-selected-text-aloud-mac/">Read selected text aloud</a>
                     <a href="/screenshot-ocr-text-to-speech-mac/">Read screenshots with OCR</a>
+                    <a href="/text-to-audio-file-mac/">Save text as an audio file</a>
                 </div>
             </section>
 

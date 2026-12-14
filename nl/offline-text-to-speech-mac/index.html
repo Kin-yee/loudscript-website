@@ -60,7 +60,7 @@
           "headline": "Offline tekst-naar-spraak voor Mac: vergelijk de lokale engines van LoudScript",
           "description": "Een praktische vergelijking van Apple, Supertonic, Kokoro, PocketTTS en Phonon in LoudScript voor Mac.",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/nl/offline-text-to-speech-mac/"
@@ -185,8 +185,8 @@
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/nl/">LoudScript</a> / Handleiding voor offline stemmen</p>
                 <h1>Offline tekst-naar-spraak voor Mac</h1>
-                <p class="seo-lede">LoudScript biedt vijf spraakengines die tekst op je Mac omzetten in spraak. Vergelijk compatibiliteit, talen, modelgrootte en ontwikkelingsfase voordat je de technologie kiest die bij je werkwijze past.</p>
-                <p class="seo-byline">Door <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Bijgewerkt op 12 december 2026</p>
+                <p class="seo-lede">Op een Intel-Mac met macOS 15.6 of nieuwer leest LoudScript offline voor met Apple-stemmen, Supertonic of PocketTTS. Op een Mac met Apple silicon kun je ook Kokoro en Phonon gebruiken.</p>
+                <p class="seo-byline">Door <a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · Bijgewerkt op 14 december 2026</p>
             </header>
 
             <section class="seo-section" aria-labelledby="comparison">
@@ -200,43 +200,49 @@
                                 <th scope="col">Taalondersteuning</th>
                                 <th scope="col">Download</th>
                                 <th scope="col">Status</th>
+                                <th scope="col">Audio-export</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Apple-systeemstemmen</strong></td>
+                                <th scope="row">Apple-systeemstemmen</th>
                                 <td>Intel en Apple silicon</td>
                                 <td>Gebruikt stemmen die in macOS zijn geïnstalleerd</td>
                                 <td>Ingebouwd</td>
                                 <td>Stabiel</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Supertonic</strong></td>
+                                <th scope="row">Supertonic</th>
                                 <td>Intel en Apple silicon</td>
                                 <td>31 talen en 10 stemstijlen</td>
                                 <td>Ongeveer 420 MB</td>
                                 <td>Stabiel</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Kokoro</strong></td>
+                                <th scope="row">Kokoro</th>
                                 <td>Apple silicon</td>
                                 <td>Engels en Mandarijn</td>
                                 <td>Ongeveer 320 MB</td>
                                 <td>Bèta</td>
+                                <td>Alleen afspelen</td>
                             </tr>
                             <tr>
-                                <td><strong>PocketTTS</strong></td>
+                                <th scope="row">PocketTTS</th>
                                 <td>Intel en Apple silicon</td>
                                 <td>Engels, Duits, Spaans, Frans, Italiaans en Portugees</td>
                                 <td>Ongeveer 1 GB</td>
                                 <td>Stabiel</td>
+                                <td>Alleen afspelen</td>
                             </tr>
                             <tr>
-                                <td><strong>Phonon</strong></td>
+                                <th scope="row">Phonon</th>
                                 <td>Apple silicon</td>
                                 <td>Engels, 25 Amerikaanse en Britse stemmen</td>
                                 <td>Ongeveer 175 MB</td>
                                 <td>Bèta</td>
+                                <td>Alleen afspelen</td>
                             </tr>
                         </tbody>
                     </table>
@@ -272,6 +278,7 @@
                 <div class="seo-related">
                     <a href="/nl/read-selected-text-aloud-mac/">Laat geselecteerde tekst voorlezen</a>
                     <a href="/nl/screenshot-ocr-text-to-speech-mac/">Laat tekst uit schermafbeeldingen voorlezen met OCR</a>
+                    <a href="/text-to-audio-file-mac/" hreflang="en">Tekst opslaan als audiobestand (Engels)</a>
                 </div>
             </section>
 

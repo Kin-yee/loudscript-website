@@ -59,7 +59,6 @@
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
           "mainEntityOfPage": "https://loudscript.app/ja/read-pdf-aloud-mac/",
-          "totalTime": "PT3M",
           "tool": { "@type": "HowToTool", "name": "Mac版LoudScript" },
           "step": [
             { "@type": "HowToStep", "position": 1, "name": "PDFを開く", "text": "LoudScriptのメインウインドウでCommand-Oを押し、ロックのかかっていない75MB以下のPDFを選びます。" },
@@ -184,6 +183,9 @@
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">4つの手順でPDFを読み上げる</h2>
                 <ol class="seo-steps"><li><strong>PDFを開きます。</strong>LoudScriptのメインウインドウでCommand-Oを押します。</li><li><strong>ページ範囲を選びます。</strong>連続するページを最大50ページまで選び、「Import」をクリックします。</li><li><strong>声を選んで「Play」を押します。</strong>Appleの音声とダウンロードした音声モデルは、Mac上で音声を合成します。</li><li><strong>ハイライト表示を確認します。</strong>LoudScriptは、元のPDFと抽出したテキストの両方で読み上げ中の文をハイライト表示します。</li></ol>
+                <figure class="seo-figure">
+                    <img src="/images/mac/mac-main-window-1280.webp" width="1280" height="705" loading="lazy" decoding="async" alt="LoudScriptの左側に抽出されたテキスト、右側に元のPDF、下部に再生コントロールが表示されています。">
+                </figure>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
                 <h2 id="pdf-support">50ページを超えるPDFも読み上げられますか？</h2>
@@ -203,6 +205,7 @@
                 <h2 id="pdf-fit">LoudScriptがPDFリーダーとして向いているとき</h2>
                 <ul><li>聴きながら元のページを表示しておきたい。</li><li>本を丸ごと読み込むのではなく、必要なページ範囲だけを読みたい。</li><li>ネイティブのMacアプリで、ローカル音声と読み上げ履歴を使いたい。</li><li>ページをまたいで再生に合わせて動くハイライトが必要。</li></ul>
                 <p>抽出したテキストの読み上げを録音として保存するには、Appleの音声かインストール済みのSupertonicの音声を選び、「Export Audio」をクリックしてWAVファイルを書き出します。</p>
+                <p>PDFを再生できても「オーディオを書き出す」が無効な場合は、読み込むページ数を減らし、範囲ごとに別のWAVファイルに保存してください。書き出しの上限は認識されたテキストの量で決まります。</p>
             </section>
             <section class="seo-section seo-callout" aria-labelledby="pdf-download">
                 <h2 id="pdf-download">MacでPDFの音声読み上げを試す</h2>

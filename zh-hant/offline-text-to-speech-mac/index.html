@@ -60,7 +60,7 @@
           "headline": "Mac 離線文字轉語音：比較 LoudScript 的本機引擎",
           "description": "比較 Mac 版 LoudScript 中的 Apple、Supertonic、Kokoro、PocketTTS 和 Phonon 語音。",
           "datePublished": "2026-08-04",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "author": { "@type": "Person", "@id": "https://loudscript.app/#creator", "name": "Ho Ye Lam", "url": "https://hoyelam.com/" },
           "publisher": { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
           "mainEntityOfPage": "https://loudscript.app/zh-hant/offline-text-to-speech-mac/"
@@ -185,8 +185,8 @@
             <header class="seo-hero">
                 <p class="seo-breadcrumb"><a href="/zh-hant/">LoudScript</a> / 離線語音指南</p>
                 <h1>Mac 離線文字轉語音</h1>
-                <p class="seo-lede">LoudScript 的五款語音引擎都在 Mac 上合成語音。你可以依照硬體、語言、下載大小和版本狀態選擇適合的引擎。</p>
-                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新於 2026 年 12 月 12 日</p>
+                <p class="seo-lede">在執行 macOS 15.6 或以上版本的 Intel Mac 上，LoudScript 可使用 Apple 語音、Supertonic 或 PocketTTS 離線朗讀。配備 Apple 晶片的 Mac 也支援 Kokoro 和 Phonon。</p>
+                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新於 2026 年 12 月 14 日</p>
             </header>
 
             <section class="seo-section" aria-labelledby="comparison">
@@ -200,43 +200,49 @@
                                 <th scope="col">語言支援</th>
                                 <th scope="col">下載大小</th>
                                 <th scope="col">狀態</th>
+                                <th scope="col">音訊輸出</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Apple 系統語音</strong></td>
+                                <th scope="row">Apple 系統語音</th>
                                 <td>Intel 與 Apple 晶片</td>
                                 <td>使用 macOS 已安裝的語音</td>
                                 <td>內建</td>
                                 <td>穩定版</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Supertonic</strong></td>
+                                <th scope="row">Supertonic</th>
                                 <td>Intel 與 Apple 晶片</td>
                                 <td>31 種語言，10 種語音風格</td>
                                 <td>約 420 MB</td>
                                 <td>穩定版</td>
+                                <td>WAV</td>
                             </tr>
                             <tr>
-                                <td><strong>Kokoro</strong></td>
+                                <th scope="row">Kokoro</th>
                                 <td>Apple 晶片</td>
                                 <td>英文與普通話</td>
                                 <td>約 320 MB</td>
                                 <td>測試版</td>
+                                <td>僅限播放</td>
                             </tr>
                             <tr>
-                                <td><strong>PocketTTS</strong></td>
+                                <th scope="row">PocketTTS</th>
                                 <td>Intel 與 Apple 晶片</td>
                                 <td>英文、德文、西班牙文、法文、義大利文、葡萄牙文</td>
                                 <td>約 1 GB</td>
                                 <td>穩定版</td>
+                                <td>僅限播放</td>
                             </tr>
                             <tr>
-                                <td><strong>Phonon</strong></td>
+                                <th scope="row">Phonon</th>
                                 <td>Apple 晶片</td>
                                 <td>英文，25 種美式與英式英文語音</td>
                                 <td>約 175 MB</td>
                                 <td>測試版</td>
+                                <td>僅限播放</td>
                             </tr>
                         </tbody>
                     </table>
@@ -272,6 +278,7 @@
                 <div class="seo-related">
                     <a href="/zh-hant/read-selected-text-aloud-mac/">朗讀選取的文字</a>
                     <a href="/zh-hant/screenshot-ocr-text-to-speech-mac/">使用 OCR 朗讀截圖</a>
+                    <a href="/text-to-audio-file-mac/" hreflang="en">將文字儲存為音訊檔（英文頁面）</a>
                 </div>
             </section>
 

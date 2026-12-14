@@ -135,3 +135,25 @@ test("Mac app schema matches localized features and PDF limits are visible in ea
     assert.ok(pdf.includes("50") && pdf.includes("75") && html.includes(pdf), locale.id);
   }
 });
+
+test("every localized engine table distinguishes WAV export from playback", async () => {
+  for (const locale of locales) {
+    const html = await read(locale.prefix + "offline-text-to-speech-mac/index.html");
+    const table = html.match(/<section [^>]*aria-labelledby="comparison"[\s\S]*?<\/table>/)[0];
+    const rows = [...table.matchAll(/<th scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)];
+    assert.equal(rows.length, 5, locale.id);
+    for (const [, engine, row] of rows) {
+      const cells = [...row.matchAll(/<td>([^<]+)<\/td>/g)];
+      assert.equal(cells.length, 5, locale.id + " " + engine);
+      assert.equal(cells.at(-1)[1] === "WAV", /Apple|Supertonic/.test(engine), locale.id + " " + engine);
+    }
+  }
+});
+
+test("Mac export limit agrees across the audio guide and the machine-readable summary", async () => {
+  const guide = await read("text-to-audio-file-mac/index.html");
+  const section = guide.match(/<h2 id="audio-limits">[\s\S]*?<\/section>/)[0];
+  const summary = await read("llms.txt");
+  const reference = summary.split("\n").find(line => line.includes("/text-to-audio-file-mac/#audio-limits"));
+  for (const source of [section, reference]) assert.match(source, /100,000 UTF-16 code units/);
+});
