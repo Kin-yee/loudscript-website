@@ -5,8 +5,10 @@ const passage = byId("passage");
 const error = byId("error");
 const status = byId("share-status");
 const fallback = byId("share-url");
+const picker = byId("voice-picker");
+let choice = new URLSearchParams(location.search).get("voice") === "male" ? "male" : "female";
 const tracks = [...document.querySelectorAll(".track")].map(row => ({
-    sample: samples.find(s => s.voice === row.dataset.voice),
+    model: samples.find(s => s.voice === row.dataset.voice),
     audio: row.querySelector("audio"),
     play: row.querySelector(".play"),
     wave: row.querySelector(".wave"),
@@ -14,14 +16,22 @@ const tracks = [...document.querySelectorAll(".track")].map(row => ({
     time: row.querySelector(".time")
 }));
 
+function comparisonUrl() {
+    const url = new URL(location.pathname, location.origin);
+    if (choice === "male") url.searchParams.set("voice", choice);
+    return url;
+}
+
 byId("copy").hidden = false;
 byId("copy").addEventListener("click", async () => {
-    const url = new URL(location.pathname, location.origin).href;
+    const url = comparisonUrl().href;
     try {
         await navigator.clipboard.writeText(url);
+        if (url !== comparisonUrl().href) return;
         status.textContent = labels.copied;
         fallback.hidden = true;
     } catch {
+        if (url !== comparisonUrl().href) return;
         status.textContent = labels.manual;
         fallback.value = url;
         fallback.hidden = false;
@@ -43,14 +53,14 @@ let utterance;
 
 function findAppleVoice() {
     if (utterance) return;
-    appleVoice = synth.getVoices().find(v => v.localService && v.lang === "en-US" &&
-        v.voiceURI.startsWith("com.apple.voice.") && v.name === "Samantha");
+    const name = choice === "male" ? "Daniel" : "Samantha";
+    appleVoice = synth.getVoices().find(v => v.localService && v.lang.startsWith("en-") &&
+        v.voiceURI.startsWith("com.apple.voice.") && v.name === name);
     apple.hidden = !appleVoice;
     if (appleVoice) apple.textContent = labels.play + " · " + appleVoice.name;
 }
 
 if (synth) {
-    findAppleVoice();
     synth.addEventListener("voiceschanged", findAppleVoice);
     apple.addEventListener("click", () => {
         const stopping = Boolean(utterance);
@@ -103,7 +113,7 @@ function draw(track) {
     if (playing !== track.playing) {
         play.classList.toggle("playing", playing);
         track.playing = playing;
-        play.setAttribute("aria-label", (playing ? labels.pause : labels.play) + " · " + sample.label);
+        play.setAttribute("aria-label", (playing ? labels.pause : labels.play) + " · " + track.model.label);
     }
     if (Number(slider.max) !== duration) slider.max = duration;
     slider.value = seconds;
@@ -142,7 +152,7 @@ function failed(track) {
     if (active !== track) return;
     reset();
     setSequence(false);
-    error.textContent = track.sample.label + " · " + labels.error;
+    error.textContent = track.model.label + " · " + labels.error;
 }
 
 async function start(track) {
@@ -160,14 +170,43 @@ async function start(track) {
     }
 }
 
-for (const track of tracks) {
-    const { play, audio, wave, slider, sample } = track;
-    const bars = sample.peaks.map((peak, i) => {
+function loadRecording(track) {
+    const { audio, wave, model } = track;
+    track.sample = model[choice];
+    if (audio.getAttribute("src") !== track.sample.src) {
+        audio.src = track.sample.src;
+        audio.load();
+    }
+    const bars = track.sample.peaks.map((peak, i) => {
         const height = Math.max(1, peak * 0.22);
         return `M${4 * i + 2} ${24 - height}v${2 * height}`;
     }).join("");
     for (const path of wave.querySelectorAll("path")) path.setAttribute("d", bars);
     draw(track);
+}
+
+function showChoice() {
+    for (const input of picker.querySelectorAll("input")) input.checked = input.value === choice;
+    for (const track of tracks) loadRecording(track);
+    if (synth) findAppleVoice();
+    const { search } = comparisonUrl();
+    for (const link of document.querySelectorAll(".mac-language-options a")) link.search = search;
+}
+
+picker.addEventListener("change", event => {
+    reset();
+    setSequence(false);
+    error.textContent = status.textContent = "";
+    fallback.hidden = true;
+    choice = event.target.value;
+    showChoice();
+    history.replaceState(null, "", comparisonUrl());
+});
+
+showChoice();
+picker.hidden = false;
+for (const track of tracks) {
+    const { play, audio, wave, slider } = track;
     audio.controls = false;
     wave.hidden = play.hidden = false;
     play.addEventListener("click", () => {

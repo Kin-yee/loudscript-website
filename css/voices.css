@@ -26,15 +26,43 @@
 }
 .voices button:hover { border-color: var(--link); }
 .voices button svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 16px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
+#voice-picker {
+    display: inline-flex;
+    padding: 3px;
+    background: light-dark(#ebe7f7, #302844);
+    border-radius: 14px;
+}
+#voice-picker[hidden] { display: none; }
+#voice-picker label { display: grid; position: relative; flex: 1; }
+#voice-picker input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#voice-picker span {
+    display: grid;
+    place-items: center;
+    min-width: 90px;
+    padding: 0 14px;
+    min-height: 38px;
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 580;
+}
+#voice-picker input:checked + span {
+    background: light-dark(white, #5b4d7c);
+    color: light-dark(#39258b, white);
+    font-weight: 670;
+    box-shadow: 0 1px 5px light-dark(#241e3924, #09051480);
+}
+#voice-picker input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+#copy { margin-left: auto; }
 #copy, #apple { color: var(--link); border: none; background: none; padding: 0; }
 #copy:hover, #apple:hover { text-decoration: underline; }
 #share-url { width: 100%; margin-bottom: 12px; }
 .voices .feedback:not(:empty) { font-size: 15px; padding: 16px 24px; color: var(--muted); }
-#share-status:not(:empty) { padding: 0; color: var(--link); }
+#share-status:not(:empty) { width: 100%; padding: 0; text-align: right; color: var(--link); }
 #error:not(:empty) { color: light-dark(#a82816, #ffae91); }
 .player {
-    margin-top: 28px;
+    margin: 16px 0 28px;
     border-radius: var(--radius-l);
     border: 1px solid var(--hairline);
     background: var(--bg-raised);
@@ -81,6 +109,7 @@
 .track[data-voice="phonon"] { --voice: light-dark(#ab366a, #f8a6ca); }
 .track + .track { border-top: 1px solid var(--hairline); }
 .track h2 { font-size: 21px; }
+.track small { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .time { font-size: 13px; color: var(--muted); }
 .track .play { border: 0; border-radius: 50%; width: 48px; height: 48px; background: var(--voice); color: light-dark(white, #20152a); }
 .voices .play svg { fill: currentColor; stroke: none; width: 24px; height: 24px; }
@@ -102,6 +131,9 @@
 .voices footer a:hover { text-decoration: underline; }
 
 @media (max-width: 740px) {
+    #voice-picker span { min-width: 0; padding: 0 12px; font-size: 14px; }
+    #voice-picker label { min-width: 74px; }
+    .actions { gap: 8px; }
     .reading { flex-direction: column; align-items: start; padding: 20px; gap: 14px; }
     .track { grid-template-columns: auto 1fr auto; margin: 0 20px; gap: 6px 10px; padding: 12px 0; }
     .track h2 { font-size: 18px; }
@@ -113,4 +145,7 @@
     .track { margin-inline: 12px; }
     .time { font-size: 11px; }
     #copy { font-size: 14px; }
+    #voice-picker span { padding: 0 8px; }
+    #voice-picker label { min-width: 64px; }
+    #copy svg { display: none; }
 }

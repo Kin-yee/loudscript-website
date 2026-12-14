@@ -8,9 +8,18 @@ Protected product, engine, and literal command tokens (`LoudScript`, `macOS`, `A
 
 ## Voice comparison
 
-Edit `templates/voices.html` and `data/voices.json` for the localized `/voices/` pages. Their headings also link from the landing pages and guide hubs. All four recordings use the same English passage. The homepage retains its separate multilingual previews.
+Edit `templates/voices.html` and `data/voices.json` for the localized `/voices/` pages. Their headings also link from the landing pages and guide hubs. All eight recordings use the same English passage. The homepage retains its separate multilingual previews.
 
-The comparison uses the original Supertonic and Kokoro clips. The PocketTTS clip uses Kyutai’s English April 2026 model with Alba MacKenna’s Alba voice. The Phonon clip uses Gradium’s 31M English model with Easton. Both were synthesized locally with the Mac app’s FluidAudio configuration, trimmed, level-matched and encoded as mono AAC at 24 kHz. Keep the credits and license links in the template. Apple previews use a local system voice when the browser exposes it.
+The shared selector defaults to Female. A link ending in `?voice=male` selects Male. The captions follow the versions in the Mac app’s `SpeechModelDomain.swift`.
+
+| Model | Female | Male |
+| --- | --- | --- |
+| Supertonic v3 | F1 | M1 |
+| Kokoro 82M ANE v3 | Heart | Michael |
+| PocketTTS v2.1 INT8 | Alba MacKenna | Peter Yearsley |
+| Phonon 31M English | Zoey | Easton |
+
+The previews were synthesized locally with the app’s Supertonic ONNX pipeline and FluidAudio configurations, trimmed, level-matched and encoded as mono AAC at 24 kHz. Keep the credits and license links in the template. The optional Apple preview uses Samantha or Daniel when the browser exposes the corresponding local system voice.
 
 After changing a recording, verify the transcript and run `node scripts/build-voices.mjs --waveforms` with ffmpeg and ffprobe installed. Check the sentence transition after “Welcome!” and commit `data/voice-waveforms.json` so regular builds need no audio tools. Run `npm run build` and `npm test`.
 

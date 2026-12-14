@@ -33,30 +33,38 @@ test("voice comparisons are discoverable in every locale with reciprocal alterna
   }
 });
 
-test("all four models read the same two sentences with native audio fallback and no settings", async () => {
+test("all four models read the same two sentences with native audio fallback and a single voice selector", async () => {
   const sources = JSON.parse(await read("data/voice-samples.json"));
   const text = page.match(/<p id="passage"[^>]*>(.*?)<\/p>/)[1];
   assert.equal(text.match(/<span>/g).length, 2);
   assert.equal(text.replace(/<[^>]*>/g, ""), sources.en[0].text);
   assert.doesNotMatch(page, /<select|data-intel|data-engine|Mac processor/);
   assert.deepEqual(samples.map(s => s.label), ["Supertonic", "Kokoro", "PocketTTS", "Phonon"]);
-  assert.deepEqual(samples.map(s => s.src), [...sources.en.map(s => s.src),
-    "/audio/pockettts.alba.en.m4a", "/audio/phonon.easton.en.m4a"]);
-  for (const { peaks, duration, secondStart, src, label } of samples) {
-    assert.ok((await stat(new URL(src.slice(1), root))).size > 0);
-    assert.ok(secondStart > 0 && secondStart < 2 && duration > secondStart);
-    assert.equal(peaks.length, 96);
-    assert.equal(Math.max(...peaks), 100);
-    assert.ok(peaks.every(p => p >= 0));
-    assert.ok(page.includes(`<audio controls preload="none" lang="en" aria-label="${label}" src="${src}"`));
+  assert.equal(page.match(/role="radiogroup"/g).length, 1);
+  assert.deepEqual([...page.matchAll(/name="voice" value="(\w+)"/g)].map(m => m[1]), ["female", "male"]);
+  assert.deepEqual(samples.map(s => s.version), ["v3", "82M · ANE v3", "v2.1 · INT8", "31M · EN"]);
+  const sourcesUsed = new Set();
+  for (const { label, version, female, male } of samples) {
+    assert.ok(page.includes(`<h2>${label}</h2><small translate="no">${version}</small>`));
+    assert.ok(page.includes(`<audio controls preload="none" lang="en" aria-label="${label}" src="${female.src}"`));
+    for (const { peaks, duration, secondStart, src } of [female, male]) {
+      sourcesUsed.add(src);
+      assert.ok((await stat(new URL(src.slice(1), root))).size > 0);
+      assert.ok(secondStart > 0 && secondStart < 2 && duration > secondStart);
+      assert.equal(peaks.length, 96);
+      assert.equal(Math.max(...peaks), 100);
+      assert.ok(peaks.every(p => p >= 0));
+    }
   }
+  assert.equal(sourcesUsed.size, 8);
   assert.ok(page.includes("Alba MacKenna"));
-  assert.ok(page.includes("Gradium · Easton"));
+  assert.ok(page.includes("Peter Yearsley"));
+  assert.ok(page.includes("Zoey / Easton"));
 });
 
 // Drive the real controller without a browser dependency.
 const script = await read("js/voices.js");
-function player() {
+function player(search = "?mac=intel&speed=2") {
   const element = () => ({
     classList: { toggle() {}, add() { this.current = true; }, remove() { this.current = false; } }, style: { setProperty() {} },
     setAttribute() {}, addEventListener(name, handler) { this["on" + name] = handler; },
@@ -66,8 +74,11 @@ function player() {
   const ids = Object.fromEntries([...page.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, element()]));
   ids.recordings.textContent = recordings(page);
   ids.passage.children = [element(), element()];
+  const inputs = [{ value: "female" }, { value: "male" }];
+  ids["voice-picker"].querySelectorAll = () => inputs;
   const rows = [...page.matchAll(/data-voice="(\w+)"/g)].map(([, voice]) => {
     const audio = { ...element(), currentTime: 0, paused: true,
+      getAttribute() { return this.src; }, load() { this.currentTime = 0; },
       async play() { this.paused = false; }, pause() { this.paused = true; } };
     const play = element(), input = element();
     return { dataset: { voice }, audio, play, input, querySelector: key => ({ audio, ".play": play, input }[key] ?? element()) };
@@ -78,11 +89,11 @@ function player() {
   };
   const navigator = {};
   runInNewContext(script, {
-    document, navigator, window: element(), URL,
-    location: { pathname: "/de/voices/", origin: "https://loudscript.app", search: "?mac=intel&speed=2" },
+    document, navigator, window: element(), URL, URLSearchParams, history: { replaceState() {} },
+    location: { pathname: "/de/voices/", origin: "https://loudscript.app", search },
     requestAnimationFrame() {}, cancelAnimationFrame() {}
   });
-  return { ids, rows, navigator };
+  return { ids, rows, navigator, inputs };
 }
 
 test("seeking highlights entire sentences until the recording ends", () => {
@@ -126,4 +137,22 @@ test("sharing preserves the locale, drops obsolete settings and handles clipboar
   await ids.copy.onclick();
   assert.equal(ids["share-url"].value, link);
   assert.equal(ids["share-url"].hidden, false);
+});
+
+test("switching voices stops the sequence, replaces every recording and shares the selected voice", async () => {
+  const { ids, rows, navigator, inputs } = player("?voice=invalid");
+  const sources = () => rows.map(row => row.audio.src);
+  assert.deepEqual(sources(), samples.map(s => s.female.src));
+  ids.sequence.onclick();
+  ids["voice-picker"].onchange({ target: inputs[1] });
+  assert.ok(rows.every(row => row.audio.paused && row.audio.currentTime === 0));
+  assert.deepEqual(sources(), samples.map(s => s.male.src));
+  assert.deepEqual(inputs.map(i => i.checked), [false, true]);
+  let url;
+  navigator.clipboard = { async writeText(value) { url = new URL(value); } };
+  await ids.copy.onclick();
+  assert.equal(url.href, "https://loudscript.app/de/voices/?voice=male");
+  assert.deepEqual(player(url.search).rows.map(row => row.audio.src), sources());
+  ids["voice-picker"].onchange({ target: inputs[0] });
+  assert.deepEqual(sources(), samples.map(s => s.female.src));
 });

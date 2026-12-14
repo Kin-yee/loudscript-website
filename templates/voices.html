@@ -23,11 +23,11 @@
     </script>
     <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
     <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
-    <link rel="stylesheet" href="/css/voices.css?v=ccc5a083ab">
+    <link rel="stylesheet" href="/css/voices.css?v=44fe2b91a8">
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <script defer src="/js/mac-download.js?v=925444005a"></script>
-    <script type="module" src="/js/voices.js?v=6a9d695791"></script>
+    <script type="module" src="/js/voices.js?v=0735d240c7"></script>
 </head>
 <body class="mac-page">
     <div class="mac-shell">
@@ -43,6 +43,18 @@
         <main class="voices">
             <h1>{{heading}}</h1>
             <p class="intro">{{intro}}</p>
+            <div class="actions">
+                <div id="voice-picker" role="radiogroup" aria-label="{{voice}}" hidden>
+                    <label><input type="radio" name="voice" value="female" checked><span>{{female}}</span></label>
+                    <label><input type="radio" name="voice" value="male"><span>{{male}}</span></label>
+                </div>
+                <button id="copy" type="button" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6L9 6"/></svg>
+                    {{copy}}
+                </button>
+                <div class="feedback" role="status" id="share-status"></div>
+                <input id="share-url" aria-label="{{copy}}" readonly hidden>
+            </div>
             <div class="player">
                 <div class="reading">
                     <p id="passage" lang="en" translate="no">{{passage}}</p>
@@ -54,22 +66,17 @@
                 {{tracks}}
                 <p id="error" role="alert" class="feedback"></p>
             </div>
-            <div class="actions">
-                <button id="copy" type="button" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6L9 6"/></svg>
-                    {{copy}}
-                </button>
-                <div class="feedback" role="status" id="share-status"></div>
-                <input id="share-url" aria-label="{{copy}}" readonly hidden>
-            </div>
             <footer>
                 <p>{{offline}} {{apple}} <button id="apple" type="button" hidden></button></p>
                 <a href="{{homeUrl}}offline-text-to-speech-mac/">{{guide}} <span aria-hidden="true">→</span></a>
                 <a href="{{homeUrl}}guides/">{{guides}} <span aria-hidden="true">→</span></a>
                 <details>
                     <summary>{{credits}}</summary>
+                    <p><a href="https://huggingface.co/Supertone/supertonic-3">Supertonic 3 · Supertone · F1 / M1</a></p>
+                    <p><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro · hexgrad · Heart / Michael</a></p>
                     <p><a href="https://huggingface.co/kyutai/pocket-tts">PocketTTS · Kyutai</a> · <a href="https://huggingface.co/kyutai/tts-voices#alba-mackenna">Alba MacKenna</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-                    <p><a href="https://huggingface.co/gradium/phonon-31m-en">Phonon 31M · Gradium · Easton</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
+                    <p><a href="https://huggingface.co/kyutai/tts-voices#voice-zero">PocketTTS · Peter Yearsley · Voice-Zero</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+                    <p><a href="https://huggingface.co/gradium/phonon-31m-en">Phonon 31M · Gradium · Zoey / Easton</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
                     <p><a href="https://huggingface.co/FluidInference/pocket-tts-coreml">Core ML · Fluid Inference</a></p>
                 </details>
             </footer>

@@ -14,7 +14,10 @@
     "offline": "These previews play in your browser. In LoudScript, downloaded voices run offline on macOS 15.6 or later.",
     "playAll": "Play all",
     "apple": "Apple system voices are built into macOS.",
-    "credits": "Voice credits"
+    "credits": "Voice credits",
+    "voice": "Voice",
+    "female": "Female",
+    "male": "Male"
   },
   "de": {
     "title": "Offline-Stimmen für den Mac im Hörvergleich",
@@ -31,7 +34,10 @@
     "offline": "Die Hörproben laufen im Browser. In LoudScript funktionieren geladene Stimmen ab macOS 15.6 offline.",
     "playAll": "Alle abspielen",
     "apple": "Die Systemstimmen von Apple sind in macOS integriert.",
-    "credits": "Stimmen und Lizenzen"
+    "credits": "Stimmen und Lizenzen",
+    "voice": "Stimme",
+    "female": "Weiblich",
+    "male": "Männlich"
   },
   "es": {
     "title": "Voces sin conexión para Mac",
@@ -48,7 +54,10 @@
     "offline": "Las muestras se reproducen en tu navegador. En LoudScript, las voces descargadas funcionan sin conexión a partir de macOS 15.6.",
     "playAll": "Reproducir todas",
     "apple": "Las voces de Apple vienen integradas en macOS.",
-    "credits": "Créditos de las voces"
+    "credits": "Créditos de las voces",
+    "voice": "Voz",
+    "female": "Femenina",
+    "male": "Masculina"
   },
   "fr": {
     "title": "Voix hors ligne sur Mac",
@@ -65,7 +74,10 @@
     "offline": "Les extraits sont lus dans votre navigateur. Dans LoudScript, les voix téléchargées fonctionnent hors ligne à partir de macOS 15.6.",
     "playAll": "Tout écouter",
     "apple": "Les voix système d’Apple sont intégrées à macOS.",
-    "credits": "Crédits des voix"
+    "credits": "Crédits des voix",
+    "voice": "Voix",
+    "female": "Féminine",
+    "male": "Masculine"
   },
   "nl": {
     "title": "Offline stemmen voor de Mac beluisteren",
@@ -82,7 +94,10 @@
     "offline": "Je beluistert de voorbeelden in je browser. In LoudScript werken gedownloade stemmen offline vanaf macOS 15.6.",
     "playAll": "Speel alles af",
     "apple": "De systeemstemmen van Apple zijn ingebouwd in macOS.",
-    "credits": "Stemmen en licenties"
+    "credits": "Stemmen en licenties",
+    "voice": "Stem",
+    "female": "Vrouwelijk",
+    "male": "Mannelijk"
   },
   "ja": {
     "title": "Macのオフライン音声を試聴・比較",
@@ -99,7 +114,10 @@
     "offline": "サンプルはブラウザで再生されます。macOS 15.6以降では、LoudScriptでダウンロードした音声をオフラインで使えます。",
     "playAll": "すべて再生",
     "apple": "Appleのシステム音声はmacOSに内蔵されています。",
-    "credits": "音声のクレジット"
+    "credits": "音声のクレジット",
+    "voice": "音声",
+    "female": "女性",
+    "male": "男性"
   },
   "zh-Hans": {
     "title": "Mac 离线语音试听与对比",
@@ -116,7 +134,10 @@
     "offline": "试听录音在浏览器中播放。在 macOS 15.6 或更高版本上，LoudScript 下载的语音可离线使用。",
     "playAll": "全部播放",
     "apple": "macOS 内置了 Apple 系统语音。",
-    "credits": "语音来源与许可"
+    "credits": "语音来源与许可",
+    "voice": "声音",
+    "female": "女声",
+    "male": "男声"
   },
   "zh-Hant": {
     "title": "Mac 離線語音試聽與比較",
@@ -133,6 +154,9 @@
     "offline": "試聽錄音會在瀏覽器中播放。在 macOS 15.6 或以上版本中，透過 LoudScript 下載的語音可離線使用。",
     "playAll": "全部播放",
     "apple": "macOS 內建 Apple 系統語音。",
-    "credits": "語音來源與授權"
+    "credits": "語音來源與授權",
+    "voice": "聲音",
+    "female": "女聲",
+    "male": "男聲"
   }
 }

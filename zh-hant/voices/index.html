@@ -31,11 +31,11 @@
     </script>
     <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
     <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
-    <link rel="stylesheet" href="/css/voices.css?v=ccc5a083ab">
+    <link rel="stylesheet" href="/css/voices.css?v=44fe2b91a8">
     <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
     <script defer src="/js/language-menu.js?v=bbf7c372f4"></script>
     <script defer src="/js/mac-download.js?v=925444005a"></script>
-    <script type="module" src="/js/voices.js?v=6a9d695791"></script>
+    <script type="module" src="/js/voices.js?v=0735d240c7"></script>
 </head>
 <body class="mac-page">
     <div class="mac-shell">
@@ -95,6 +95,18 @@
         <main class="voices">
             <h1>比較離線語音</h1>
             <p class="intro">聽聽 Supertonic、Kokoro、PocketTTS 和 Phonon 朗讀同一段英文的效果。</p>
+            <div class="actions">
+                <div id="voice-picker" role="radiogroup" aria-label="聲音" hidden>
+                    <label><input type="radio" name="voice" value="female" checked><span>女聲</span></label>
+                    <label><input type="radio" name="voice" value="male"><span>男聲</span></label>
+                </div>
+                <button id="copy" type="button" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6L9 6"/></svg>
+                    拷貝連結
+                </button>
+                <div class="feedback" role="status" id="share-status"></div>
+                <input id="share-url" aria-label="拷貝連結" readonly hidden>
+            </div>
             <div class="player">
                 <div class="reading">
                     <p id="passage" lang="en" translate="no"><span>Welcome!</span> <span>Select text in any app, press the shortcut, and hear it read aloud.</span></p>
@@ -107,8 +119,8 @@
                     <button class="play" type="button" aria-label="播放 · Supertonic" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
                     </button>
-                    <h2>Supertonic</h2>
-                    <audio controls preload="none" lang="en" aria-label="Supertonic" src="/audio/supertonic.v3.en.m4a"></audio>
+                    <div><h2>Supertonic</h2><small translate="no">v3</small></div>
+                    <audio controls preload="none" lang="en" aria-label="Supertonic" src="/audio/supertonic.v3.f1.en.m4a"></audio>
                     <div class="wave" hidden>
                         <svg viewBox="0 0 384 48" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
                         <input type="range" min="0" step="0.05" value="0" aria-label="播放位置 · Supertonic">
@@ -119,8 +131,8 @@
                     <button class="play" type="button" aria-label="播放 · Kokoro" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
                     </button>
-                    <h2>Kokoro</h2>
-                    <audio controls preload="none" lang="en" aria-label="Kokoro" src="/audio/kokoro.82m.en.m4a"></audio>
+                    <div><h2>Kokoro</h2><small translate="no">82M · ANE v3</small></div>
+                    <audio controls preload="none" lang="en" aria-label="Kokoro" src="/audio/kokoro.v3.heart.en.m4a"></audio>
                     <div class="wave" hidden>
                         <svg viewBox="0 0 384 48" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
                         <input type="range" min="0" step="0.05" value="0" aria-label="播放位置 · Kokoro">
@@ -131,7 +143,7 @@
                     <button class="play" type="button" aria-label="播放 · PocketTTS" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
                     </button>
-                    <h2>PocketTTS</h2>
+                    <div><h2>PocketTTS</h2><small translate="no">v2.1 · INT8</small></div>
                     <audio controls preload="none" lang="en" aria-label="PocketTTS" src="/audio/pockettts.alba.en.m4a"></audio>
                     <div class="wave" hidden>
                         <svg viewBox="0 0 384 48" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
@@ -143,8 +155,8 @@
                     <button class="play" type="button" aria-label="播放 · Phonon" hidden>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
                     </button>
-                    <h2>Phonon</h2>
-                    <audio controls preload="none" lang="en" aria-label="Phonon" src="/audio/phonon.easton.en.m4a"></audio>
+                    <div><h2>Phonon</h2><small translate="no">31M · EN</small></div>
+                    <audio controls preload="none" lang="en" aria-label="Phonon" src="/audio/phonon.zoey.en.m4a"></audio>
                     <div class="wave" hidden>
                         <svg viewBox="0 0 384 48" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
                         <input type="range" min="0" step="0.05" value="0" aria-label="播放位置 · Phonon">
@@ -153,27 +165,22 @@
                 </div>
                 <p id="error" role="alert" class="feedback"></p>
             </div>
-            <div class="actions">
-                <button id="copy" type="button" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 0 0-6-6L9 6"/></svg>
-                    拷貝連結
-                </button>
-                <div class="feedback" role="status" id="share-status"></div>
-                <input id="share-url" aria-label="拷貝連結" readonly hidden>
-            </div>
             <footer>
                 <p>試聽錄音會在瀏覽器中播放。在 macOS 15.6 或以上版本中，透過 LoudScript 下載的語音可離線使用。 macOS 內建 Apple 系統語音。 <button id="apple" type="button" hidden></button></p>
                 <a href="/zh-hant/offline-text-to-speech-mac/">比較離線文字轉語音引擎 <span aria-hidden="true">→</span></a>
                 <a href="/zh-hant/guides/">指南 <span aria-hidden="true">→</span></a>
                 <details>
                     <summary>語音來源與授權</summary>
+                    <p><a href="https://huggingface.co/Supertone/supertonic-3">Supertonic 3 · Supertone · F1 / M1</a></p>
+                    <p><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro · hexgrad · Heart / Michael</a></p>
                     <p><a href="https://huggingface.co/kyutai/pocket-tts">PocketTTS · Kyutai</a> · <a href="https://huggingface.co/kyutai/tts-voices#alba-mackenna">Alba MacKenna</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-                    <p><a href="https://huggingface.co/gradium/phonon-31m-en">Phonon 31M · Gradium · Easton</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
+                    <p><a href="https://huggingface.co/kyutai/tts-voices#voice-zero">PocketTTS · Peter Yearsley · Voice-Zero</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+                    <p><a href="https://huggingface.co/gradium/phonon-31m-en">Phonon 31M · Gradium · Zoey / Easton</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
                     <p><a href="https://huggingface.co/FluidInference/pocket-tts-coreml">Core ML · Fluid Inference</a></p>
                 </details>
             </footer>
         </main>
     </div>
-    <script id="recordings" type="application/json">{"samples":[{"voice":"supertonic","label":"Supertonic","src":"/audio/supertonic.v3.en.m4a","duration":5.333333,"secondStart":0.973,"peaks":[5,29,100,87,82,68,41,70,66,37,31,24,17,9,5,5,5,21,29,65,63,95,90,18,20,44,97,92,33,35,20,56,66,76,70,81,68,60,94,95,74,37,11,16,15,12,7,6,6,7,7,28,94,82,42,32,59,49,45,69,81,81,23,39,75,67,33,17,7,7,7,8,9,62,53,30,51,81,79,82,41,46,67,75,75,71,83,89,94,75,50,29,25,18,10,6]},{"voice":"kokoro","label":"Kokoro","src":"/audio/kokoro.82m.en.m4a","duration":5.248,"secondStart":1.485,"peaks":[2,75,86,99,95,73,67,81,78,58,51,45,17,5,4,3,2,2,1,0,0,1,29,4,4,0,2,35,59,84,91,94,82,17,56,57,92,88,40,51,72,76,77,72,67,62,78,66,54,58,11,32,6,4,3,3,34,100,85,56,22,64,62,69,64,80,77,22,35,69,67,50,9,5,9,76,74,35,69,74,82,77,52,70,76,77,78,56,69,59,54,43,42,33,11,3]},{"voice":"pockettts","label":"PocketTTS","src":"/audio/pockettts.alba.en.m4a","duration":5.077333,"secondStart":1.063542,"peaks":[12,78,96,100,87,88,18,77,81,49,39,47,30,24,16,6,3,3,3,4,31,48,96,88,88,87,60,11,42,93,88,67,29,48,37,96,71,73,82,85,85,82,71,65,58,59,12,46,40,16,5,4,4,52,98,93,88,44,35,80,71,51,89,76,50,29,73,71,63,54,7,4,3,3,3,69,75,58,89,98,89,78,66,72,64,58,60,50,55,59,63,61,56,44,30,17]},{"voice":"phonon","label":"Phonon","src":"/audio/phonon.easton.en.m4a","duration":4.650667,"secondStart":0.994667,"peaks":[1,36,75,86,78,77,29,78,73,56,39,15,6,4,3,0,0,0,0,0,17,22,75,69,81,86,44,11,30,80,82,61,35,72,78,51,68,77,72,70,74,93,91,72,45,15,9,4,3,1,0,0,14,91,90,49,25,71,51,44,74,86,70,17,51,100,96,81,15,8,6,4,3,1,4,69,52,63,90,86,77,48,77,83,81,78,71,84,87,80,78,64,28,17,9,4]}],"labels":{"title":"Mac 離線語音試聽與比較","heading":"比較離線語音","intro":"聽聽 Supertonic、Kokoro、PocketTTS 和 Phonon 朗讀同一段英文的效果。","copy":"拷貝連結","copied":"已拷貝比較連結。","manual":"請選取並拷貝下方連結。","play":"播放","pause":"暫停","seek":"播放位置","stop":"停止","error":"無法播放錄音。請再試一次，或使用支援 M4A 的瀏覽器。","offline":"試聽錄音會在瀏覽器中播放。在 macOS 15.6 或以上版本中，透過 LoudScript 下載的語音可離線使用。","playAll":"全部播放","apple":"macOS 內建 Apple 系統語音。","credits":"語音來源與授權"}}</script>
+    <script id="recordings" type="application/json">{"samples":[{"voice":"supertonic","label":"Supertonic","version":"v3","female":{"src":"/audio/supertonic.v3.f1.en.m4a","duration":5.248,"secondStart":0.913542,"peaks":[5,60,99,90,87,55,74,81,76,69,63,26,8,9,10,9,21,40,68,93,75,87,29,39,56,80,95,48,49,41,74,87,89,88,86,80,72,84,91,90,93,84,41,40,15,12,36,96,100,69,50,16,71,57,47,53,92,88,66,15,55,62,75,53,11,46,9,5,6,9,11,11,83,87,52,26,84,78,84,87,41,76,79,83,84,69,64,93,95,92,81,78,72,46,12,7]},"male":{"src":"/audio/supertonic.v3.m1.en.m4a","duration":5.333333,"secondStart":0.97925,"peaks":[5,48,100,92,76,30,71,75,37,20,18,9,6,3,4,4,5,16,37,72,68,91,91,12,31,52,86,69,33,30,66,53,42,75,67,73,59,74,82,80,53,27,18,13,10,7,6,27,93,83,37,30,67,64,44,47,69,77,64,11,35,60,46,17,25,12,5,6,6,7,22,64,54,25,60,78,67,72,72,28,31,65,62,72,72,73,53,85,85,66,47,33,29,23,11,6]}},{"voice":"kokoro","label":"Kokoro","version":"82M · ANE v3","female":{"src":"/audio/kokoro.v3.heart.en.m4a","duration":4.992,"secondStart":1.206833,"peaks":[2,72,67,100,96,78,34,68,81,66,57,47,40,14,4,3,3,2,2,1,0,0,0,31,46,84,71,88,86,27,11,56,61,87,73,45,47,72,70,71,71,63,55,65,71,60,55,18,32,10,5,4,3,33,42,93,74,53,17,61,59,59,54,71,75,54,38,41,64,56,47,10,4,9,72,69,41,65,69,75,79,49,64,64,74,72,70,59,66,50,51,43,39,30,11,3]},"male":{"src":"/audio/kokoro.v3.michael.en.m4a","duration":5.333333,"secondStart":1.222958,"peaks":[4,37,48,95,100,100,67,73,75,69,45,34,25,17,5,4,3,2,2,0,0,0,43,64,77,58,84,78,12,32,54,86,80,38,58,27,58,47,49,60,58,56,51,65,66,56,32,18,18,6,6,7,6,5,40,90,90,74,45,43,50,64,58,66,87,57,9,39,60,53,18,6,42,50,47,28,47,54,60,52,28,35,39,39,46,59,45,62,71,74,71,26,15,12,19,3]}},{"voice":"pockettts","label":"PocketTTS","version":"v2.1 · INT8","female":{"src":"/audio/pockettts.alba.en.m4a","duration":5.077333,"secondStart":1.063542,"peaks":[12,78,96,100,87,88,18,77,81,49,39,47,30,24,16,6,3,3,3,4,31,48,96,88,88,87,60,11,42,93,88,67,29,48,37,96,71,73,82,85,85,82,71,65,58,59,12,46,40,16,5,4,4,52,98,93,88,44,35,80,71,51,89,76,50,29,73,71,63,54,7,4,3,3,3,69,75,58,89,98,89,78,66,72,64,58,60,50,55,59,63,61,56,44,30,17]},"male":{"src":"/audio/pockettts.peter.en.m4a","duration":4.949333,"secondStart":0.966125,"peaks":[15,1,1,50,84,100,94,24,31,45,29,21,14,3,1,1,1,1,15,26,64,67,90,68,12,4,29,72,71,24,23,27,13,54,44,79,80,71,78,79,83,73,23,7,17,5,2,2,4,60,80,52,31,22,37,40,38,76,77,66,14,32,83,86,40,19,12,3,3,3,2,2,4,53,46,23,57,76,74,75,46,26,56,68,55,69,70,82,82,81,75,51,38,13,8,3]}},{"voice":"phonon","label":"Phonon","version":"31M · EN","female":{"src":"/audio/phonon.zoey.en.m4a","duration":4.949333,"secondStart":1.128208,"peaks":[4,34,77,100,92,65,39,66,72,57,43,37,19,4,4,4,4,4,4,4,3,5,31,30,66,76,70,25,12,31,70,87,46,29,27,65,60,44,72,63,64,52,86,92,87,77,46,15,11,6,4,3,21,81,82,36,28,56,52,40,64,74,58,34,53,82,75,63,16,5,4,5,4,3,14,51,52,35,55,57,74,73,31,49,52,62,60,48,64,69,62,48,32,22,7,4]},"male":{"src":"/audio/phonon.easton.en.m4a","duration":4.650667,"secondStart":0.994667,"peaks":[1,36,75,86,78,77,29,78,73,56,39,15,6,4,3,0,0,0,0,0,17,22,75,69,81,86,44,11,30,80,82,61,35,72,78,51,68,77,72,70,74,93,91,72,45,15,9,4,3,1,0,0,14,91,90,49,25,71,51,44,74,86,70,17,51,100,96,81,15,8,6,4,3,1,4,69,52,63,90,86,77,48,77,83,81,78,71,84,87,80,78,64,28,17,9,4]}}],"labels":{"title":"Mac 離線語音試聽與比較","heading":"比較離線語音","intro":"聽聽 Supertonic、Kokoro、PocketTTS 和 Phonon 朗讀同一段英文的效果。","copy":"拷貝連結","copied":"已拷貝比較連結。","manual":"請選取並拷貝下方連結。","play":"播放","pause":"暫停","seek":"播放位置","stop":"停止","error":"無法播放錄音。請再試一次，或使用支援 M4A 的瀏覽器。","offline":"試聽錄音會在瀏覽器中播放。在 macOS 15.6 或以上版本中，透過 LoudScript 下載的語音可離線使用。","playAll":"全部播放","apple":"macOS 內建 Apple 系統語音。","credits":"語音來源與授權","voice":"聲音","female":"女聲","male":"男聲"}}</script>
 </body>
 </html>
