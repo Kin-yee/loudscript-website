@@ -54,7 +54,7 @@
           "name": "如何在 Mac 上朗读 PDF",
           "description": "将 PDF 页面导入 LoudScript，收听时跟随同步高亮标记。",
           "datePublished": "2026-08-20",
-          "dateModified": "2026-12-12",
+          "dateModified": "2026-12-14",
           "inLanguage": "zh-Hans",
           "author": { "@id": "https://loudscript.app/#creator" },
           "publisher": { "@id": "https://loudscript.app/#organization" },
@@ -179,16 +179,20 @@
                 <p class="seo-breadcrumb"><a href="/zh-hans/">LoudScript</a> / PDF 朗读指南</p>
                 <h1>如何在 Mac 上朗读 PDF</h1>
                 <p class="seo-lede">导入你需要的页面，用本地语音收听，并在原始 PDF 和提取的文本中跟随当前朗读的句子。</p>
-                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新于 2026 年 12 月 12 日</p>
+                <p class="seo-byline">作者：<a href="https://hoyelam.com/" rel="author">Ho Ye Lam</a> · 更新于 2026 年 12 月 14 日</p>
             </header>
             <section class="seo-section" aria-labelledby="pdf-steps">
                 <h2 id="pdf-steps">四个步骤朗读 PDF</h2>
                 <ol class="seo-steps"><li><strong>打开 PDF</strong>：在 LoudScript 主窗口中按 Command-O。</li><li><strong>选择页面范围。</strong>最多选择连续的 50 页，然后点按“导入”。</li><li><strong>选择语音并按下“播放”。</strong>Apple 语音和下载的语音模型会在你的 Mac 上合成语音。</li><li><strong>跟着高亮标记阅读。</strong>LoudScript 会在文档视图和提取文本视图中同时标记当前朗读的句子。</li></ol>
             </section>
             <section class="seo-section" aria-labelledby="pdf-support">
-                <h2 id="pdf-support">哪些 PDF 可以使用？</h2>
+                <h2 id="pdf-support">可以朗读超过 50 页的 PDF 吗？</h2>
+                <p>可以。50 页是每次导入的上限。以 90 页的 PDF 为例，先导入第 1 至 50 页，再重新打开文件，选择第 51 至 90 页。即使只选一页，整个文件也不能超过 75 MB。请先解锁受密码保护的 PDF。</p>
+            </section>
+            <section class="seo-section" aria-labelledby="pdf-scans">
+                <h2 id="pdf-scans">如何处理扫描页面？</h2>
                 <p>LoudScript 使用 Apple 的设备端 Vision 文字识别技术处理导入的每一页，包括扫描件。它会尝试跳过重复的页眉、页码和脚注。如果听起来有遗漏，请对照原文检查。</p>
-                <p>即使只导入一页，整个 PDF 也不能超过 75 MB。请先解锁受密码保护的 PDF。模糊的扫描件、手写内容和复杂的排版都会影响识别准确率。</p>
+                <p>模糊的扫描件、手写内容和复杂的排版都会影响识别准确率。</p>
             </section>
             <section class="seo-section" aria-labelledby="pdf-privacy">
                 <h2 id="pdf-privacy">PDF 隐私与处理方式</h2>
@@ -210,7 +214,8 @@
         <nav class="guide-outline" aria-label="本页内容">
             <b>本页内容</b>
             <a href="#pdf-steps">四个步骤朗读 PDF</a>
-            <a href="#pdf-support">哪些 PDF 可以使用？</a>
+            <a href="#pdf-support">可以朗读超过 50 页的 PDF 吗？</a>
+            <a href="#pdf-scans">如何处理扫描页面？</a>
             <a href="#pdf-privacy">PDF 隐私与处理方式</a>
             <a href="#pdf-fit">LoudScript 适合用作 PDF 阅读器的情况</a>
             <a href="#pdf-download">在 Mac 上试用 PDF 文本转语音</a>

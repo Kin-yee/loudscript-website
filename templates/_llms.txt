@@ -1,6 +1,6 @@
 # LoudScript
 
-> LoudScript is a free native macOS text-to-speech app by Kin-Yee. It reads selected text, screenshots, and imported PDF pages aloud while keeping playback controls available above other windows.
+> LoudScript for Mac is a native text-to-speech app by Kin-Yee. The Mac beta is currently free. It reads selected text, screenshots, and imported PDF pages aloud while keeping playback controls available above other windows.
 
 ## Official pages
 
@@ -36,21 +36,19 @@
 
 Each language version links to localized editions of five Mac text-to-speech guides.
 
-## Product facts
+## LoudScript for Mac
 
 - The current Mac release is LoudScript {{version}} (build {{build}}), released {{releasedDisplayUS}}.
-- LoudScript for Mac is free and requires macOS 15.6 or later.
-- The Mac app is in beta. Its menu bar icon can start, pause or stop reading.
-- Selected text can be read from the macOS Services menu or with Option-Command-R after the required permission is enabled.
-- Screenshot OCR uses a temporary screen capture and built-in macOS text recognition.
-- PDF imports support page-range selection and synchronized highlighting in the original document and extracted text.
-- Apple voices and downloaded speech models synthesize speech locally.
-- LoudScript has five speech engines: Apple voices built into macOS, and the downloadable Supertonic, Kokoro, PocketTTS, and Phonon models.
-- Phonon is a compact English model in beta, about 175 MB, with 25 US and UK English voices. It reads numbers, prices, links, and abbreviations naturally.
-- Apple voices, Supertonic, and PocketTTS support Intel and Apple silicon Macs. Kokoro and Phonon require Apple silicon.
-- LoudScript exports speech as WAV audio files with Apple voices or a downloaded Supertonic model. It suggests a filename from the document, source title, or first sentence, and shows the saved file in Finder.
-- Optional AI formatting is separate from local speech and can send the text being formatted to a third-party provider when enabled.
-- Raw speech text, OCR output, and source-app identity are not sent to product analytics.
+- [Installation and requirements](https://loudscript.app/download/#requirements). The signed, notarized Mac DMG runs on Intel and Apple silicon Macs with macOS 15.6 or later. No account or subscription is required during the free beta. Pricing may change.
+- [Mac and mobile editions](https://loudscript.app/loudscript-mac-vs-ios/#comparison). The iPhone and iPad App Store edition has separate requirements and Pro purchases.
+- [Reading a selection](https://loudscript.app/help/#selected-text). In compatible apps, Services → Read with LoudScript works without Accessibility access. The default Option-Command-R shortcut needs Accessibility access to read selected text.
+- [Menu bar controls](https://loudscript.app/macos-text-to-speech/#menu-bar). Choose Read Selection, pause or stop from the menu bar. A floating player can stay above other windows.
+- [Screenshot OCR](https://loudscript.app/help/#screen-text). With no text selected, press Option-Command-R and drag over the text. Screen capture requires Screen Recording permission. Text recognition runs on the Mac.
+- [PDF imports](https://loudscript.app/read-pdf-aloud-mac/#pdf-support). The entire unlocked PDF must be 75 MB or smaller. Import up to 50 consecutive pages at a time. On-device OCR works with scans. LoudScript highlights the current sentence in the original PDF and extracted text.
+- [Offline voices](https://loudscript.app/offline-text-to-speech-mac/#comparison). Installed Apple voices and downloaded models synthesize speech on the Mac. Apple voices, Supertonic and PocketTTS work on Intel and Apple silicon. Kokoro and Phonon require Apple silicon.
+- [Voice languages](https://loudscript.app/offline-text-to-speech-mac/#choose-engine). LoudScript’s Kokoro model supports English and Mandarin. Phonon is a beta model with 25 US and UK English voices.
+- [WAV export](https://loudscript.app/text-to-audio-file-mac/#audio-voices). Only Apple System and installed Supertonic voices can export WAV files. Kokoro, PocketTTS and Phonon are for playback. LoudScript does not export MP3 or M4A.
+- [Privacy](https://loudscript.app/privacy.html). AI formatting is off by default. When enabled, it sends the text being formatted through LoudScript’s server to an AI model provider. Product analytics exclude raw speech text, OCR output and source-app identity.
 
 ## Entity facts
 
