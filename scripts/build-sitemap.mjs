@@ -42,7 +42,7 @@ function publicReleaseLastModified(html) {
 
 const routes = [
   { route: "", lastModified: siteLastModified },
-  { route: "guides", lastModified: siteLastModified },
+  { route: "guides", lastModified: "2026-12-14" },
   ...Object.entries(guideLastModified).map(([route, lastModified]) => ({ route, lastModified }))
 ];
 const staticPages = [
@@ -53,6 +53,9 @@ const staticPages = [
   { route: "loudscript-mac-vs-ios/", lastModified: "2026-12-12" },
   { route: "macos-text-to-speech/", lastModified: "2026-12-12" },
   { route: "kokoro-tts-mac/", lastModified: "2026-12-12" },
+  { route: "supertonic-tts-mac/", lastModified: "2026-12-14" },
+  { route: "proofread-manuscript-mac/", lastModified: "2026-12-14" },
+  { route: "listen-to-research-papers-mac/", lastModified: "2026-12-14" },
   { route: "text-to-audio-file-mac/", lastModified: "2026-12-12" },
   { route: "privacy.html", lastModified: "2026-05-21" },
   { route: "tos.html", lastModified: "2026-05-21" },

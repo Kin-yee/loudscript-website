@@ -107,7 +107,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -120,7 +120,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/zh-hant/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -133,7 +133,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/zh-hans/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/de/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/es/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -172,7 +172,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/fr/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/ja/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://loudscript.app/nl/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://loudscript.app/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://loudscript.app/zh-hant/guides/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://loudscript.app/zh-hans/guides/" />
@@ -756,6 +756,18 @@
   <url>
     <loc>https://loudscript.app/kokoro-tts-mac/</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://loudscript.app/supertonic-tts-mac/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://loudscript.app/proofread-manuscript-mac/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://loudscript.app/listen-to-research-papers-mac/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://loudscript.app/text-to-audio-file-mac/</loc>

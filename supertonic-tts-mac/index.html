@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://plausible.io" crossorigin>
+    <script defer data-domain="loudscript.app" src="https://plausible.io/js/script.outbound-links.js"></script>
+    <script defer src="/js/mac-download.js?v=925444005a"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Install Supertonic 3 in LoudScript on Intel or Apple silicon. Hear English and Spanish samples, choose from ten voice styles, test offline and save a WAV file.">
+    <meta name="author" content="Kin-Yee">
+    <meta name="robots" content="index, follow">
+    <meta property="og:site_name" content="LoudScript">
+    <meta property="og:title" content="Run Supertonic 3 TTS on Mac Without Python | LoudScript">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://loudscript.app/supertonic-tts-mac/">
+    <meta property="og:image" content="https://loudscript.app/images/mac/help/settings-models-installed.webp">
+    <meta property="og:description" content="Install Supertonic 3 in LoudScript on Intel or Apple silicon. Hear English and Spanish samples, choose from ten voice styles, test offline and save a WAV file.">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Run Supertonic 3 TTS on Mac Without Python">
+    <meta name="twitter:description" content="Install Supertonic 3 in LoudScript on Intel or Apple silicon. Hear English and Spanish samples, choose from ten voice styles, test offline and save a WAV file.">
+    <meta name="twitter:image" content="https://loudscript.app/images/mac/help/settings-models-installed.webp">
+    <link rel="canonical" href="https://loudscript.app/supertonic-tts-mac/">
+    <link rel="stylesheet" href="/css/styles.css?v=71411a0d77">
+    <link rel="icon" href="/favicon.ico?v=db6a31af34">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=fdc1752391">
+    <meta name="color-scheme" content="dark light">
+    <title>Run Supertonic 3 TTS on Mac Without Python | LoudScript</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://loudscript.app/supertonic-tts-mac/#article",
+          "url": "https://loudscript.app/supertonic-tts-mac/",
+          "headline": "Run Supertonic 3 TTS on a Mac without Python",
+          "description": "Install Supertonic 3 in LoudScript on Intel or Apple silicon. Hear English and Spanish samples, choose from ten voice styles, test offline and save a WAV file.",
+          "image": "https://loudscript.app/images/mac/help/settings-models-installed.webp",
+          "datePublished": "2026-12-14",
+          "dateModified": "2026-12-14",
+          "inLanguage": "en",
+          "about": { "@type": "SoftwareApplication", "@id": "https://loudscript.app/#mac-app", "name": "LoudScript for Mac", "operatingSystem": "macOS 15.6 or later", "applicationCategory": "UtilitiesApplication", "url": "https://loudscript.app/" },
+          "author": { "@id": "https://loudscript.app/#organization" },
+          "publisher": { "@id": "https://loudscript.app/#organization" },
+          "mainEntityOfPage": "https://loudscript.app/supertonic-tts-mac/"
+        },
+        { "@type": "Organization", "@id": "https://loudscript.app/#organization", "name": "Kin-Yee", "url": "https://loudscript.app/" },
+        { "@type": "BreadcrumbList", "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "LoudScript", "item": "https://loudscript.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://loudscript.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Supertonic", "item": "https://loudscript.app/supertonic-tts-mac/" }
+        ] }
+      ]
+    }
+    </script>
+<!-- LIBRARY_START -->
+    <script>
+        try {
+            const saved = localStorage.getItem("loudscript.appearance");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.appearance = saved;
+        } catch { /* Follow the system. */ }
+    </script>
+    <link rel="stylesheet" href="/css/guides.css?v=44dce9fc6e">
+    <script defer src="/js/guides.js?v=cd9c7d2c2b"></script>
+    <!-- LIBRARY_END --></head>
+<body class="mac-page">
+    <main class="mac-shell">
+        <header class="mac-nav">
+            <a href="/" class="mac-brand" aria-label="Go to LoudScript home page"><img src="/images/loudscript-icon-88.webp?v=4559e0fbdc" class="mac-brand-logo" alt="LoudScript app icon" width="44" height="44"><span>LoudScript</span></a>
+            <nav class="mac-nav-links" aria-label="Page navigation"><a href="/">Overview</a><a href="/guides/">Guides</a><a href="/support.html">Support</a><a href="https://loudscript.app/LoudScript.dmg" download class="mac-nav-cta">Download DMG</a></nav>
+        </header>
+        <!-- LIBRARY_START -->
+        <aside class="guide-side">
+            <div class="guide-tools">
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Guides</button>
+                <label class="guide-search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5"/></svg><input type="search" aria-label="Search guides" placeholder="Search guides" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+            </div>
+            <nav id="guide-topics" aria-label="Mac text-to-speech guides">
+                    <div class="guide-group">
+                        <b>Get started</b>
+                        <a href="/guides/" hreflang="en" data-guide="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Introduction</a>
+                        <a href="/help/" hreflang="en" data-guide="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 4h5v6H6zM13 14h5v6h-5z"/></svg>Settings & shortcuts</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Reading</b>
+                        <a href="/read-selected-text-aloud-mac/" hreflang="en" data-guide="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3m-7-3v14m-4 0h8"/></svg>Selected text</a>
+                        <a href="/read-pdf-aloud-mac/" hreflang="en" data-guide="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDFs</a>
+                        <a href="/screenshot-ocr-text-to-speech-mac/" hreflang="en" data-guide="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4M7 10h10M7 14h7"/></svg>Screenshots & OCR</a>
+                        <a href="/proofread-manuscript-mac/" hreflang="en" data-guide="proofread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4L9 19l-5 1ZM14 6l4 4m-5 10h8"/></svg>Proofreading</a>
+                        <a href="/listen-to-research-papers-mac/" hreflang="en" data-guide="papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12M11 7h6m-6 3h6m-6 3h3"/></svg>Research papers</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Voices & audio</b>
+                        <a href="/offline-text-to-speech-mac/" hreflang="en" data-guide="models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Offline voices</a>
+                        <a href="/kokoro-tts-mac/" hreflang="en" data-guide="kokoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>Kokoro</a>
+                        <a href="/supertonic-tts-mac/" hreflang="en" data-guide="supertonic" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Supertonic</a>
+                        <a href="/text-to-audio-file-mac/" hreflang="en" data-guide="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export audio</a>
+                    </div>
+                    <div class="guide-group">
+                        <b>Comparisons</b>
+                        <a href="/best-text-to-speech-app-for-mac/" hreflang="en" data-guide="chooser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Mac reading apps</a>
+                        <a href="/macos-text-to-speech/" hreflang="en" data-guide="native"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg>Built-in Mac speech</a>
+                        <a href="/speechify-alternative-mac/" hreflang="en" data-guide="speechify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17 8q4 4 0 8m3-11q6 7 0 14"/></svg>Speechify</a>
+                        <a href="/elevenreader-mac/" hreflang="en" data-guide="elevenreader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6a8 8 0 0 1 16 0v6M4 13h4v7H5l-1-2m16-5h-4v7h3l1-2"/></svg>ElevenReader</a>
+                        <a href="/loudscript-mac-vs-ios/" hreflang="en" data-guide="platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 17H2V5h17v3M5 20h6m4-10h7v11h-7z"/></svg>Mac vs. iPhone & iPad</a>
+                    </div>
+            </nav>
+            <div class="guide-results" hidden></div>
+            <p class="guide-empty" role="status" hidden>No guides found. Try a different term.</p>
+        </aside>
+        <!-- LIBRARY_END --><article class="seo-page">
+            <header class="seo-hero">
+                <p class="seo-breadcrumb"><a href="/">LoudScript</a> / <a href="/guides/">Guides</a> / Supertonic</p>
+                <h1>Run Supertonic 3 TTS on a Mac without Python</h1>
+                <p class="seo-lede">On a Mac running macOS 15.6 or later, open LoudScript’s Models settings and download Supertonic. The same download works on Intel and Apple silicon and includes all ten voice styles. You can skip Python, pip and Terminal.</p>
+                <p class="seo-byline">By Kin-Yee, publisher of LoudScript · December 14, 2026</p>
+            </header>
+            <section class="seo-section" aria-labelledby="install">
+                <h2 id="install">Install Supertonic and play a sentence</h2>
+                <ol class="seo-steps">
+                    <li><a href="https://loudscript.app/LoudScript.dmg" download>Download the LoudScript DMG</a>. Open it, drag LoudScript to Applications and launch the app.</li>
+                    <li>Open <strong>Settings › Models</strong>. Click <strong>Download</strong> beside Supertonic. The app estimates about 420 MB for the model and voices.</li>
+                    <li>Look for <strong>Active</strong> next to Supertonic. If you see <strong>Use</strong>, stop any playback and click it. Expand <strong>Model Details</strong> and choose <strong>M1</strong> from the Voice menu.</li>
+                    <li>Paste a sentence into the main window and press <strong>Play</strong>. Try “The last train to Brighton leaves at nine.” Switch to F1 and replay the same line to hear the difference.</li>
+                </ol>
+                <figure class="seo-figure seo-figure-narrow">
+                    <a href="/images/mac/help/settings-models-installed.webp"><img src="/images/mac/help/settings-models-installed.webp" width="584" height="515" loading="lazy" alt="The Models tab shows Supertonic marked Active with Model Details expanded and M1 selected in the Voice menu."></a>
+                    <figcaption>Choose a style in the Voice menu. The separate ⋯ menu removes the model.</figcaption>
+                </figure>
+            </section>
+            <section class="seo-section" aria-labelledby="samples">
+                <h2 id="samples">Hear Supertonic in English and Spanish</h2>
+                <p>These recordings play in your browser. To try the same text on your Mac, paste one example at a time into LoudScript.</p>
+                <h3>English</h3>
+                <p>Welcome! Select text in any app, press the shortcut, and hear it read aloud.</p>
+                <audio controls preload="none" style="max-width: 100%" aria-label="Supertonic 3 English sample" src="/audio/supertonic.v3.en.m4a"></audio>
+                <h3>Spanish</h3>
+                <p lang="es">¡Te damos la bienvenida! Selecciona texto en cualquier aplicación, pulsa el atajo y lo escucharás en voz alta.</p>
+                <audio controls preload="none" style="max-width: 100%" aria-label="Supertonic 3 Spanish sample" src="/audio/supertonic.v3.es.m4a"></audio>
+            </section>
+            <section class="seo-section" aria-labelledby="languages">
+                <h2 id="languages">Which languages and voices are included?</h2>
+                <p>LoudScript downloads the <a href="https://huggingface.co/Supertone/supertonic-3">Supertonic 3 model from Supertone</a> with styles M1 through M5 and F1 through F5. The Voice menu selects the sound of the speaker. LoudScript detects the language from your text.</p>
+                <p>The same model covers 31 languages. You can switch from English to Spanish without downloading a second pack.</p>
+                <details>
+                    <summary>Show all 31 languages</summary>
+                    <p>Arabic, Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Turkish, Ukrainian and Vietnamese.</p>
+                </details>
+                <p>If a short phrase plays in another voice, try a full sentence in one supported language. LoudScript can fall back to Apple System for unsupported text. For Mandarin, try an installed Apple voice or <a href="/kokoro-tts-mac/#kokoro-languages">Kokoro on Apple silicon</a>.</p>
+            </section>
+            <section class="seo-section" aria-labelledby="offline">
+                <h2 id="offline">Test offline playback</h2>
+                <p>Turn off <strong>Settings › Playback › Use AI Formatting Before Speaking</strong>. This optional feature sends text through LoudScript’s server to an AI provider. After installation, Supertonic generates speech on your Mac. See <a href="/privacy.html">how LoudScript handles your text</a>.</p>
+                <p>Disconnect from the network and play a new sentence in your target language. If you still see Download, reconnect and <a href="/help/#download-model">finish installing the model</a>. For a test outside the app, select text in a compatible editor and choose <strong>Services › Read with LoudScript</strong>.</p>
+            </section>
+            <section class="seo-section" aria-labelledby="wav">
+                <h2 id="wav">Save a Supertonic voice as a WAV file</h2>
+                <p>Open your text in LoudScript’s main window. Check that the player shows Supertonic, click <strong>Export Audio</strong> beside the speed control, choose a filename and click <strong>Export</strong>. LoudScript selects the finished WAV in Finder.</p>
+                <p>If the button is missing, check the speech model. Only Apple System and an installed Supertonic model support export in LoudScript. If the text exceeds the 100,000-character limit, split it into smaller parts. For other formats, see <a href="/text-to-audio-file-mac/#audio-file">how to convert a WAV to M4A</a>.</p>
+            </section>
+            <section class="seo-section seo-callout" aria-labelledby="download">
+                <h2 id="download">Run Supertonic on your Mac</h2>
+                <p>The LoudScript beta is currently free. It runs on Intel and Apple silicon Macs with macOS 15.6 or later.</p>
+                <a href="https://loudscript.app/LoudScript.dmg" download class="mac-btn mac-btn-primary">Download LoudScript for Mac</a>
+            </section>
+        </article><!-- LIBRARY_START -->
+        <nav class="guide-outline" aria-label="On this page">
+            <b>On this page</b>
+            <a href="#install">Install Supertonic and play a sentence</a>
+            <a href="#samples">Hear Supertonic in English and Spanish</a>
+            <a href="#languages">Which languages and voices are included?</a>
+            <a href="#offline">Test offline playback</a>
+            <a href="#wav">Save a Supertonic voice as a WAV file</a>
+            <a href="#download">Run Supertonic on your Mac</a>
+        </nav><!-- LIBRARY_END -->
+    </main>
+    <footer class="mac-footer"><nav class="mac-footer-links" aria-label="Footer navigation"><a href="/">LoudScript</a><a href="https://loudscript.app/LoudScript.dmg" download>Download</a><a href="/loudscript-mac-vs-ios/">Mac vs iOS</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav><p class="mac-footer-credit">Made by <a href="https://hoyelam.com/" rel="author">Hoye Lam</a> · ©2026 Kin-Yee</p></footer>
+</body>
+</html>
