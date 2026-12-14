@@ -48,6 +48,7 @@ function analyze(src) {
   return { duration, secondStart, peaks: peaks.map(value => Math.round(100 * Math.sqrt(value / max))) };
 }
 
+const scriptJson = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 const peaksFile = "data/voice-waveforms.json";
 if (process.argv.includes("--waveforms")) {
   const lines = samples.flatMap(s => [s.female, s.male]).map(src => `  "${src}": ${JSON.stringify(analyze(src))}`);
@@ -66,9 +67,29 @@ for (const locale of locales) {
   const { id, prefix } = locale;
   const t = copy[id];
   const m = await json(`locales/${id}.json`);
+  const canonical = localizedUrl(locale, "voices");
   const values = {
     ...t, lang: id, textDirection: locale.textDirection, ogLocale: locale.ogLocale,
-    canonical: localizedUrl(locale, "voices"),
+    canonical,
+    ogAlternates: locale.ogAlternateLocales.map(code => `<meta property="og:locale:alternate" content="${code}">`).join("\n    "),
+    schema: scriptJson({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      url: canonical,
+      name: t.title,
+      description: t.description,
+      inLanguage: id,
+      isPartOf: { "@type": "WebSite", name: "LoudScript", url: locale.canonical },
+      hasPart: samples.flatMap(sample => ["female", "male"].map(choice => ({
+        "@type": "AudioObject",
+        name: `${sample.label} ${sample.version} · ${t[choice]}`,
+        contentUrl: new URL(sample[choice].src, canonical).href,
+        encodingFormat: "audio/mp4",
+        duration: `PT${sample[choice].duration}S`,
+        inLanguage: "en",
+        transcript: passage
+      })))
+    }),
     alternates: hreflangAlternates("voices").map(([lang, url]) => `<link rel="alternate" hreflang="${lang}" href="${url}">`).join("\n    "),
     languages: languageNavigation("voices", id, locale.languageAria),
     homeUrl: locale.href, homeLabel: m["nav.homeAria"], navigation: m["nav.pageAria"],
@@ -89,7 +110,7 @@ for (const locale of locales) {
                     <span class="time" aria-hidden="true"></span>
                 </div>`;
     }).join("\n                "),
-    recordings: JSON.stringify({ samples, labels: t }).replaceAll("<", "\\u003c")
+    recordings: scriptJson({ samples, labels: t })
   };
   const page = template.replace('content="noindex, follow" data-build-only="robots"', 'content="index, follow"')
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {

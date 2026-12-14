@@ -1,6 +1,7 @@
 {
   "en": {
-    "title": "Offline Text-to-Speech Voices for Mac",
+    "title": "Compare Offline Text-to-Speech Voices for Mac",
+    "description": "Listen to eight English voice samples before downloading a model for your Mac. Compare male and female voices from Supertonic, Kokoro, PocketTTS and Phonon.",
     "heading": "Compare offline voices",
     "intro": "Hear Supertonic, Kokoro, PocketTTS and Phonon read the same English passage.",
     "copy": "Copy link",
@@ -21,6 +22,7 @@
   },
   "de": {
     "title": "Offline-Stimmen für den Mac im Hörvergleich",
+    "description": "Hör dir acht englische Stimmen für den Mac an. Vergleiche männliche und weibliche Stimmen von Supertonic, Kokoro, PocketTTS und Phonon vor dem Download.",
     "heading": "Offline-Stimmen vergleichen",
     "intro": "Hör dir an, wie Supertonic, Kokoro, PocketTTS und Phonon denselben englischen Text vorlesen.",
     "copy": "Link kopieren",
@@ -40,7 +42,8 @@
     "male": "Männlich"
   },
   "es": {
-    "title": "Voces sin conexión para Mac",
+    "title": "Compara voces sin conexión para Mac",
+    "description": "Escucha ocho muestras en inglés antes de descargar un modelo para Mac. Compara voces femeninas y masculinas de Supertonic, Kokoro, PocketTTS y Phonon.",
     "heading": "Compara voces sin conexión",
     "intro": "Escucha cómo leen Supertonic, Kokoro, PocketTTS y Phonon el mismo texto en inglés.",
     "copy": "Copiar enlace",
@@ -60,7 +63,8 @@
     "male": "Masculina"
   },
   "fr": {
-    "title": "Voix hors ligne sur Mac",
+    "title": "Comparer les voix hors ligne sur Mac",
+    "description": "Écoutez huit extraits en anglais avant de choisir un modèle pour Mac. Comparez les voix féminines et masculines de Supertonic, Kokoro, PocketTTS et Phonon.",
     "heading": "Comparer les voix hors ligne",
     "intro": "Écoutez Supertonic, Kokoro, PocketTTS et Phonon lire le même texte en anglais.",
     "copy": "Copier le lien",
@@ -80,7 +84,8 @@
     "male": "Masculine"
   },
   "nl": {
-    "title": "Offline stemmen voor de Mac beluisteren",
+    "title": "Offline voorleesstemmen voor de Mac vergelijken",
+    "description": "Beluister acht Engelse stemmen voor de Mac. Vergelijk de mannen- en vrouwenstemmen van Supertonic, Kokoro, PocketTTS en Phonon voordat je een model downloadt.",
     "heading": "Vergelijk offline stemmen",
     "intro": "Hoor hoe Supertonic, Kokoro, PocketTTS en Phonon dezelfde Engelse tekst voorlezen.",
     "copy": "Kopieer link",
@@ -100,7 +105,8 @@
     "male": "Mannelijk"
   },
   "ja": {
-    "title": "Macのオフライン音声を試聴・比較",
+    "title": "Macのオフライン読み上げ音声を試聴・比較",
+    "description": "Macに音声モデルをダウンロードする前に、Supertonic、Kokoro、PocketTTS、Phononの男性・女性の声を試聴できます。同じ英文を読み上げる8種類の音声を聴き比べてください。",
     "heading": "オフライン音声を聴き比べる",
     "intro": "Supertonic、Kokoro、PocketTTS、Phononで同じ英文の読み上げを聴き比べられます。",
     "copy": "リンクをコピー",
@@ -120,7 +126,8 @@
     "male": "男性"
   },
   "zh-Hans": {
-    "title": "Mac 离线语音试听与对比",
+    "title": "Mac 离线朗读语音试听与对比",
+    "description": "在 Mac 上下载语音模型前，先试听 Supertonic、Kokoro、PocketTTS 和 Phonon 的男声和女声。用同一段英文对比 8 种朗读效果。",
     "heading": "对比离线语音",
     "intro": "听听 Supertonic、Kokoro、PocketTTS 和 Phonon 朗读同一段英文的效果。",
     "copy": "复制链接",
@@ -140,7 +147,8 @@
     "male": "男声"
   },
   "zh-Hant": {
-    "title": "Mac 離線語音試聽與比較",
+    "title": "Mac 離線朗讀語音試聽與比較",
+    "description": "在 Mac 上下載語音模型前，先試聽 Supertonic、Kokoro、PocketTTS 和 Phonon 的男聲和女聲。用同一段英文比較 8 種朗讀效果。",
     "heading": "比較離線語音",
     "intro": "聽聽 Supertonic、Kokoro、PocketTTS 和 Phonon 朗讀同一段英文的效果。",
     "copy": "拷貝連結",

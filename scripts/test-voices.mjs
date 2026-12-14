@@ -33,6 +33,37 @@ test("voice comparisons are discoverable in every locale with reciprocal alterna
   }
 });
 
+test("localized search and sharing metadata describe all eight English recordings", async () => {
+  const transcript = JSON.parse(await read("data/voice-samples.json")).en[0].text;
+  for (const locale of locales) {
+    const { id, prefix } = locale;
+    const html = await read(prefix + "voices/index.html");
+    const canonical = localizedUrl(locale, "voices");
+    const { title, description } = copy[id];
+    assert.ok(html.includes(`<title>${title} | LoudScript</title>`), id);
+    for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+      assert.ok(html.includes(`<meta ${tag} content="${description}">`), id);
+    }
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.equal(schema.url, canonical);
+    assert.equal(schema.inLanguage, id);
+    assert.equal(schema.description, description);
+    assert.equal(schema.hasPart.length, 8);
+    for (const sample of samples) {
+      assert.ok(description.includes(sample.label), id);
+      for (const choice of ["female", "male"]) {
+        const clip = sample[choice];
+        const audio = schema.hasPart.find(item => item.contentUrl === new URL(clip.src, canonical).href);
+        assert.equal(audio["@type"], "AudioObject");
+        assert.ok(audio.name.includes(sample.label) && audio.name.includes(copy[id][choice]));
+        assert.equal(audio.duration, `PT${clip.duration}S`);
+        assert.equal(audio.inLanguage, "en");
+        assert.equal(audio.transcript, transcript);
+      }
+    }
+  }
+});
+
 test("all four models read the same two sentences with native audio fallback and a single voice selector", async () => {
   const sources = JSON.parse(await read("data/voice-samples.json"));
   const text = page.match(/<p id="passage"[^>]*>(.*?)<\/p>/)[1];
