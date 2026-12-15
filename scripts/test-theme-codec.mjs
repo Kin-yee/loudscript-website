@@ -191,6 +191,11 @@ test("suggested file name sanitizes path separators and contrast checks pass for
   }
 });
 
+test("Mac help links to the theme gallery without a shared-theme payload", async () => {
+  const help = await readFile(path.join(siteRoot, "help", "index.html"), "utf8");
+  assert.match(help, /<a\b[^>]*\bhref="\/theme\/"[^>]*>[^<]*theme[^<]*<\/a>/i);
+});
+
 test("theme/index.html preserves zero-backend privacy and links versioned assets", async () => {
   const html = await readFile(path.join(siteRoot, "theme", "index.html"), "utf8");
   const previewJs = await readFile(path.join(siteRoot, "js", "theme-preview.js"), "utf8");
