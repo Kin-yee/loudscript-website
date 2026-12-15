@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 import { locales, hreflangAlternates, localizedUrl } from "./locales.mjs";
 
@@ -59,6 +59,22 @@ test("each guide hub has its own title", async () => {
   const titles = await Promise.all(locales.map(async ({ prefix }) =>
     (await read(prefix + "guides/index.html")).match(/<title>([^<]+)<\/title>/)[1]));
   assert.equal(new Set(titles).size, titles.length, titles.join(" / "));
+});
+
+test("guide sidebars ship in the state guides.js keeps on load, so the article never shifts", async () => {
+  const files = (await readdir(root, { recursive: true })).filter(file => file.endsWith("index.html"));
+  let sidebars = 0;
+  for (const file of files) {
+    const sidebar = (await read(file)).match(/<aside class="guide-side">[\s\S]*?<\/aside>/)?.[0];
+    if (!sidebar) continue;
+    sidebars++;
+    const tag = name => sidebar.match(new RegExp(`<\\w+ (?:id|class)="${name}"[^>]*>`))[0];
+    assert.match(tag("guide-toggle"), /aria-expanded="false"/, file);
+    for (const name of ["guide-toggle", "guide-search", "guide-topics"]) {
+      assert.doesNotMatch(tag(name), /\shidden[\s>]/, `${file} ${name}`);
+    }
+  }
+  assert.ok(sidebars > 0);
 });
 
 test("English workflow guides are linked from every hub and stay independent of versioned releases", async () => {
