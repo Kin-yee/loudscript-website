@@ -112,7 +112,7 @@ body.mac-page { overflow: visible; letter-spacing: -.014em; -webkit-font-smoothi
 .guide-search input::placeholder { color: var(--muted); opacity: .9; }
 .guide-search kbd { font: 500 11px var(--font-body); white-space: nowrap; }
 .guide-search:focus-within kbd, .guide-search:has(input:not(:placeholder-shown)) kbd { display: none; }
-.guide-toggle { cursor: pointer; color: var(--text); }
+.guide-toggle { display: none; cursor: pointer; color: var(--text); }
 .guide-group { margin-top: 25px; }
 .guide-group b { display: block; padding: 0 10px 7px; font-size: 13px; font-weight: 680; }
 .guide-group a, .guide-results a, .library-list a {
@@ -260,10 +260,17 @@ body.mac-page { overflow: visible; letter-spacing: -.014em; -webkit-font-smoothi
     .guide-side { position: static; max-height: none; padding: 18px 0 0; }
     .guide-search input { font-size: 16px; }
     .guide-results, #guide-topics { max-height: 55svh; overflow-y: auto; }
+    .guide-toggle { display: flex; }
+    /* CSS, not guides.js, collapses the list so the article below it stays put when the script loads. */
+    .guide-side:has(.guide-toggle[aria-expanded="false"]) #guide-topics { display: none; }
     .guide-group { margin-top: 18px; }
     .guide-group a { min-height: 42px; }
     .seo-page { padding-top: 32px; }
     .library-start { min-height: auto; padding: 30px 5%; }
+}
+@media (scripting: none) {
+    .guide-tools { display: none; }
+    .guide-side:has(.guide-toggle[aria-expanded="false"]) #guide-topics { display: block; }
 }
 @media (max-width: 600px) {
     .mac-nav-links .mac-nav-cta { font-size: 12px; padding: 9px 12px; margin: 0; }

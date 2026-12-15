@@ -5,7 +5,6 @@
     const input = sidebar.querySelector("input");
     const results = sidebar.querySelector(".guide-results");
     const empty = sidebar.querySelector(".guide-empty");
-    const narrow = matchMedia("(max-width: 800px)");
     const links = new Map([...topics.querySelectorAll("a")].map(link => [link.dataset.guide, link]));
     const titles = [...links].map(([key, link]) => ({ key, title: link.textContent.trim() }));
     let entries = titles;
@@ -14,9 +13,8 @@
     const normalize = value => value.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
     function render() {
         const query = normalize(input.value.trim());
-        toggle.hidden = !narrow.matches;
         toggle.setAttribute("aria-expanded", String(!query && expanded));
-        topics.hidden = !!query || (narrow.matches && !expanded);
+        topics.hidden = !!query;
         results.hidden = !query;
         empty.hidden = true;
         results.replaceChildren();
@@ -102,9 +100,7 @@
             location.hash = link.hash;
         }
     });
-    narrow.addEventListener("change", render);
     if (!navigator.platform.includes("Mac")) sidebar.querySelector("kbd").textContent = "Ctrl K";
-    input.parentElement.hidden = false;
     render();
 })();
 
