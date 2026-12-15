@@ -1,6 +1,7 @@
 {
   "en": {
     "title": "LoudScript guides",
+    "metaTitle": "Text-to-Speech Guides for Mac | LoudScript",
     "intro": "Learn how to read text, listen to PDFs and choose an offline voice on your Mac.",
     "search": "Search guides",
     "empty": "No guides found. Try a different term.",
@@ -26,6 +27,7 @@
   },
   "de": {
     "title": "LoudScript-Anleitungen",
+    "metaTitle": "Text auf dem Mac vorlesen: Anleitungen | LoudScript",
     "intro": "Lass dir Texte und PDFs auf deinem Mac vorlesen und wähle eine Offline-Stimme aus.",
     "search": "Anleitungen suchen",
     "empty": "Keine Treffer. Versuche einen anderen Suchbegriff.",
@@ -51,6 +53,7 @@
   },
   "es": {
     "title": "Guías de LoudScript",
+    "metaTitle": "Guías de texto a voz para Mac | LoudScript",
     "intro": "Aprende a escuchar textos y archivos PDF en el Mac y a elegir una voz que funcione sin conexión.",
     "search": "Buscar guías",
     "empty": "No hay resultados. Prueba con otra búsqueda.",
@@ -76,6 +79,7 @@
   },
   "fr": {
     "title": "Guides LoudScript",
+    "metaTitle": "Guides de synthèse vocale pour Mac | LoudScript",
     "intro": "Faites lire vos textes et vos PDF sur Mac et choisissez une voix utilisable hors ligne.",
     "search": "Rechercher un guide",
     "empty": "Aucun résultat. Essayez un autre mot.",
@@ -101,6 +105,7 @@
   },
   "nl": {
     "title": "LoudScript-handleidingen",
+    "metaTitle": "Tekst-naar-spraak voor Mac: handleidingen | LoudScript",
     "intro": "Ontdek hoe je tekst en pdf’s laat voorlezen en een offline stem kiest op je Mac.",
     "search": "Zoek in handleidingen",
     "empty": "Geen resultaten. Probeer een andere zoekterm.",
@@ -126,6 +131,7 @@
   },
   "ja": {
     "title": "LoudScript ガイド",
+    "metaTitle": "Mac向けテキスト読み上げガイド｜LoudScript",
     "intro": "MacでテキストやPDFを読み上げたり、オフライン音声を選んだりする方法を紹介します。",
     "search": "ガイドを検索",
     "empty": "該当するガイドがありません。別の言葉で検索してください。",
@@ -151,6 +157,7 @@
   },
   "zh-Hant": {
     "title": "LoudScript 使用指南",
+    "metaTitle": "Mac 文字轉語音使用指南｜LoudScript",
     "intro": "瞭解如何在 Mac 上朗讀文字和 PDF，並挑選可離線使用的語音。",
     "search": "搜尋指南",
     "empty": "找不到指南，請試試其他關鍵字。",
@@ -176,6 +183,7 @@
   },
   "zh-Hans": {
     "title": "LoudScript 使用指南",
+    "metaTitle": "Mac 文本转语音使用指南｜LoudScript",
     "intro": "了解如何在 Mac 上朗读文本和 PDF，并选择可离线使用的语音。",
     "search": "搜索指南",
     "empty": "找不到指南，请试试其他关键词。",

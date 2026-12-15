@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { locales, hreflangAlternates, localizedUrl } from "./locales.mjs";
+import { locales, hreflangAlternates, localizedUrl, siteUrl } from "./locales.mjs";
 import { guideLastModified } from "./site-metadata.mjs";
 import { languageNavigation, localizedGuideText } from "./build-localized-guides.mjs";
 import { withoutGuideLayout } from "./guide-layout.mjs";
@@ -10,6 +10,7 @@ const write = (file, content) => writeFile(new URL(file, root), content);
 const template = await read("templates/guides.html");
 const voiceCopy = JSON.parse(await read("data/voices.json"));
 const translations = JSON.parse(await read("data/guide-library.json"));
+const previewAlt = "LoudScript showing extracted text on the left, the original PDF on the right and playback controls below.";
 
 const groups = {
   start: ["home", "help"],
@@ -82,14 +83,34 @@ for (const locale of locales) {
   const target = key => `href="${href(key)}" hreflang="${localized(key) ? id : "en"}"`;
   const badge = key => localized(key) || id === "en" ? "" : ` <small aria-label="${m["fallback.englishPage"]}">EN</small>`;
   const directory = `${prefix}guides/`;
+  const canonical = localizedUrl(locale, "guides");
   await mkdir(new URL(directory, root), { recursive: true });
 
   const linkList = keys => keys.map(key => `
                 <a ${target(key)}>${icon(key)}${m[`guides.${key}.title`] ?? labels[key]}${badge(key)}<span aria-hidden="true">→</span></a>`).join("");
   const values = {
     ...labels,
-    lang: id, textDirection: locale.textDirection, canonical: localizedUrl(locale, "guides"),
+    lang: id, textDirection: locale.textDirection, canonical,
     alternates: hreflangAlternates("guides").map(([lang, url]) => `<link rel="alternate" hreflang="${lang}" href="${url}">`).join("\n    "),
+    ogLocale: locale.ogLocale,
+    ogAlternates: locale.ogAlternateLocales.map(code => `<meta property="og:locale:alternate" content="${code}">`).join("\n    "),
+    imageAlt: id === "en" ? previewAlt : localizedGuideText[id][previewAlt],
+    schema: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      url: canonical,
+      name: labels.title,
+      description: labels.intro,
+      inLanguage: id,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "LoudScript", item: locale.canonical },
+          { "@type": "ListItem", position: 2, name: m["nav.guides"], item: canonical }
+        ]
+      }
+    }).replaceAll("<", "\\u003c"),
     languages: languageNavigation("guides", id, locale.languageAria),
     homeUrl: locale.href, libraryUrl: href("home"), selectedUrl: href("selected"),
     overview: localizedGuideText[id]?.Overview ?? "Overview",

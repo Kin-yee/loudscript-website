@@ -23,6 +23,13 @@ for (const locale of locales) {
     const url = localizedUrl(locale, "guides");
     assert.ok(hub.includes(`rel="canonical" href="${url}"`));
     assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+    const meta = property => hub.match(new RegExp(`<meta (?:property|name)="${property}" content="([^"]*)">`))?.[1];
+    assert.equal(meta("og:url"), url);
+    assert.ok(meta("og:title")?.trim());
+    assert.equal(meta("og:title"), hub.match(/<title>([^<]+)<\/title>/)[1]);
+    const schema = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(schema["@type"], "CollectionPage");
+    assert.equal(schema.url, url);
     for (const [lang, href] of hreflangAlternates("guides")) {
       assert.ok(hub.includes(`hreflang="${lang}" href="${href}"`));
     }
@@ -47,6 +54,12 @@ for (const locale of locales) {
     }
   });
 }
+
+test("each guide hub has its own title", async () => {
+  const titles = await Promise.all(locales.map(async ({ prefix }) =>
+    (await read(prefix + "guides/index.html")).match(/<title>([^<]+)<\/title>/)[1]));
+  assert.equal(new Set(titles).size, titles.length, titles.join(" / "));
+});
 
 test("English workflow guides are linked from every hub and stay independent of versioned releases", async () => {
   for (const route of ["proofread-manuscript-mac", "listen-to-research-papers-mac", "supertonic-tts-mac"]) {

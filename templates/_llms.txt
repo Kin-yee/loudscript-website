@@ -13,11 +13,14 @@
 - [Free Speechify alternative for Mac](https://loudscript.app/speechify-alternative-mac/): Disclosed comparison of Speechify and LoudScript on Mac by price, offline use, selected text, PDFs and audio export.
 - [ElevenReader on Mac](https://loudscript.app/elevenreader-mac/): What ElevenReader offers on a Mac today and where a native Mac reader fits.
 - [Read a PDF aloud on Mac](https://loudscript.app/read-pdf-aloud-mac/): PDF import, local OCR, synchronized highlighting, and privacy details.
+- [Listen to research papers on Mac](https://loudscript.app/listen-to-research-papers-mac/): Read a two-column research PDF aloud, check the reading order, skip the bibliography by page range and verify equations against the original paper.
 - [LoudScript for Mac vs iPhone and iPad](https://loudscript.app/loudscript-mac-vs-ios/): Platform, installation, pricing-model, and workflow differences.
 - [Read selected text aloud on Mac](https://loudscript.app/read-selected-text-aloud-mac/): Services-menu and keyboard-shortcut guide.
+- [Proofread a manuscript by listening on Mac](https://loudscript.app/proofread-manuscript-mac/): Hear missed words and repeated phrases in a draft, try a short proofreading exercise, then replay each edit from the cursor in a Mac writing app.
 - [Screenshot OCR text-to-speech](https://loudscript.app/screenshot-ocr-text-to-speech-mac/): Screen capture, OCR, permissions, and privacy.
 - [Offline text-to-speech engines](https://loudscript.app/offline-text-to-speech-mac/): Apple, Supertonic, Kokoro, PocketTTS, and Phonon comparison.
 - [Kokoro TTS on Mac without Python](https://loudscript.app/kokoro-tts-mac/): Kokoro as an in-app download, requirements, languages, and a comparison with PocketTTS, Supertonic, and Phonon.
+- [Supertonic 3 TTS on Mac without Python](https://loudscript.app/supertonic-tts-mac/): Install Supertonic 3 in LoudScript on Intel or Apple silicon, hear English and Spanish samples, choose from ten voice styles, test offline and save a WAV file.
 - [Save text to speech as an audio file on Mac](https://loudscript.app/text-to-audio-file-mac/): The macOS say command and LoudScript's WAV export, with formats, filenames, and supported voices.
 - [LoudScript for Mac help](https://loudscript.app/help/): Step-by-step help with screenshots for turning on AI formatting, downloading and removing speech models, changing voices, the keyboard shortcuts, Shortcuts and CLI automation, and allowing permissions.
 - [Support](https://loudscript.app/support.html): Contact and troubleshooting links.
