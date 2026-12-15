@@ -58,7 +58,7 @@ const staticPages = [
   { route: "proofread-manuscript-mac/", lastModified: "2026-12-14" },
   { route: "listen-to-research-papers-mac/", lastModified: "2026-12-14" },
   { route: "text-to-audio-file-mac/", lastModified: "2026-12-14" },
-  { route: "privacy.html", lastModified: "2026-05-21" },
+  { route: "privacy.html", lastModified: "2026-12-15" },
   { route: "tos.html", lastModified: "2026-05-21" },
   { route: "help/", lastModified: "2026-12-12" },
   { route: "support.html", lastModified: "2026-11-15" },
