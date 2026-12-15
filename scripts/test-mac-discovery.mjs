@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
-import { locales } from "./locales.mjs";
+import { locales, localizedLocales } from "./locales.mjs";
 import { updateMacDownloadLinks } from "./release-pages.mjs";
 import { latestMacRelease } from "./site-metadata.mjs";
 
@@ -119,6 +119,18 @@ test("Mac fact links in llms.txt resolve to published pages and existing section
     const html = await read(pathname.replace(/\/$/, "/index.html").slice(1));
     assert.ok(html.includes('id="' + hash.slice(1) + '"'), href);
   }
+});
+
+test("llms.txt lists every English page in the sitemap", async () => {
+  // The theme editor is an interactive tool, not documentation an assistant should cite.
+  const unlisted = new Set(["https://loudscript.app/theme/"]);
+  const localized = new RegExp(`^https://loudscript\\.app/(?:${localizedLocales.map(locale => locale.slug).join("|")})/`);
+  const summary = await read("llms.txt");
+  const sitemap = await read("sitemap.xml");
+  const listed = new Set([...summary.matchAll(/\]\((https:\/\/loudscript\.app\/[^)#]*)\)/g)].map(([, href]) => href));
+  const missing = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)
+    .filter(url => !localized.test(url) && !unlisted.has(url) && !listed.has(url));
+  assert.deepEqual(missing, []);
 });
 
 test("Mac app schema matches localized features and PDF limits are visible in each FAQ", async () => {
