@@ -76,19 +76,25 @@
                         <p class="privacyContent">
                             LoudScript apps may use Mixpanel for pseudonymous product analytics. App analytics can
                             include technical and non-content product information such as app version, build number,
-                            bundle identifier, locale, onboarding status, permissions, feature interactions and usage
-                            counts, selected speech engine, selected voice identifier, speech model language, installed
-                            model list, reading and playback settings (such as speech rate, highlighting mode, theme
-                            category, and appearance), read source category, detected language code, text length, spoken
-                            text length, whether formatting was applied, playback timing, and progress bucket. We never
+                            bundle identifier, device and system details (such as device model, operating system
+                            version, screen size, CPU architecture, and memory range), locale, how the app was
+                            installed, install date and version, onboarding status, permissions, app session events,
+                            feature interactions, usage counts, and lifetime usage totals (such as listening time,
+                            reads, words, and active days), selected speech engine, selected voice identifier, speech
+                            model language, installed model list, reading and playback settings (such as speech rate,
+                            highlighting mode, theme category, and appearance), read source category, detected language
+                            code, translation languages (on iOS and iPadOS), text length, spoken text length, whether
+                            formatting was applied, playback timing, progress bucket, and subscription status, dates,
+                            and a purchase identifier linked to our subscription service (on iOS and iPadOS). We never
                             send raw speech text, OCR output, clipboard text, file paths, filenames, URLs, custom theme
-                            names, or source app names and bundle identifiers to Mixpanel. LoudScript apps (macOS and
-                            iOS) send Mixpanel events to Mixpanel's EU endpoint (api-eu.mixpanel.com) and allow Mixpanel
-                            to derive coarse location (such as country, region, and city) from the request IP address at
-                            ingestion. Mixpanel discards the IP address after geolocation lookup and does not store it
-                            in LoudScript analytics profiles or events. For more information about Mixpanel's privacy
-                            practices, you can read <a href="https://mixpanel.com/legal/privacy-policy/"
-                                class="link">Mixpanel's Privacy Policy.</a>
+                            names, or source app names and bundle identifiers to Mixpanel. LoudScript apps (macOS, iOS,
+                            and iPadOS) send Mixpanel events to Mixpanel's EU endpoint (api-eu.mixpanel.com) and allow
+                            Mixpanel to derive coarse location (such as country, region, and city) from the request IP
+                            address at ingestion. According to Mixpanel, it discards the IP address after geolocation
+                            lookup and does not store it in LoudScript analytics profiles or events. For more
+                            information about Mixpanel's privacy practices, you can read <a
+                                href="https://mixpanel.com/legal/privacy-policy/" class="link">Mixpanel's Privacy
+                                Policy.</a>
                         </p>
                         <p class="privacyContent">
                             LoudScript apps may use Sentry for crash and error diagnostics when configured. Diagnostic
