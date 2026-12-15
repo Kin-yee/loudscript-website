@@ -148,8 +148,8 @@ for (const locale of locales) {
     const sidebar = `
         <aside class="guide-side">
             <div class="guide-tools">
-                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="true" hidden>${icon("menu")}${localizedGuideText[id]?.Guides ?? m["nav.guides"]}</button>
-                <label class="guide-search" hidden>${icon("search")}<input type="search" aria-label="${labels.search}" placeholder="${labels.search}" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
+                <button class="guide-toggle" type="button" aria-controls="guide-topics" aria-expanded="false">${icon("menu")}${localizedGuideText[id]?.Guides ?? m["nav.guides"]}</button>
+                <label class="guide-search">${icon("search")}<input type="search" aria-label="${labels.search}" placeholder="${labels.search}" autocomplete="off" aria-keyshortcuts="Meta+k Control+k"><kbd aria-hidden="true">⌘ K</kbd></label>
             </div>
             <nav id="guide-topics" aria-label="${m["guides.label"]}">${nav}
             </nav>
