@@ -1,14 +1,14 @@
 {
-  "siteLastModified": "2026-12-17",
+  "siteLastModified": "2026-12-21",
   "latestMacRelease": {
-    "version": "0.1.59",
-    "build": "61",
-    "released": "2026-12-17",
-    "releasedDisplay": "17 December 2026",
-    "fileSizeBytes": 57070980,
+    "version": "0.1.60",
+    "build": "62",
+    "released": "2026-12-21",
+    "releasedDisplay": "21 December 2026",
+    "fileSizeBytes": 57107157,
     "fileSizeDisplay": "57.1 MB",
-    "sha256": "9e447e4a26954ddfb6af9f6fea5fc944267b8130d4dbde5d22edd5a1f3cad26e",
-    "downloadUrl": "https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.59/LoudScript-0.1.59.dmg",
-    "changelogAnchor": "#version-0-1-59"
+    "sha256": "abcce96ef493126201de942e6dd7f91fdb57fe5c1ec62aca4906510d7b0b3dfa",
+    "downloadUrl": "https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.60/LoudScript-0.1.60.dmg",
+    "changelogAnchor": "#version-0-1-60"
   }
 }
