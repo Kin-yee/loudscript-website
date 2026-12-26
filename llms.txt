@@ -42,7 +42,7 @@ Each language version links to localized editions of five Mac text-to-speech gui
 
 ## LoudScript for Mac
 
-- The current Mac release is LoudScript 0.1.62 (build 64), released December 23, 2026.
+- The current Mac release is LoudScript 0.1.63 (build 65), released December 26, 2026.
 - [Installation and requirements](https://loudscript.app/download/#requirements). The signed, notarized Mac DMG runs on Intel and Apple silicon Macs with macOS 15.6 or later. No account or subscription is required during the free beta. Pricing may change.
 - [Mac and mobile editions](https://loudscript.app/loudscript-mac-vs-ios/#comparison). PDF import, screenshot OCR and WAV export are included in the free Mac beta. LoudScript Pro purchases apply to the separate iPhone and iPad app.
 - [Reading a selection](https://loudscript.app/help/#selected-text). In compatible apps, Services → Read with LoudScript works without Accessibility access. The default Option-Command-R shortcut needs Accessibility access to read selected text.
@@ -63,7 +63,7 @@ Each language version links to localized editions of five Mac text-to-speech gui
 ## Official downloads
 
 - [Mac download and verification page](https://loudscript.app/download/)
-- [Current Mac notarized DMG](https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.62/LoudScript-0.1.62.dmg)
+- [Current Mac notarized DMG](https://github.com/hoyelam/loudscript-website/releases/download/loudscript-mac-v0.1.63/LoudScript-0.1.63.dmg)
 - [LoudScript for iPhone and iPad](https://apps.apple.com/app/loudscript-text-reader/id6747320736)
 
 Use the linked official pages for current feature, compatibility, permission, and privacy details.
